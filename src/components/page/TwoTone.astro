@@ -1,0 +1,59 @@
+---
+interface Props {
+  first: string;
+  second?: string;
+  kicker?: string;
+  as?: 'h1' | 'h2' | 'p';
+  size?: 'statement' | 'section';
+  class?: string;
+}
+
+const { first, second, kicker, as = 'h2', size = 'statement', class: className } = Astro.props;
+const Tag = as;
+---
+
+<div class:list={['two-tone', className]} data-size={size}>
+  {kicker && <p class="label">{kicker}</p>}
+  <Tag class="lines">
+    <span class="first">{first}</span>
+    {second && <span class="second">{second}</span>}
+  </Tag>
+</div>
+
+<style>
+  .two-tone {
+    padding-top: var(--space-5);
+    border-top: var(--rule-strong);
+  }
+
+  .label + .lines {
+    margin-top: var(--space-3);
+  }
+
+  .lines {
+    max-width: 22ch;
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.015em;
+  }
+
+  [data-size='statement'] .lines {
+    max-width: none;
+    font-size: var(--step-title);
+    line-height: 1.06;
+  }
+
+  [data-size='section'] .lines {
+    max-width: none;
+    font-size: var(--step-section);
+    line-height: 1.15;
+  }
+
+  .first,
+  .second {
+    display: block;
+  }
+
+  .second {
+    color: var(--color-text-muted);
+  }
+</style>

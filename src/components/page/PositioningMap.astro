@@ -1,0 +1,111 @@
+---
+interface Stop {
+  name: string;
+  note: string;
+  focus?: boolean;
+}
+
+interface Props {
+  stops: Stop[];
+  ends?: [string, string];
+  caption?: string;
+  class?: string;
+}
+
+const { stops, ends, caption, class: className } = Astro.props;
+const W = 1200;
+const col = W / stops.length;
+const lineY = ends ? 44 : 20;
+---
+
+<figure class:list={['positioning', 'figure', 'wide', className]}>
+  <div class="scroll">
+    <svg viewBox={`0 0 ${W} ${lineY + 100}`} role="img" aria-labelledby="pos-title">
+      <title id="pos-title">{stops.map((s) => `${s.name}: ${s.note}`).join('. ')}</title>
+      {
+        ends && (
+          <g class="ends">
+            <text x="0" y="16">
+              {ends[0]}
+            </text>
+            <text x={W} y="16" text-anchor="end">
+              {ends[1]}
+            </text>
+          </g>
+        )
+      }
+      <line class="axis" x1="0" y1={lineY} x2={W} y2={lineY} />
+      {
+        stops.map((s, i) => (
+          <g class:list={[s.focus && 'is-focus']}>
+            <line class="tick" x1={i * col + 0.5} y1={lineY - 8} x2={i * col + 0.5} y2={lineY + 8} />
+            {s.focus && <circle cx={i * col + 0.5} cy={lineY} r="6" />}
+            <text class="name" x={i * col} y={lineY + 44}>
+              {s.name}
+            </text>
+            <text class="note" x={i * col} y={lineY + 70}>
+              {s.note}
+            </text>
+          </g>
+        ))
+      }
+    </svg>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .positioning {
+    margin: 0;
+  }
+
+  .scroll {
+    overflow-x: auto;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    min-width: 44rem;
+    height: auto;
+    overflow: visible;
+    font-family: inherit;
+  }
+
+  .axis,
+  .tick {
+    stroke: var(--color-text);
+  }
+
+  circle {
+    fill: var(--color-text);
+  }
+
+  .ends text {
+    font-size: 14px;
+    fill: var(--color-text-muted);
+  }
+
+  .name {
+    font-size: 20px;
+    font-weight: 600;
+    fill: var(--color-text-muted);
+  }
+
+  .note {
+    font-size: 15px;
+    fill: var(--color-text-muted);
+  }
+
+  .is-focus .name,
+  .is-focus .note {
+    fill: var(--color-text);
+  }
+
+  figcaption {
+    margin-top: var(--space-4);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+    max-width: var(--measure);
+  }
+</style>

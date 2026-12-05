@@ -1,0 +1,233 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Figure from '../components/Figure.astro';
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+  next?: { href: string; title: string };
+}
+
+const { entry, next } = Astro.props;
+const d = entry.data;
+
+const meta = [
+  { label: 'Role', value: [d.role] },
+  ...(d.collaborators.length ? [{ label: 'With', value: d.collaborators }] : []),
+  ...(d.course ? [{ label: 'Course', value: [d.course] }] : []),
+  { label: 'Timeline', value: [d.timeline] },
+  ...(d.methods.length ? [{ label: 'Methods', value: d.methods }] : []),
+];
+
+const actions = [...d.links, ...(d.external ? [d.external] : [])];
+---
+
+<BaseLayout title={d.title} description={d.summary} theme={d.theme}>
+  <article class="page">
+    <header class="wrap title-block">
+      <div class="title-main">
+        <p class="label">{d.category}</p>
+        <h1>{d.title}</h1>
+        <p class="lede">{d.summary}</p>
+        {
+          actions.length > 0 && (
+            <ul class="actions">
+              {actions.map((a) => (
+                <li>
+                  <a href={a.href}>{a.label}</a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+      <div class="title-meta">
+        <dl class="meta">
+          {
+            meta.map(({ label, value }) => (
+              <div>
+                <dt>{label}</dt>
+                {value.map((v) => (
+                  <dd>{v}</dd>
+                ))}
+              </div>
+            ))
+          }
+        </dl>
+        {d.roleNote && <p class="role-note">{d.roleNote}</p>}
+      </div>
+    </header>
+
+    {d.heroTop && <div class="wrap hero">
+      <Figure src={d.hero} alt={d.heroAlt} caption={d.heroCaption ?? d.heroAlt} fit={d.heroFit} ratio="auto" line={d.heroLine} priority />
+    </div>}
+
+    <div class="wrap body page-body">
+      <slot />
+      {
+        d.notes.length > 0 && (
+          <div class="page-notes">
+            {d.notes.map((n) => (
+              <p>{n}</p>
+            ))}
+          </div>
+        )
+      }
+      {d.disclaimer && <p class="page-notes disclaimer">{d.disclaimer}</p>}
+    </div>
+
+    {
+      next && (
+        <nav class="wrap next" aria-label="Next">
+          <p class="next-label">Next</p>
+          <a href={next.href}>{next.title}</a>
+        </nav>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .title-block {
+    display: grid;
+    gap: var(--space-6) var(--gutter);
+    padding-top: var(--space-8);
+  }
+
+  h1 {
+    max-width: 16ch;
+    margin-top: var(--space-3);
+    font-size: var(--step-title);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
+
+  .lede {
+    max-width: 34em;
+    margin-top: var(--space-5);
+    font-size: var(--step-1);
+    line-height: var(--leading-snug);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-5);
+    font-weight: var(--weight-medium);
+  }
+
+  .title-meta {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    font-size: var(--step--1);
+    line-height: var(--leading-snug);
+  }
+
+  .meta {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .meta div {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    column-gap: var(--space-3);
+  }
+
+  dt {
+    color: var(--color-text-muted);
+    grid-row: span 6;
+  }
+
+  dd {
+    margin: 0;
+    grid-column: 2;
+  }
+
+  .role-note {
+    padding-top: var(--space-2);
+  }
+
+  .page-notes.disclaimer {
+    max-width: none;
+  }
+
+  .disclaimer {
+    color: var(--color-text-muted);
+  }
+
+  .hero {
+    margin-top: var(--space-within);
+  }
+
+  .hero :global(.frame) {
+    max-height: 60vh;
+  }
+
+  .hero :global(figcaption) {
+    max-width: var(--measure-body);
+  }
+
+  .page-notes {
+    margin-top: var(--space-chapter) !important;
+    font-size: var(--step--1);
+    line-height: var(--leading-snug);
+    color: var(--color-text-muted);
+    max-width: var(--measure-body);
+  }
+
+  .page-notes + .page-notes {
+    margin-top: var(--space-3) !important;
+  }
+
+  .page-notes p + p {
+    margin-top: var(--space-2);
+  }
+
+  .next {
+    margin-top: var(--space-chapter);
+  }
+
+  .next::before {
+    content: '';
+    display: block;
+    margin-bottom: var(--space-5);
+    border-top: var(--rule-strong);
+  }
+
+  .next-label {
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+
+  .next a {
+    display: inline-block;
+    margin-top: var(--space-2);
+    font-size: var(--step-section);
+    font-weight: var(--weight-semibold);
+  }
+
+  @media (min-width: 56rem) {
+    .title-block {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: start;
+    }
+
+    .title-main {
+      grid-column: 1 / span 7;
+    }
+
+    .title-meta {
+      grid-column: 9 / -1;
+      margin-top: var(--space-6);
+    }
+
+    .page-notes {
+      grid-column: 1 / span 7 !important;
+    }
+  }
+</style>

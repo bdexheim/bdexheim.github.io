@@ -5,10 +5,11 @@ export function observeSteps(steps: HTMLElement[], onEnter: (index: number) => v
 
   const update = () => {
     queued = false;
-    const line = window.innerHeight * (narrow.matches ? 0.72 : 0.5);
+    const line = window.innerHeight * (narrow.matches ? 0.75 : 0.6);
     let index = 0;
     steps.forEach((s, i) => {
-      if (s.getBoundingClientRect().top <= line) index = i;
+      const r = s.getBoundingClientRect();
+      if (r.top + Math.min(r.height / 2, 120) <= line) index = i;
     });
     if (index !== current) {
       current = index;
@@ -25,6 +26,7 @@ export function observeSteps(steps: HTMLElement[], onEnter: (index: number) => v
   };
 
   window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('scrollend', update);
   window.addEventListener('resize', schedule);
   update();
 }

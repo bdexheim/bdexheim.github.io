@@ -1,0 +1,64 @@
+---
+interface Props {
+  fact?: string;
+  note: string;
+}
+const { fact, note } = Astro.props;
+---
+
+<div class="beside">
+  <div class="beside-main"><slot /></div>
+  <aside class="side">
+    {fact && <p class="fact">{fact}</p>}
+    <p>{note}</p>
+  </aside>
+</div>
+
+<style>
+  .beside-main > :global(* + *) {
+    margin-top: var(--space-4);
+  }
+
+  .side {
+    margin-top: var(--space-4);
+    font-size: var(--step--1);
+    line-height: var(--leading-snug);
+    color: var(--color-text-muted);
+  }
+
+  .fact {
+    margin-bottom: var(--space-1);
+    font-size: var(--step-2);
+    font-weight: var(--weight-semibold);
+    line-height: 1.1;
+    color: var(--color-text);
+  }
+
+  @media (min-width: 56rem) {
+    .beside {
+      display: grid;
+      grid-template-columns: subgrid;
+      align-items: start;
+    }
+
+    .beside-main {
+      grid-column: 1 / span 7;
+      max-width: var(--measure-body);
+    }
+
+    .side {
+      grid-column: 9 / -1;
+      margin-top: 0.35em;
+    }
+
+    :global(html[data-column='center']) .beside {
+      display: block;
+      width: min(100%, var(--measure-body));
+      margin-inline: auto;
+    }
+
+    :global(html[data-column='center']) .side {
+      margin-top: var(--space-4);
+    }
+  }
+</style>

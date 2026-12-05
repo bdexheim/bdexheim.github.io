@@ -1,0 +1,216 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from './BaseLayout.astro';
+import Figure from '../components/Figure.astro';
+import ComparisonTable from '../components/page/ComparisonTable.astro';
+
+interface Props {
+  entry: CollectionEntry<'explorations'>;
+  next?: { href: string; title: string };
+}
+
+const { entry, next } = Astro.props;
+const d = entry.data;
+const story = d.template === 'story';
+const gallery = story ? [] : d.gallery.slice(0, 4);
+const rows: (typeof gallery)[] = [];
+for (let i = 0; i < gallery.length; i += 2) rows.push(gallery.slice(i, i + 2));
+const widths = (w: number) => [480, 800, 1200, 1600].filter((x) => x <= w).concat(w < 480 ? [w] : []);
+---
+
+<BaseLayout title={d.title} description={d.summary} theme={d.theme}>
+  <article class="wrap exploration">
+    <div class="spread">
+      <div class="hero" style={`--focus: ${d.heroFocus}`}>
+        <Picture
+          src={d.hero}
+          alt={d.heroAlt}
+          widths={widths(d.hero.width)}
+          sizes="(min-width: 56rem) 44rem, 100vw"
+          formats={['avif']}
+          fallbackFormat="webp"
+          loading="eager"
+          fetchpriority="high"
+          decoding="sync"
+        />
+      </div>
+      <div class="text">
+        <p class="label">{d.category}</p>
+        <h1 class:list={[d.title.length > 24 && 'is-long']}>{d.title}</h1>
+        {d.metaLine && <p class="meta-line">{d.metaLine}</p>}
+        <p class="description">{d.description ?? d.summary}</p>
+        {
+          d.secondImage && (
+            <Figure
+              src={d.secondImage.src}
+              alt={d.secondImage.alt}
+              caption={d.secondImage.caption}
+              ratio="4/3"
+              fit={d.secondImage.fit}
+              line={d.secondImage.line}
+              sizes="(min-width: 56rem) 30rem, 100vw"
+              class="second"
+            />
+          )
+        }
+        {d.external && <p class="external"><a href={d.external.href}>{d.external.label}</a></p>}
+      </div>
+    </div>
+
+    {
+      d.steps && (
+        <div class="steps">
+          <ComparisonTable caption={d.steps.caption} columns={d.steps.items.map((it) => [{ title: it.title, text: it.text }])} />
+        </div>
+      )
+    }
+
+    {
+      rows.map((row) => (
+        <div class="row pair">
+          {row.map((g) => (
+            <Figure src={g.src} alt={g.alt} caption={g.caption} ratio="auto" fit="contain" line={g.line} />
+          ))}
+        </div>
+      ))
+    }
+
+    <div class:list={[story ? 'page-body story' : 'extra']}>
+      <slot />
+    </div>
+
+    {
+      next && (
+        <nav class="next" aria-label="Next">
+          <p class="next-label">Next exploration</p>
+          <a href={next.href}>{next.title}</a>
+        </nav>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .exploration {
+    padding-top: var(--space-6);
+  }
+
+  .spread {
+    display: grid;
+    gap: var(--space-6) var(--gutter);
+  }
+
+  .hero {
+    overflow: hidden;
+  }
+
+  .hero :global(picture),
+  .hero :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero :global(img) {
+    object-fit: cover;
+    object-position: var(--focus);
+  }
+
+  h1 {
+    margin-top: var(--space-3);
+    font-size: var(--step-title);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
+
+  h1.is-long {
+    font-size: clamp(2rem, 1.4rem + 1.4vw, 2.625rem);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .extra {
+    margin-top: var(--space-chapter);
+  }
+
+  .extra:empty {
+    display: none;
+  }
+
+  .steps {
+    margin-top: var(--space-chapter);
+  }
+
+  .meta-line {
+    margin-top: var(--space-4);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+
+  .description {
+    margin-top: var(--space-5);
+    max-width: var(--measure-body);
+  }
+
+  .text :global(.second) {
+    margin-top: var(--space-6);
+  }
+
+  .external {
+    margin-top: var(--space-5);
+    font-weight: var(--weight-medium);
+  }
+
+  .row {
+    margin-top: var(--space-within);
+  }
+
+  .next {
+    margin-top: var(--space-chapter);
+    padding-top: var(--space-5);
+    border-top: var(--rule-strong);
+  }
+
+  .next-label {
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+
+  .next a {
+    display: inline-block;
+    margin-top: var(--space-2);
+    font-size: var(--step-section);
+    font-weight: var(--weight-semibold);
+  }
+
+  @media (min-width: 56rem) {
+    .spread {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: stretch;
+    }
+
+    .hero {
+      grid-column: 1 / span 7;
+      min-height: min(calc(100vh - 9rem), 54rem);
+    }
+
+    .text {
+      grid-column: 8 / -1;
+      display: flex;
+      flex-direction: column;
+      padding-left: var(--space-5);
+    }
+
+    .text :global(.second) {
+      margin-top: auto;
+      padding-top: var(--space-6);
+    }
+  }
+
+  @media (max-width: 55.99rem) {
+    .hero {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

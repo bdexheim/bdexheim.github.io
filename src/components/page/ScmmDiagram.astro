@@ -1,0 +1,216 @@
+---
+interface Props {
+  caption?: string;
+}
+
+const { caption } = Astro.props;
+
+const stages = [
+  { name: 'Prompting', note: 'Frame a question to test' },
+  { name: 'Prototyping', note: 'Try real options' },
+  { name: 'Archetyping', note: 'Group what worked' },
+  { name: 'Infrastructuring', note: 'Make it last in the city' },
+];
+
+const loops = [
+  { from: 1, to: 0, depth: 70, gap: 'The question was too narrow to test. [CHECK]' },
+  { from: 2, to: 1, depth: 70, gap: 'A piece of the idea was missing. [CHECK]' },
+  { from: 3, to: 0, depth: 150, gap: 'It wouldn’t work inside the city’s rules. [CHECK]' },
+];
+
+const W = 1200;
+const boxW = 240;
+const boxH = 76;
+const top = 36;
+const step = (W - boxW) / 3;
+const x = (i: number) => i * step;
+const cx = (i: number) => x(i) + boxW / 2;
+const bottom = top + boxH;
+
+const loopPath = (l: (typeof loops)[number]) => {
+  const a = cx(l.from) - 16;
+  const b = cx(l.to) + 16;
+  const y = bottom + l.depth;
+  return `M${a},${bottom} C${a},${y} ${b},${y} ${b},${bottom + 6}`;
+};
+const loopMid = (l: (typeof loops)[number]) => ({
+  x: (cx(l.from) - 16 + cx(l.to) + 16) / 2,
+  y: bottom + l.depth * 0.75,
+});
+---
+
+<figure class="scmm figure wide">
+  <div class="scroll">
+    <svg viewBox={`0 0 ${W} 280`} role="img" aria-labelledby="scmm-title">
+      <title id="scmm-title">
+        The Strategic Choice-Making Model: Prompting, Prototyping, Archetyping and Infrastructuring in sequence, with three
+        iterations back to earlier stages.
+      </title>
+      <defs>
+        <marker id="scmm-head" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0,0 L8,4 L0,8" class="head" />
+        </marker>
+      </defs>
+      {
+        stages.map((s, i) => (
+          <g>
+            <text class="num" x={x(i)} y={top - 14}>
+              {String(i + 1).padStart(2, '0')}
+            </text>
+            <rect class:list={['box', i === 0 && 'is-first']} x={x(i) + 0.5} y={top} width={boxW - 1} height={boxH} />
+            <text class="name" x={x(i) + 16} y={top + 32}>
+              {s.name}
+            </text>
+            <text class="note" x={x(i) + 16} y={top + 56}>
+              {s.note}
+            </text>
+            {i < stages.length - 1 && <line class="link" x1={x(i) + boxW} y1={top + boxH / 2} x2={x(i + 1)} y2={top + boxH / 2} />}
+          </g>
+        ))
+      }
+      {
+        loops.map((l, i) => {
+          const m = loopMid(l);
+          return (
+            <g>
+              <path class="loop" d={loopPath(l)} marker-end="url(#scmm-head)" />
+              <rect class="tag-bg" x={m.x - 14} y={m.y - 14} width="28" height="28" />
+              <text class="tag" x={m.x} y={m.y + 5} text-anchor="middle">
+                {i + 1}
+              </text>
+            </g>
+          );
+        })
+      }
+    </svg>
+  </div>
+  <ol class="legend">
+    {
+      loops.map((l, i) => (
+        <li>
+          <span class="n">{i + 1}</span>
+          <span class="gap">{l.gap}</span>
+          <span class="back">Iterate on {stages[l.to].name}</span>
+        </li>
+      ))
+    }
+  </ol>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .scmm {
+    margin: 0;
+  }
+
+  .scroll {
+    overflow-x: auto;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    min-width: 46rem;
+    height: auto;
+    overflow: visible;
+    font-family: inherit;
+  }
+
+  .box {
+    fill: none;
+    stroke: var(--color-text);
+    stroke-width: 1;
+  }
+
+  .box.is-first {
+    stroke-width: 2;
+  }
+
+  .num {
+    font-size: 13px;
+    fill: var(--color-text-muted);
+  }
+
+  .name {
+    font-size: 18px;
+    font-weight: 600;
+    fill: var(--color-text);
+  }
+
+  .note {
+    font-size: 14px;
+    fill: var(--color-text-muted);
+  }
+
+  .link {
+    stroke: var(--color-text);
+  }
+
+  .loop {
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-dasharray: 5 4;
+  }
+
+  .head {
+    fill: none;
+    stroke: var(--color-text-muted);
+  }
+
+  .tag-bg {
+    fill: var(--color-bg);
+  }
+
+  .tag {
+    font-size: 14px;
+    font-weight: 600;
+    fill: var(--color-text);
+  }
+
+  .legend {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+    padding: 0;
+    list-style: none;
+    max-width: 56rem;
+  }
+
+  .legend li {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+  }
+
+  .n {
+    font-weight: var(--weight-semibold);
+  }
+
+  .back {
+    grid-column: 2;
+  }
+
+  .back {
+    display: block;
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .legend li {
+      grid-template-columns: 1.5rem minmax(0, 1.4fr) minmax(0, 1fr);
+      column-gap: var(--space-3);
+    }
+
+    .back {
+      grid-column: 3;
+      font-size: inherit;
+    }
+  }
+
+  figcaption {
+    margin-top: var(--space-4);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+    max-width: var(--measure);
+  }
+</style>

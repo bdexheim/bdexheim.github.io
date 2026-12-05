@@ -1,0 +1,93 @@
+---
+interface Item {
+  from: [string, string];
+  to: [string, string];
+}
+
+interface Props {
+  items: Item[];
+  fromLabel?: string;
+  toLabel?: string;
+}
+
+const { items, fromLabel = 'Why it does not', toLabel = 'Design for' } = Astro.props;
+---
+
+<div class="reason-grid">
+  {
+    items.map((it, i) => (
+      <div class="col reveal" style={`--i: ${i}`}>
+        <div class="from">
+          <p class="tag">{fromLabel}</p>
+          <h3>{it.from[0]}</h3>
+          <p>{it.from[1]}</p>
+        </div>
+        <span class="arrow" aria-hidden="true">
+          ↓
+        </span>
+        <div class="to">
+          <p class="tag">{toLabel}</p>
+          <h3>{it.to[0]}</h3>
+          <p>{it.to[1]}</p>
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .reason-grid {
+    display: grid;
+    gap: var(--space-6) var(--gutter);
+  }
+
+  .col {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    align-content: start;
+    gap: var(--space-3);
+    transition-delay: calc(var(--i) * 120ms);
+  }
+
+  .from,
+  .to {
+    padding-top: var(--space-3);
+  }
+
+  .from {
+    border-top: 1px solid var(--color-rule);
+    color: var(--color-text-muted);
+  }
+
+  .to {
+    border-top: var(--rule-strong);
+  }
+
+  .tag {
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+
+  h3 {
+    margin-top: var(--space-1);
+    font-size: var(--step-1);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text);
+  }
+
+  h3 + p {
+    margin-top: var(--space-2);
+  }
+
+  .arrow {
+    color: var(--color-text-muted);
+    font-size: var(--step-1);
+    line-height: 1;
+  }
+
+  @media (min-width: 48rem) {
+    .reason-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

@@ -1,21 +1,35 @@
 ---
 import { render } from 'astro:content';
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
-import { published, explorationHref } from '../../lib/content';
+import ProjectPage from '../../layouts/ProjectPage.astro';
+import ExplorationLayout from '../../layouts/ExplorationLayout.astro';
+import { explorationItems, explorationHref } from '../../lib/content';
 
 export async function getStaticPaths() {
-  const all = await published('explorations');
-  return all.map((entry, i) => {
-    const nextEntry = all[(i + 1) % all.length];
-    const next = all.length > 1 ? { href: explorationHref(nextEntry.id), title: nextEntry.data.title } : undefined;
-    return { params: { slug: entry.id }, props: { entry, next } };
+  const all = await explorationItems();
+  return all.map((item, i) => {
+    const nextItem = all[(i + 1) % all.length];
+    const next = all.length > 1 ? { href: explorationHref(nextItem.entry.id), title: nextItem.entry.data.title } : undefined;
+    return { params: { slug: item.entry.id }, props: { item, next } };
   });
 }
 
-const { entry, next } = Astro.props;
-const { Content } = await render(entry);
+const { item, next } = Astro.props;
+const { Content } = await render(item.entry);
 ---
 
-<ProjectLayout entry={entry} next={next}>
-  <Content />
-</ProjectLayout>
+{
+  item.kind === 'project' ? (
+    <ProjectPage entry={item.entry} next={next}>
+      <Content />
+    </ProjectPage>
+  ) : item.entry.data.template !== 'long' ? (
+    <ExplorationLayout entry={item.entry} next={next}>
+      <Content />
+    </ExplorationLayout>
+  ) : (
+    <ProjectLayout entry={item.entry} next={next}>
+      <Content />
+    </ProjectLayout>
+  )
+}

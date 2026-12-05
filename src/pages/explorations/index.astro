@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import { published, explorationHref } from '../../lib/content';
+import { explorationItems, explorationHref } from '../../lib/content';
 
-const explorations = await published('explorations');
+const explorations = await explorationItems();
 ---
 
 <BaseLayout title="Explorations" description="Shorter studio projects: objects, light, prototypes and experiments.">
@@ -13,7 +13,7 @@ const explorations = await published('explorations');
   </header>
   <div class="wrap grid list">
     {
-      explorations.map((entry) => (
+      explorations.map(({ entry }) => (
         <ProjectCard
           size="small"
           href={explorationHref(entry.id)}
@@ -21,7 +21,7 @@ const explorations = await published('explorations');
           summary={entry.data.summary}
           image={entry.data.hero}
           alt={entry.data.heroAlt}
-          meta={String(entry.data.year)}
+          meta={entry.data.year ? String(entry.data.year) : undefined}
         />
       ))
     }

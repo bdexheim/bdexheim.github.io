@@ -5,6 +5,7 @@ export function setupPicker(
   names: string[],
   initial: number[],
   onChange: (selected: number[]) => void,
+  swatch?: (position: number) => string,
 ) {
   const input = root.querySelector<HTMLInputElement>('input[type="search"]')!;
   const chips = root.querySelector<HTMLElement>('[data-chips]')!;
@@ -14,7 +15,10 @@ export function setupPicker(
 
   const render = () => {
     chips.innerHTML = selected
-      .map((i) => `<li><button type="button" data-i="${i}" aria-label="Remove ${esc(names[i])}">${esc(names[i])} <span aria-hidden="true">×</span></button></li>`)
+      .map(
+        (i, p) =>
+          `<li><button type="button" data-i="${i}" aria-label="Remove ${esc(names[i])}">${swatch ? `<span class="swatch" style="background:${swatch(p)}"></span>` : ''}${esc(names[i])} <span aria-hidden="true">×</span></button></li>`,
+      )
       .join('');
     if (clear) clear.hidden = selected.length === 0;
     onChange(selected);
@@ -47,5 +51,8 @@ export function setupPicker(
     render();
   });
   render();
-  return { set: (next: number[]) => ((selected = next), render()) };
+  return {
+    set: (next: number[]) => ((selected = next.slice(-6)), render()),
+    get: () => [...selected],
+  };
 }

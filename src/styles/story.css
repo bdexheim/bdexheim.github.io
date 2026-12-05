@@ -175,12 +175,15 @@ html:not(.js) .view[data-fallback] .svg-slot svg {
 }
 
 .step {
-  margin-bottom: 70vh;
+  margin-bottom: 60vh;
   padding: var(--space-4) var(--space-5);
   background: color-mix(in srgb, var(--color-bg) 94%, transparent);
   border-left: 2px solid var(--color-rule);
   max-width: 34em;
-  transition: border-color 0.3s ease;
+  opacity: 0.5;
+  transition:
+    border-color 0.3s ease,
+    opacity 0.3s ease;
 }
 
 .step:last-child {
@@ -189,6 +192,7 @@ html:not(.js) .view[data-fallback] .svg-slot svg {
 
 .step.is-active {
   border-left-color: var(--color-accent);
+  opacity: 1;
 }
 
 .step p + p {
@@ -201,6 +205,7 @@ html:not(.js) .steps {
 
 html:not(.js) .step {
   margin-bottom: var(--space-4);
+  opacity: 1;
 }
 
 @media (min-width: 56rem) {
@@ -227,7 +232,7 @@ html:not(.js) .step {
   .step {
     background: none;
     padding: 0 0 0 var(--space-4);
-    margin-bottom: 85vh;
+    margin-bottom: 65vh;
   }
 
   .step:last-child {
@@ -422,8 +427,8 @@ html:not(.js) .games .game-blowout {
   stroke: var(--color-data-context);
   opacity: 0.75;
   transition:
-    opacity 0.3s ease,
-    stroke 0.3s ease;
+    opacity 0.6s ease,
+    stroke 0.4s ease;
 }
 
 .network.is-vertical .edge-down {
@@ -1230,24 +1235,65 @@ html:not(.js) .scene-fallback[hidden] {
   margin-bottom: var(--space-3);
 }
 
+.sankey-slot {
+  --sk-step: 1000ms;
+}
+
+.sankey .sk-links path:hover {
+  stroke-opacity: 0.95;
+}
+
+.sankey .sk-path path {
+  cursor: default;
+}
+
 .sankey-slot.is-waiting :is(.sk-links path, .sk-nodes rect, .sk-label, .sk-name, .tick, .sk-path path) {
   opacity: 0;
 }
 
-.sankey-slot.is-playing :is(.sk-links path, .sk-nodes rect, .sk-label, .sk-name, .tick) {
-  animation: sk-fade 500ms ease both;
-  animation-delay: calc(var(--c) * 320ms);
+.sankey-slot.is-playing :is(.sk-nodes rect, .tick) {
+  animation: sk-fade 600ms ease both;
+  animation-delay: calc(var(--c) * var(--sk-step) - 200ms);
+}
+
+.sankey-slot.is-playing .sk-label {
+  animation: sk-fade 600ms ease both;
+}
+
+.sankey-slot.is-playing .sk-links path {
+  stroke-dasharray: 1;
+  animation: sk-flow var(--sk-step) cubic-bezier(0.45, 0, 0.55, 1) both;
+  animation-delay: calc(var(--c) * var(--sk-step));
 }
 
 .sankey-slot.is-playing .sk-path path {
   stroke-dasharray: 1;
-  animation: sk-draw 420ms ease-in-out both;
-  animation-delay: calc(var(--c) * 320ms + 200ms);
+  animation: sk-draw var(--sk-step) linear both;
+  animation-delay: calc(var(--c) * var(--sk-step));
+}
+
+.sankey-slot.is-playing .sk-name {
+  animation: sk-fade 600ms ease both;
+  animation-delay: calc(var(--c) * var(--sk-step));
 }
 
 @keyframes sk-fade {
   from {
     opacity: 0;
+  }
+}
+
+@keyframes sk-flow {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
   }
 }
 
@@ -1275,4 +1321,59 @@ html:not(.js) .scene-fallback[hidden] {
   .sankey-slot.is-playing * {
     animation: none !important;
   }
+}
+
+.network,
+.net-view .svg-slot {
+  overflow: visible;
+}
+
+.chart-tip {
+  position: absolute;
+  z-index: 5;
+  max-width: 18rem;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: var(--step--1);
+  line-height: var(--leading-snug);
+  white-space: pre-line;
+  pointer-events: none;
+}
+
+.league .lg-hit {
+  stroke: transparent;
+  stroke-width: 10;
+  fill: none;
+}
+
+.league .lg-link[data-tip] {
+  cursor: pointer;
+}
+
+.league .lg-link[data-tip]:hover .lg-vis {
+  stroke-opacity: 1;
+  stroke-width: 3;
+}
+
+.league .lg-mark {
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  paint-order: stroke;
+  stroke: var(--color-bg);
+  stroke-width: 4px;
+  pointer-events: none;
+}
+
+.league .team {
+  cursor: pointer;
+}
+
+.chips .swatch {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.4em;
+  border-radius: 50%;
+  vertical-align: baseline;
 }

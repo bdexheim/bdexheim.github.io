@@ -1,79 +1,88 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import FeaturedCard from '../components/FeaturedCard.astro';
-import { published, inProgress, workHref, explorationHref } from '../lib/content';
+import { published, inProgress, workProjects, explorationItems, workHref, explorationHref } from '../lib/content';
 
+const identity = "Public-interest innovation strategist with an engineer's background.";
 const underway = await inProgress();
-
 const caseStudies = await published('caseStudies');
-const projects = await published('projects');
-const explorations = await published('explorations');
+const projects = await workProjects();
+const explorations = await explorationItems();
+const featuredLayout: 'lead' | 'row' | 'stack' = 'lead';
 ---
 
 <BaseLayout>
   <section class="wrap hero" aria-labelledby="headline">
-    <h1 id="headline">Public-interest innovation strategist with an engineer's background.</h1>
-    <p class="sub">
-      I turn complex, multi-stakeholder problems into practical innovation: defining the opportunity and moving it into
-      action within real-world constraints.
-    </p>
-    <p class="current">
-      <span class="label">Currently</span>
-      <span>Design research and AI strategy for Next-Gen NAEP, the Nation's Report Card.</span>
-    </p>
+    <div class="hero-text">
+      <h1 id="headline">{identity}</h1>
+      <p class="sub">
+        I turn complex, multi-stakeholder problems into practical innovation: defining the opportunity and moving it into
+        action within real-world constraints.
+      </p>
+      <p class="current">
+        <span class="label">Currently</span>
+        <span>Design research and AI strategy for Next-Gen NAEP, the Nation's Report Card.</span>
+      </p>
+    </div>
+    <div class="hero-art" aria-hidden="true" data-hero-art></div>
   </section>
 
   <section id="work" class="wrap block" aria-labelledby="work-heading">
     <h2 id="work-heading" class="block-heading">Selected work</h2>
 
     {
-      underway.length > 0 && (
-        <div class="featured">
+      (underway.length > 0 || caseStudies.length > 0) && (
+        <div class="featured" data-layout={featuredLayout}>
           {underway.map((entry) => (
-            <FeaturedCard
+            <ProjectCard
+              size="featured"
               title={entry.data.title}
-              summary={entry.data.summary ?? ''}
+              summary={entry.data.cardSummary ?? entry.data.summary}
+              status="Case study in progress"
+              label={entry.data.category}
+              highlight={entry.data.highlight}
               meta={entry.data.meta}
-              image={entry.data.hero}
-              alt={entry.data.heroAlt}
-              fit={entry.data.heroFit}
+              image={entry.data.cardImage ?? entry.data.hero}
+              alt={entry.data.cardAlt ?? entry.data.heroAlt}
+              focus={entry.data.cardFocus}
+              fit={entry.data.cardFit}
             />
           ))}
-        </div>
-      )
-    }
-
-    {
-      caseStudies.length > 0 && (
-        <div class="featured">
           {caseStudies.map((entry) => (
             <ProjectCard
               size="featured"
               href={workHref(entry.id)}
               title={entry.data.title}
-              summary={entry.data.summary!}
-              image={entry.data.hero!}
-              alt={entry.data.heroAlt!}
-              fit={entry.data.heroFit}
-              meta={[entry.data.category, entry.data.timeline].filter(Boolean).join(' · ')}
+              summary={entry.data.cardSummary ?? entry.data.summary}
+              label={entry.data.category}
+              highlight={entry.data.highlight}
+              meta={entry.data.meta}
+              image={entry.data.cardImage ?? entry.data.hero}
+              alt={entry.data.cardAlt ?? entry.data.heroAlt}
+              focus={entry.data.cardFocus}
+              fit={entry.data.cardFit}
             />
           ))}
         </div>
       )
     }
+  </section>
 
-    <div class="grid projects">
+  <section class="wrap block" aria-labelledby="projects-heading">
+    <h2 id="projects-heading" class="block-heading">Projects</h2>
+    <div class="row-2">
       {
         projects.map((entry) => (
           <ProjectCard
             href={workHref(entry.id)}
             title={entry.data.title}
-            summary={entry.data.summary}
-            image={entry.data.hero}
-            alt={entry.data.heroAlt}
-            fit={entry.data.heroFit}
-            meta={entry.data.category}
+            summary={entry.data.cardSummary ?? entry.data.summary}
+            label={entry.data.category}
+            highlight={entry.data.highlight}
+            image={entry.data.cardImage ?? entry.data.hero}
+            alt={entry.data.cardAlt ?? entry.data.heroAlt}
+            focus={entry.data.cardFocus}
+            fit={entry.data.cardFit}
           />
         ))
       }
@@ -87,16 +96,17 @@ const explorations = await published('explorations');
           <h2 id="explorations-heading" class="block-heading">Explorations</h2>
           <a href="/explorations/">All explorations</a>
         </div>
-        <div class="grid explorations">
-          {explorations.slice(0, 6).map((entry) => (
+        <div class="row-5">
+          {explorations.slice(0, 10).map(({ entry }) => (
             <ProjectCard
               size="small"
               href={explorationHref(entry.id)}
               title={entry.data.title}
-              summary={entry.data.summary}
-              image={entry.data.hero}
-              alt={entry.data.heroAlt}
-              meta={String(entry.data.year)}
+              label={entry.data.year ? String(entry.data.year) : undefined}
+              image={entry.data.cardImage ?? entry.data.hero}
+              alt={entry.data.cardAlt ?? entry.data.heroAlt}
+              focus={entry.data.cardFocus}
+              fit={entry.data.cardFit}
             />
           ))}
         </div>
@@ -104,10 +114,12 @@ const explorations = await published('explorations');
     )
   }
 
-  <section class="wrap block" aria-labelledby="about-heading">
+  <section class="wrap block about-block" aria-labelledby="about-heading">
     <h2 id="about-heading" class="block-heading">About</h2>
     <div class="grid about">
-      <p class="about-text">Design strategist with an engineer's background: mechanical engineering, seven years at National Instruments, then the Institute of Design.</p>
+      <p class="about-text">
+        {identity} Mechanical engineering, seven years at National Instruments, then the Institute of Design.
+      </p>
       <p class="about-link"><a href="/about/">About me</a></p>
     </div>
   </section>
@@ -115,18 +127,21 @@ const explorations = await published('explorations');
 
 <style>
   .hero {
-    padding-block: var(--space-10) var(--space-9);
+    display: grid;
+    gap: var(--space-7) var(--gutter);
+    padding-block: var(--space-7) var(--space-7);
   }
 
   h1 {
-    max-width: 22ch;
-    font-size: var(--step-4);
-    line-height: var(--leading-tight);
+    max-width: 21ch;
+    font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
   }
 
   .sub {
     max-width: 34em;
-    margin-top: var(--space-6);
+    margin-top: var(--space-5);
     font-size: var(--step-1);
     line-height: var(--leading-snug);
   }
@@ -135,13 +150,21 @@ const explorations = await published('explorations');
     display: grid;
     gap: var(--space-1);
     max-width: 34em;
-    margin-top: var(--space-7);
+    margin-top: var(--space-6);
     padding-top: var(--space-3);
     border-top: var(--rule-strong);
   }
 
+  .hero-art:empty {
+    display: none;
+  }
+
   .block {
-    padding-top: var(--space-9);
+    padding-top: var(--space-8);
+  }
+
+  #work {
+    padding-top: 0;
   }
 
   .block-head {
@@ -150,14 +173,14 @@ const explorations = await published('explorations');
     align-items: baseline;
     gap: var(--space-4);
     border-bottom: var(--rule-strong);
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-5);
   }
 
   .block-heading {
     font-size: var(--step-1);
     letter-spacing: 0;
     padding-bottom: var(--space-3);
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-5);
     border-bottom: var(--rule-strong);
   }
 
@@ -166,20 +189,53 @@ const explorations = await published('explorations');
     margin-bottom: 0;
   }
 
-  .featured {
+  .featured,
+  .row-2,
+  .row-5 {
     display: grid;
-    gap: var(--space-9);
-    margin-bottom: var(--space-9);
+    gap: var(--space-7) var(--gutter);
   }
 
-  .projects,
-  .explorations,
+  .row-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-6);
+  }
+
+  @media (min-width: 40rem) {
+    .row-5 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* Lead card with image beside text, then the rest in pairs */
+  @media (min-width: 64rem) {
+    .featured[data-layout='lead'] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .featured[data-layout='lead'] > :global(.card:first-child) {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+    }
+
+    .featured[data-layout='lead'] > :global(.card:first-child .frame) {
+      grid-column: 1 / span 6;
+    }
+
+    .featured[data-layout='lead'] > :global(.card:first-child .text) {
+      grid-column: 7 / -1;
+    }
+
+    .row-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
   .about {
-    row-gap: var(--space-7);
+    row-gap: var(--space-5);
   }
 
-  .projects > :global(*),
-  .explorations > :global(*),
   .about > * {
     grid-column: span 12;
   }
@@ -194,16 +250,51 @@ const explorations = await published('explorations');
     align-self: end;
   }
 
-  @media (min-width: 40rem) {
-    .explorations > :global(*) {
-      grid-column: span 6;
-    }
-  }
-
   @media (min-width: 56rem) {
-    .projects > :global(*),
-    .explorations > :global(*) {
-      grid-column: span 4;
+    .hero {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: center;
+    }
+
+    .hero-text {
+      grid-column: 1 / span 7;
+    }
+
+    .hero-art {
+      grid-column: 8 / span 5;
+      align-self: stretch;
+      min-height: 18rem;
+    }
+
+    .featured[data-layout='row'] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .row-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .featured[data-layout='stack'] {
+      row-gap: var(--space-7);
+    }
+
+    .featured[data-layout='stack'] > :global(.card) {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: start;
+    }
+
+    .featured[data-layout='stack'] > :global(.card .frame) {
+      grid-column: 1 / span 7;
+      max-height: 60vh;
+    }
+
+    .featured[data-layout='stack'] > :global(.card .text) {
+      grid-column: 8 / span 5;
+    }
+
+    .featured[data-layout='stack'] > :global(.card.no-image .text) {
+      grid-column: 1 / span 7;
     }
 
     .about-text {

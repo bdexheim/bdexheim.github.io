@@ -1,0 +1,224 @@
+---
+interface Props {
+  caption?: string;
+}
+
+const { caption } = Astro.props;
+
+type Kind = 'agent' | 'people' | 'only' | 'prep';
+const phases = ['Before', 'Kickoff', 'Activity 1', 'Share-out', 'Activity 2', 'Interpret', 'Wrap', 'After'];
+const humanOnly = new Set([3, 5]);
+
+const lanes: { name: string; note?: string; cells: [number, string, Kind][] }[] = [
+  {
+    name: 'Facilitator',
+    cells: [
+      [0, 'Plan activities', 'prep'],
+      [1, 'Frame the goal', 'prep'],
+      [6, 'Assign next steps', 'prep'],
+    ],
+  },
+  {
+    name: 'Team',
+    note: 'People',
+    cells: [
+      [1, 'Align', 'people'],
+      [2, 'Each takes a viewpoint', 'people'],
+      [3, 'Share findings', 'only'],
+      [4, 'Same question, each person', 'people'],
+      [5, 'Debate and decide', 'only'],
+      [6, 'Decide', 'people'],
+    ],
+  },
+  {
+    name: 'Agents',
+    note: 'One per person',
+    cells: [
+      [0, 'Sort the research', 'agent'],
+      [2, 'Three viewpoints', 'agent'],
+      [4, 'Side-by-side ideas', 'agent'],
+      [7, 'Check what connects', 'agent'],
+    ],
+  },
+];
+
+const legend: [Kind | 'empty', string][] = [
+  ['agent', 'Agent work'],
+  ['people', 'People working'],
+  ['only', 'People only'],
+  ['prep', 'Facilitator prep'],
+  ['empty', 'No agents in the room'],
+];
+---
+
+<figure class="anatomy figure wide">
+  <div class="scroll">
+    <div class="an-grid" role="table" aria-label="Anatomy of a working session">
+      <div class="an-row head" role="row">
+        <span role="columnheader"></span>
+        {
+          phases.map((p, i) => (
+            <span role="columnheader" class:list={['phase', humanOnly.has(i) && 'is-human']}>
+              {p}
+            </span>
+          ))
+        }
+      </div>
+      {
+        lanes.map((lane) => (
+          <div class="an-row" role="row">
+            <span class="lane" role="rowheader">
+              {lane.name}
+              {lane.note && <span class="lane-note">{lane.note}</span>}
+            </span>
+            {phases.map((_, i) => {
+              const cell = lane.cells.find((c) => c[0] === i);
+              return (
+                <span role="cell" class:list={['slot', humanOnly.has(i) && 'is-human']}>
+                  {cell && <span class:list={['block', `is-${cell[2]}`]}>{cell[1]}</span>}
+                </span>
+              );
+            })}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <ul class="legend">
+    {
+      legend.map(([k, label]) => (
+        <li>
+          <span class:list={['swatch', `is-${k}`]} aria-hidden="true" />
+          {label}
+        </li>
+      ))
+    }
+  </ul>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .anatomy {
+    margin: 0;
+  }
+
+  .scroll {
+    overflow-x: auto;
+  }
+
+  .an-grid {
+    min-width: 52rem;
+  }
+
+  .an-row {
+    display: grid;
+    grid-template-columns: 8.5rem repeat(8, minmax(0, 1fr));
+    column-gap: var(--space-2);
+  }
+
+  .an-row + .an-row {
+    border-top: var(--rule);
+  }
+
+  .phase {
+    padding-bottom: var(--space-3);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+
+  .lane {
+    align-self: center;
+    font-weight: var(--weight-semibold);
+  }
+
+  .lane-note {
+    display: block;
+    font-size: var(--step--1);
+    font-weight: var(--weight-regular, 400);
+    color: var(--color-text-muted);
+  }
+
+  .slot {
+    display: flex;
+    align-items: center;
+    min-height: 5rem;
+    padding-block: var(--space-3);
+  }
+
+  .slot.is-human {
+    background-image: linear-gradient(var(--color-text-muted) 50%, transparent 50%),
+      linear-gradient(var(--color-text-muted) 50%, transparent 50%);
+    background-size: 1px 6px;
+    background-position: left top, right top;
+    background-repeat: repeat-y;
+  }
+
+  .block {
+    width: 100%;
+    padding: var(--space-2);
+    font-size: var(--step--1);
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .is-agent {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .is-people {
+    border: 1px solid var(--color-text);
+  }
+
+  .is-only {
+    border: 2px solid var(--color-text);
+    font-weight: var(--weight-semibold);
+  }
+
+  .is-prep {
+    background: var(--color-mat);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-4);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .swatch {
+    display: inline-block;
+    width: 1.25rem;
+    height: 0.9rem;
+  }
+
+  .swatch.is-people {
+    border: 1px solid var(--color-text);
+  }
+
+  .swatch.is-only {
+    border: 2px solid var(--color-text);
+  }
+
+  .swatch.is-empty {
+    border: 1px dashed var(--color-text-muted);
+  }
+
+  figcaption {
+    margin-top: var(--space-4);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+    max-width: var(--measure);
+  }
+</style>

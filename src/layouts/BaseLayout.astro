@@ -26,7 +26,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <html lang="en" class:list={[theme === 'dark' && 'theme-dark']}>
   <head>
     <meta charset="utf-8" />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // Review toggles: ?caption=rule, ?column=center, ?idea=trio
+      for (const [k, v] of new URLSearchParams(location.search)) {
+        if (['caption', 'column', 'idea'].includes(k)) document.documentElement.dataset[k] = v;
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />

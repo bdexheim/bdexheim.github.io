@@ -86,21 +86,35 @@ export function renderSankey(
   const path = sankeyLinkHorizontal<N, L>();
   const parts: string[] = [];
   const dim = selected.length > 0;
+  const onPath = new Set<string>();
+  for (const pi of selected) {
+    const c = careers[pi];
+    for (let i = 0; i < YEARS.length - 1; i++) onPath.add(`${YEARS[i]}-${c[i]}>${YEARS[i + 1]}-${c[i + 1]}`);
+  }
+  const linkOpacity = (l: GL) => {
+    if (dim) return onPath.has(`${(l.source as GN).id}>${(l.target as GN).id}`) ? 0.4 : 0.1;
+    if (l.s === INACTIVE || l.t === INACTIVE) return 0.3;
+    if (l.s === STARTER || l.t === STARTER) return 0.5;
+    return 0.9;
+  };
 
   parts.push(
     el(
       'g',
       { class: 'sk-links', 'fill-opacity': 0 },
-      (graph.links as GL[]).map((l) =>
-        el('path', {
-          style: `--c:${(l.source as GN).year - YEARS[0]}`,
+      (graph.links as GL[]).map((l) => {
+        const from = (l.source as GN).year;
+        return el('path', {
+          style: `--c:${from - YEARS[0]}`,
+          pathLength: 1,
           d: path(l) ?? '',
           stroke: stateColor(l.s, k),
           'stroke-width': Math.max(1, l.width ?? 1),
-          'stroke-opacity': dim ? 0.06 : 0.2,
+          'stroke-opacity': linkOpacity(l),
           fill: 'none',
-        }),
-      ),
+          'data-tip': `${from} → ${from + 1}\n${stateName(l.s, labels)} → ${stateName(l.t, labels)}\n${l.value} ${l.value === 1 ? 'pitcher' : 'pitchers'}`,
+        });
+      }),
     ),
   );
 
@@ -111,8 +125,15 @@ export function renderSankey(
       (graph.nodes as GN[]).map((n) =>
         el(
           'rect',
-          { style: `--c:${n.year - YEARS[0]}`, x: n.x0!, y: n.y0!, width: n.x1! - n.x0!, height: Math.max(1, n.y1! - n.y0!), fill: stateColor(n.state, k) },
-          el('title', {}, `${n.year}: ${stateName(n.state, labels)}, ${n.value} pitchers`),
+          {
+            style: `--c:${n.year - YEARS[0]}`,
+            x: n.x0!,
+            y: n.y0!,
+            width: n.x1! - n.x0!,
+            height: Math.max(1, n.y1! - n.y0!),
+            fill: stateColor(n.state, k),
+            'data-tip': `${n.year}: ${stateName(n.state, labels)}\n${n.value} ${n.value === 1 ? 'pitcher' : 'pitchers'}`,
+          },
         ),
       ),
     ),
@@ -147,7 +168,15 @@ export function renderSankey(
       const x1 = b.x0!;
       const mx = (x0 + x1) / 2;
       const d = `M${x0.toFixed(1)},${y0.toFixed(1)}C${mx.toFixed(1)},${y0.toFixed(1)} ${mx.toFixed(1)},${y1.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`;
-      segs.push(el('path', { style: `--c:${i}`, pathLength: 1, d, stroke: stateColor(c[i] === INACTIVE ? c[i + 1] : c[i], k) }));
+      segs.push(
+        el('path', {
+          style: `--c:${i}`,
+          pathLength: 1,
+          d,
+          stroke: stateColor(c[i] === INACTIVE ? c[i + 1] : c[i], k),
+          'data-tip': `${names[pi]}, ${YEARS[i]} → ${YEARS[i + 1]}\n${stateName(c[i], labels)} → ${stateName(c[i + 1], labels)}`,
+        }),
+      );
       if (c[i + 1] !== INACTIVE) (lastPoint = [x1, y1]), (lastCol = i + 1);
       else if (c[i] !== INACTIVE) (lastPoint = [x0, y0]), (lastCol = i);
     }

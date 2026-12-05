@@ -1,5 +1,5 @@
 ---
-title: Inclusive Design for Education
+title: "Inclusive Design: Global weather you can feel"
 summary: A lesson on seasonal weather you can see and hear in VR and feel through heat and wind, built to spark curiosity about other places.
 year: 2024
 order: 4
@@ -16,18 +16,25 @@ hero: ../../assets/explorations/inclusive-education/full-prototype.jpg
 heroAlt: A student wearing a Google Cardboard headset with one hand on an Arduino-powered heat and wind add-on
 heroCaption: Testing the prototype with Google Cardboard and the Arduino sensor add-on.
 heroFit: contain
+cardFocus: "50% 85%"
+metaLine: Team of three · Inclusive design · Fall 2024
+description: >-
+  Drawing on Bess Williamson and Kat Holmes, among others, our team designed an inclusive lesson about seasonal
+  weather. I designed and built the immersive part: a VR experience for desktop and Google Cardboard, plus an Arduino
+  add-on. Students choose a scene by looking at it, such as Chicago in winter beside the Bean; audio sets the place,
+  while Peltier plates and fans recreate the temperature and wind. Vision is not the only sense.
+heroFocus: "50% 70%"
+secondImage:
+  src: ../../assets/explorations/inclusive-education/vr-scene.jpg
+  alt: The Chicago in Summer scene tile in the VR home screen, showing the Bean in Millennium Park
+  caption: "Students choose a scene by looking at it. [CHECK: crop is low resolution]"
+steps:
+  caption: "A next step: students capture their own weather and share it with classrooms elsewhere."
+  items:
+    - title: Capture
+      text: Students measure temperature and humidity with a wearable, take a 360° photo and record audio.
+    - title: Generate
+      text: The app turns the readings, photo and audio into a scene, pinned to a map by date.
+    - title: Experience
+      text: Students choose a scene to see, hear and feel through VR and the Arduino add-on.
 ---
-
-import Figure from '../../components/Figure.astro';
-import home from '../../assets/explorations/inclusive-education/inclusivedesign-small.jpg';
-import next from '../../assets/explorations/inclusive-education/futureconsiderations.jpg';
-
-Drawing on Bess Williamson and Kat Holmes, among others, our team designed an inclusive lesson about seasonal weather patterns. I designed and built the immersive part: a VR experience that runs on desktop and Google Cardboard, plus an Arduino add-on.
-
-Students choose a scene by looking at it, such as Chicago in winter, right next to the Bean, and audio sets the place. At the same time, Arduino-controlled Peltier plates and fans recreate the temperature and the wind.
-
-<Figure src={home} alt="VR home screen with scenes for Chicago in summer and winter and Bangalore in rainy and dry seasons" caption="The VR home screen, with gaze-based scene selection." ratio="1/1" fit="contain" />
-
-Vision is not the only sense. Bringing in sound and touch made the experience more inclusive, and more immersive for everyone.
-
-<Figure src={next} alt="Diagram of next steps: students measure weather with a wearable device, upload it, and share generated scenes with others" caption="A next step: students capture their own weather and share it with classrooms elsewhere." ratio="16/9" fit="contain" class="wide" />

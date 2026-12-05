@@ -2,18 +2,21 @@
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
-export type Ratio = '16/9' | '3/2' | '4/3' | '1/1' | '4/5';
+export type Ratio = '16/9' | '3/2' | '4/3' | '1/1' | '4/5' | 'auto';
 export type Fit = 'cover' | 'contain';
 
 interface Props {
   src: ImageMetadata;
   alt: string;
-  caption: string;
+  caption?: string;
   credit?: string;
   ratio?: Ratio;
   fit?: Fit;
   sizes?: string;
   loading?: 'lazy' | 'eager';
+  priority?: boolean;
+  line?: boolean;
+  lead?: boolean;
   class?: string;
 }
 
@@ -26,15 +29,20 @@ const {
   fit = 'cover',
   sizes = '(min-width: 75rem) 75rem, 100vw',
   loading = 'lazy',
+  priority = false,
+  line = false,
+  lead = false,
   class: className,
 } = Astro.props;
+
+const [rw, rh] = ratio === 'auto' ? [src.width, src.height] : ratio.split('/').map(Number);
 
 const widths = [480, 800, 1200, 1600, 2400].filter((w) => w <= src.width);
 if (widths.length === 0 || widths[widths.length - 1] < src.width) widths.push(src.width);
 ---
 
-<figure class:list={['figure', className]} data-fit={fit}>
-  <div class="frame" style={`aspect-ratio: ${ratio}`}>
+<figure class:list={['figure', line && 'is-line', className]} data-fit={fit} style={`--ar: ${(rw / rh).toFixed(4)}`}>
+  <div class="frame" style={`aspect-ratio: ${rw}/${rh}`}>
     <Picture
       src={src}
       alt={alt}
@@ -42,14 +50,21 @@ if (widths.length === 0 || widths[widths.length - 1] < src.width) widths.push(sr
       sizes={sizes}
       formats={['avif']}
       fallbackFormat="webp"
-      loading={loading}
-      decoding="async"
+      loading={priority ? 'eager' : loading}
+      decoding={priority ? 'sync' : 'async'}
+      fetchpriority={priority ? 'high' : undefined}
     />
   </div>
-  <figcaption>
-    {caption}
-    {credit && <span class="credit">{credit}</span>}
-  </figcaption>
+  {
+    caption && (
+      <figcaption class:list={[lead && 'is-lead']}>
+        <span class="caption-text">
+          {caption}
+          {credit && <span class="credit">{credit}</span>}
+        </span>
+      </figcaption>
+    )
+  }
 </figure>
 
 <style>
@@ -60,7 +75,6 @@ if (widths.length === 0 || widths[widths.length - 1] < src.width) widths.push(sr
   .frame {
     width: 100%;
     overflow: hidden;
-    background: var(--color-mat);
   }
 
   .frame :global(picture),
@@ -73,22 +87,45 @@ if (widths.length === 0 || widths[widths.length - 1] < src.width) widths.push(sr
     object-fit: cover;
   }
 
-  [data-fit='contain'] .frame {
-    padding: clamp(var(--space-4), 4%, var(--space-7));
-  }
-
   [data-fit='contain'] .frame :global(img) {
     object-fit: contain;
   }
 
+  .is-line .frame :global(img) {
+    mix-blend-mode: multiply;
+  }
+
+  :global(.theme-dark) .is-line .frame :global(img) {
+    mix-blend-mode: normal;
+  }
+
   figcaption {
     margin-top: var(--space-3);
-    padding-top: var(--space-2);
-    border-top: var(--rule);
     font-size: var(--step--1);
     line-height: var(--leading-snug);
     color: var(--color-text-muted);
+  }
+
+  .caption-text {
+    display: block;
     max-width: var(--measure);
+  }
+
+  figcaption.is-lead {
+    margin-top: var(--space-4);
+    font-size: var(--step-1);
+    line-height: var(--leading-snug);
+    color: var(--color-text);
+  }
+
+  :global(html[data-caption='rule']) figcaption.is-lead {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  :global(html[data-caption='rule']) figcaption {
+    padding-top: var(--space-2);
+    border-top: var(--rule);
   }
 
   .credit {

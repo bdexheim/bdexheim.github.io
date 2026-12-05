@@ -72,7 +72,7 @@ export function renderNetwork(season: Season, o: NetOptions): string {
   const w = scaleLinear().domain([1, o.maxHandoffs]).range([0.75, Math.max(3, maxR * 0.6)]).clamp(true);
 
   const axisAt = vertical ? m.left + 8 : m.top + innerH * 0.52;
-  const room = vertical ? innerW - 16 : innerH * 0.46;
+  const room = vertical ? innerW - 24 : innerH * 0.42;
   const k = Math.min(1, room / (span / 2));
   const point = (id: string) => {
     const p = pos(id) ?? 0;

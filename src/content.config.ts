@@ -12,6 +12,15 @@ const requiredWhenPublished = <T extends { draft: boolean; status: string }>(fie
     }
   };
 
+const card = <I extends z.ZodType>(image: () => I) => ({
+  cardImage: image().optional(),
+  cardAlt: z.string().optional(),
+  cardFocus: z.string().default('50% 50%'),
+  cardFit: z.enum(['cover', 'contain']).default('cover'),
+  highlight: z.string().optional(),
+  cardSummary: z.string().optional(),
+});
+
 const caseStudies = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/case-studies' }),
   schema: ({ image }) =>
@@ -33,6 +42,7 @@ const caseStudies = defineCollection({
         heroAlt: z.string().optional(),
         heroCaption: z.string().optional(),
         heroFit: z.enum(['cover', 'contain']).default('cover'),
+        ...card(image),
         outcomes: z.array(z.string()).default([]),
         confidentiality: z.string().optional(),
       })
@@ -56,9 +66,19 @@ const projects = defineCollection({
       heroAlt: z.string(),
       heroCaption: z.string().optional(),
       heroFit: z.enum(['cover', 'contain']).default('cover'),
+      heroLine: z.boolean().default(false),
+      heroTop: z.boolean().default(true),
+      course: z.string().optional(),
+      listing: z.enum(['projects', 'explorations']).default('projects'),
+      year: z.number().optional(),
+      ...card(image),
       links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
       external: z.object({ label: z.string(), href: z.url() }).optional(),
       theme: z.enum(['light', 'dark']).default('light'),
+      design: z.enum(['current', 'next']).default('current'),
+      roleNote: z.string().optional(),
+      disclaimer: z.string().optional(),
+      notes: z.array(z.string()).default([]),
     }),
 });
 
@@ -75,6 +95,7 @@ const explorations = defineCollection({
       heroAlt: z.string(),
       heroCaption: z.string().optional(),
       heroFit: z.enum(['cover', 'contain']).default('cover'),
+      ...card(image),
       category: z.string().default('Exploration'),
       role: z.string(),
       timeline: z.string(),
@@ -83,6 +104,17 @@ const explorations = defineCollection({
       links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
       external: z.object({ label: z.string(), href: z.url() }).optional(),
       theme: z.enum(['light', 'dark']).default('light'),
+      template: z.enum(['spread', 'story', 'long']).default('spread'),
+      metaLine: z.string().optional(),
+      description: z.string().optional(),
+      heroFocus: z.string().default('50% 50%'),
+      secondImage: z
+        .object({ src: image(), alt: z.string(), caption: z.string().optional(), line: z.boolean().optional(), fit: z.enum(['cover', 'contain']).default('cover') })
+        .optional(),
+      steps: z
+        .object({ caption: z.string().optional(), items: z.array(z.object({ title: z.string(), text: z.string() })) })
+        .optional(),
+      gallery: z.array(z.object({ src: image(), alt: z.string(), caption: z.string().optional(), line: z.boolean().optional() })).default([]),
     }),
 });
 

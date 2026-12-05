@@ -2,7 +2,7 @@
 title: Roll & Gather
 summary: A tabletop pasta roller that moves the work from the edge of the counter to the middle of the table, so making fresh pasta becomes something people do together.
 category: Product concept
-order: 3
+order: 1
 role: Product designer (solo project)
 timeline: Aug – Oct 2026
 methods:
@@ -12,86 +12,104 @@ methods:
 hero: ../../assets/projects/roll-and-gather/render-tabletop.jpg
 heroAlt: Render of a pasta roller with a long wooden board that slides beneath the roller
 heroCaption: Roll & Gather, modeled in Shapr3D.
+design: next
+cardSummary: "A tabletop pasta roller that moves the work from the edge of the counter to the middle of the table."
 ---
 
 import Figure from '../../components/Figure.astro';
-import Statement from '../../components/story/Statement.astro';
-import Triad from '../../components/story/Triad.astro';
-import pastaNight from '../../assets/projects/roll-and-gather/pasta-night.jpg';
+import TwoTone from '../../components/page/TwoTone.astro';
+import Spread from '../../components/page/Spread.astro';
+import ComparisonTable from '../../components/page/ComparisonTable.astro';
+import tablePhoto from '../../assets/projects/roll-and-gather/table-photo.jpg';
+import nightStretch from '../../assets/projects/roll-and-gather/night-stretch.jpg';
+import nightDrying from '../../assets/projects/roll-and-gather/night-drying.jpg';
 import firstMachine from '../../assets/projects/roll-and-gather/story-first-machine.jpg';
 import oneAtATime from '../../assets/projects/roll-and-gather/story-one-at-a-time.jpg';
 import counterPosture from '../../assets/projects/roll-and-gather/counter-posture.jpg';
-import renderGemini from '../../assets/projects/roll-and-gather/render-gemini.jpg';
+import renderClean from '../../assets/projects/roll-and-gather/render-clean.jpg';
 import advanceReverse from '../../assets/projects/roll-and-gather/advance-reverse.jpg';
 import components from '../../assets/projects/roll-and-gather/components.jpg';
-import sequence from '../../assets/projects/roll-and-gather/sequence.jpg';
+import stepSetup from '../../assets/projects/roll-and-gather/step-setup.jpg';
+import stepAdjust from '../../assets/projects/roll-and-gather/step-adjust.jpg';
+import stepCut from '../../assets/projects/roll-and-gather/step-cut.jpg';
 import afterTabletop from '../../assets/projects/roll-and-gather/after-tabletop.jpg';
 import drawings from '../../assets/projects/roll-and-gather/drawings.jpg';
-import prototypeCardboard from '../../assets/projects/roll-and-gather/prototype-cardboard.jpg';
 import prototypeHands from '../../assets/projects/roll-and-gather/prototype-hands.jpg';
+import prototypeSecond from '../../assets/projects/roll-and-gather/prototype-second.jpg';
 
-<Statement kicker="The idea">From the edge of the counter <em>to the tabletop.</em></Statement>
+<TwoTone kicker="The idea" first="From the edge of the counter" second="to the tabletop." size="section" />
 
 Fresh pasta is not only delicious; the process of making it is also an opportunity to be fully in the moment.
 
-<Figure src={pastaNight} alt="Photos of a fresh pasta night: dough on the stove, cut noodles drying, and a plate of pasta beside a glass of red wine" caption="A fresh pasta night at home." ratio="3/2" fit="contain" />
+<Figure class="variant-single" src={tablePhoto} alt="A plate of fresh pasta beside a bottle of red wine and two glasses on a wooden table" caption="A fresh pasta night at home." ratio="auto" />
 
-A couple gets their first pasta machine, excited to start a new ritual together. The pasta is delicious. They hope to make fresh pasta a Sunday ritual. But there is only room for one to make it. The process is not shared.
-
-<div class="pair wide">
-  <Figure src={firstMachine} alt="Line drawing of a couple eating pasta together at a round table" caption="The pasta is delicious." ratio="3/2" fit="contain" />
-  <Figure src={oneAtATime} alt="Line drawing of one person cranking a pasta machine at the counter while the other stands and watches" caption="But only one person can make it." ratio="3/2" fit="contain" />
+<div class="trio variant-trio">
+  <Figure src={nightStretch} alt="Stretching a long sheet of fresh pasta dough in the kitchen" ratio="4/3" />
+  <Figure src={nightDrying} alt="A tray of freshly cut noodles drying beside the stove" ratio="4/3" />
+  <Figure src={tablePhoto} alt="A plate of fresh pasta beside a bottle of red wine and two glasses on a wooden table" caption="A fresh pasta night at home." ratio="4/3" />
 </div>
 
-<Statement kicker="The insight">Pasta brings people together. <em>The machine does not.</em></Statement>
+A couple gets their first pasta machine, excited to start a new ritual together. They hope to make fresh pasta a Sunday ritual. But there is only room for one to make it. The process is not shared.
 
-<Figure src={counterPosture} alt="Line drawing of one person standing at a counter-clamped pasta machine, with their standing area marked on the floor" caption="The clamp-to-counter machine sets up a single person in a standing, task-completion stance." ratio="1/1" fit="contain" />
+<div class="pair">
+  <Figure line lead src={firstMachine} alt="Line drawing of a couple eating pasta together at a round table" caption="The pasta is delicious." ratio="3/2" fit="contain" />
+  <Figure line lead src={oneAtATime} alt="Line drawing of one person cranking a pasta machine at the counter while the other stands and watches" caption="But only one person can make it." ratio="3/2" fit="contain" />
+</div>
 
-Three things about the machine keep the process to one person. Each one points to what a shared design needs.
+<TwoTone kicker="The insight" first="Pasta brings people together." second="The machine does not." />
 
-<Triad
-  reasonLabel="Why it does not"
-  principleLabel="Design for"
-  items={[
-    {
-      reason: ['One crank', 'The crank is the solo touchpoint for rolling the dough into sheets, and the only crank for cutting pasta.'],
-      principle: ['Multiple interaction points', 'Several people can take part, whether that is rolling, inspecting, adding flour or adjusting.'],
-    },
-    {
-      reason: ['One vantage', 'The clamp and form force setup on the edge of the counter. Only one person consistently sees the progress.'],
-      principle: ['Shared sightlines', 'The dough stays visible from multiple angles, so the transformation is witnessed together.'],
-    },
-    {
-      reason: ['One posture', 'The clamp-to-counter design places one person standing in a task-completion stance.'],
-      principle: ['A pace and comfort worth lingering in', 'An activity to settle into, with an unhurried pace and a comfortable posture.'],
-    },
+<Spread half line src={counterPosture} alt="Line drawing of one person standing at a counter-clamped pasta machine, with their standing area marked on the floor" caption="The clamp-to-counter machine sets up a single person in a standing, task-completion stance." ratio="auto" fit="contain">
+  Three things about the machine keep the process to one person. Each one points to what a shared design needs.
+</Spread>
+
+<ComparisonTable
+  rows={['Today', 'Design for']}
+  columns={[
+    [
+      { title: 'One crank', text: 'One crank does all the rolling and cutting, so one person works it. [CHECK]' },
+      { title: 'Many hands', text: 'Several people can roll, check, flour or adjust at the same time. [CHECK]' },
+    ],
+    [
+      { title: 'One vantage', text: 'Clamped to the counter edge, only the person cranking sees the dough. [CHECK]' },
+      { title: 'Shared sightlines', text: 'The dough stays in view from every seat around the table. [CHECK]' },
+    ],
+    [
+      { title: 'One posture', text: 'Standing at the counter puts one person in a get-it-done stance. [CHECK]' },
+      { title: 'Room to linger', text: 'Seated and unhurried, an activity people settle into together. [CHECK]' },
+    ],
   ]}
 />
 
-<Statement kicker="The concept">Roll & Gather, <em>for the ritual of making pasta together.</em></Statement>
+<TwoTone kicker="The concept" first="Roll & Gather," second="for the ritual of making pasta together." size="section" />
 
-<Figure src={renderGemini} alt="Render of Roll & Gather on a wooden kitchen table with chairs around it and a sheet of pasta on the board" caption="Roll & Gather at the kitchen table." credit="Gemini-assisted image based on a Shapr3D model I created." class="wide" />
+<Figure src={renderClean} alt="Render of Roll & Gather on a wooden kitchen table with chairs around it and a sheet of pasta on the board" caption="Roll & Gather at the kitchen table." credit="Gemini-assisted image based on a Shapr3D model I created." class="wide" ratio="auto" />
 
-Instead of a crank, a rolling cutting board advances and reverses to move the dough under the roller, and a thickness control dial sets the height of the roller. Anyone at the table can push the board, check the sheet or dust it with flour.
+<Spread line src={advanceReverse} alt="Line drawing showing the cutting board sliding back and forth beneath the roller, with the thickness dial on the side" caption="The board moves the dough; the dial sets the roller height." ratio="auto" fit="contain">
+  Instead of a crank, a rolling cutting board advances and reverses to move the dough under the roller, and a thickness control dial sets the height of the roller. Anyone at the table can push the board, check the sheet or dust it with flour.
+</Spread>
 
-<Figure src={advanceReverse} alt="Line drawing showing the cutting board sliding back and forth beneath the roller, with the thickness dial on the side" caption="Tabletop advance-and-reverse: the board moves the dough; the dial sets the roller height." ratio="3/2" fit="contain" />
+<TwoTone kicker="How it works" first="Seven parts, no clamp. [CHECK]" size="section" />
 
-<Figure src={components} alt="Labeled line drawing of the components: roller release button, U-bridge handle, roller, thickness control dial, rolling cutting board, base and track rollers" caption="Components." ratio="16/9" fit="contain" class="wide" />
+<Figure line src={components} alt="Labeled line drawing of the components: roller release button, U-bridge handle, roller, thickness control dial, rolling cutting board, base and track rollers" ratio="auto" fit="contain" class="wide" />
 
-<Figure src={sequence} alt="Three line drawings: dough on the board ready to roll, a thinner sheet after adjusting the height, and the board removed with cut pasta" caption="From a ball of dough to cut pasta: set up and start rolling, adjust the height and keep rolling, then remove the board to cut or form pasta." ratio="16/9" fit="contain" class="wide" />
-
-<div class="pair wide reveal">
-  <Figure src={oneAtATime} alt="Line drawing of one person cranking a pasta machine at the counter while the other watches" caption="From the edge of the counter…" ratio="4/3" fit="contain" />
-  <Figure src={afterTabletop} alt="Line drawing of two people seated at a table, sharing Roll & Gather between them" caption="…to the tabletop." ratio="4/3" fit="contain" />
+<div class="trio">
+  <Figure line src={stepSetup} alt="Line drawing of a ball of dough on the board, ready to roll" caption="Set up and start rolling." ratio="auto" fit="contain" />
+  <Figure line src={stepAdjust} alt="Line drawing of a thinner sheet of dough after adjusting the roller height" caption="Adjust the height and keep rolling." ratio="auto" fit="contain" />
+  <Figure line src={stepCut} alt="Line drawing of the board removed, with the sheet cut into noodles" caption="Remove the board to cut or form pasta." ratio="auto" fit="contain" />
 </div>
 
-## Making it
+<TwoTone kicker="Making it" first="Two rounds of cardboard prototypes." size="section" />
 
-Two rounds of prototypes. The first refined the mechanism: how the board advances and reverses beneath the roller. The second, more refined prototype worked out the dimensions, proportions and interaction points, so several people could reach the board, the dial and the dough from around a table.
+The first refined the mechanism: how the board advances and reverses beneath the roller. The second, more refined prototype worked out the dimensions, proportions and interaction points, so several people could reach the board, the dial and the dough from around a table.
 
-<div class="pair wide">
-  <Figure src={prototypeHands} alt="Hands sliding a cardboard board beneath a prototype roller" caption="First prototype: refining the advance-and-reverse mechanism." ratio="3/2" fit="contain" />
-  <Figure src={prototypeCardboard} alt="Cardboard and paper prototype of the roller and sliding board on a studio table" caption="Second prototype: refining dimensions, proportions and interaction points." ratio="3/2" fit="contain" />
+<div class="pair">
+  <Figure src={prototypeHands} alt="Hands sliding a cardboard board beneath a prototype roller" caption="First prototype: the advance-and-reverse mechanism." ratio="4/3" />
+  <Figure src={prototypeSecond} alt="Cardboard and foam-board prototype of the roller and sliding board on a studio table" caption="Second prototype: dimensions, proportions and interaction points." ratio="4/3" />
 </div>
 
-<Figure src={drawings} alt="Technical drawing of the pasta roller with orthographic views and dimensions in inches" caption="Technical drawings from the Shapr3D model." ratio="16/9" fit="contain" class="wide" />
+<Figure line src={drawings} alt="Technical drawing of the pasta roller with orthographic views and dimensions in inches" caption="Technical drawings from the Shapr3D model." ratio="auto" fit="contain" class="wide" />
+
+<div class="pair closing">
+  <Figure line lead src={oneAtATime} alt="Line drawing of one person cranking a pasta machine at the counter while the other watches" caption="From the edge of the counter…" ratio="4/3" fit="contain" />
+  <Figure line lead src={afterTabletop} alt="Line drawing of two people seated at a table, sharing Roll & Gather between them" caption="…to the tabletop." ratio="4/3" fit="contain" />
+</div>

@@ -77,10 +77,12 @@ const descriptions = defaults.map((i) => describePath(data.names[i], data.career
   import meta from '../../data/bullpens/archetypes.json';
   import { renderSankey, describePath } from '../../scripts/bullpens/sankey';
   import { setupPicker } from '../../scripts/bullpens/picker';
+  import { attachTooltip } from '../../scripts/bullpens/tooltip';
 
   const root = document.querySelector<HTMLElement>('[data-sankey]');
   if (root) {
     const slot = root.querySelector<HTMLElement>('[data-slot]')!;
+    attachTooltip(root);
     const paths = root.querySelector<HTMLElement>('[data-paths]')!;
     const defaults = ['Rich Hill', 'Joel Zumaya', 'zeidj001'].map((n) => data.names.indexOf(n)).filter((i) => i >= 0);
     let selected = defaults;
@@ -110,7 +112,7 @@ const descriptions = defaults.map((i) => describePath(data.names[i], data.career
       slot.classList.remove('is-waiting', 'is-playing');
       void slot.offsetWidth;
       slot.classList.add('is-playing');
-      timer = window.setTimeout(() => slot.classList.remove('is-playing'), 10 * 320 + 900);
+      timer = window.setTimeout(() => slot.classList.remove('is-playing'), 11 * 1000 + 600);
     };
     if (!reduce) {
       slot.classList.add('is-waiting');

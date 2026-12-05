@@ -9,12 +9,14 @@ status: in-progress
 meta: U.S. Department of Education (NAGB, NCES) · Education First · 2026
 order: 1
 role: Design researcher and AI strategist
-category: Design research
+category: Design research · Strategy
 hero: ../../assets/case-studies/naep-workshop.jpg
 heroAlt: A hand writing on a sticky note during a workshop, beneath the prompt “When I look at NAEP data…”
 team: []
 methods: []
 outcomes: []
+cardSummary: "Scoping and research that focused Next-Gen NAEP on how its data reaches people: a leadership workshop, 30+ stakeholder interviews and a national workshop."
+highlight: "30+ stakeholder interviews across state, district, federal, research and media"
 ---
 
 ## Context

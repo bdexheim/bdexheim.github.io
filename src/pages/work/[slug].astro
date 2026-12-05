@@ -2,11 +2,12 @@
 import { render } from 'astro:content';
 import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
-import { published, workHref } from '../../lib/content';
+import ProjectPage from '../../layouts/ProjectPage.astro';
+import { published, workProjects, workHref } from '../../lib/content';
 
 export async function getStaticPaths() {
   const caseStudies = await published('caseStudies');
-  const projects = await published('projects');
+  const projects = await workProjects();
   const all = [
     ...caseStudies.map((entry) => ({ kind: 'case' as const, entry })),
     ...projects.map((entry) => ({ kind: 'project' as const, entry })),
@@ -27,6 +28,10 @@ const { Content } = await render(entry);
     <CaseStudyLayout entry={entry} next={next}>
       <Content />
     </CaseStudyLayout>
+  ) : entry.data.design === 'next' ? (
+    <ProjectPage entry={entry} next={next}>
+      <Content />
+    </ProjectPage>
   ) : (
     <ProjectLayout entry={entry} next={next}>
       <Content />

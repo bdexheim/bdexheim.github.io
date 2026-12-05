@@ -78,6 +78,7 @@ const colors = archetypeColors(meta.k);
     <div class="league-body">
       <figure class="league-chart">
         <div class="chart-slot" data-slot set:html={staticSvg} />
+        <p class="muted fig-note">Hover a line to see the pitcher and the move. Click a line to follow that pitcher; each one you follow gets its own color.</p>
         <figcaption class="visually-hidden" data-caption>
           Teams arranged in a circle by division. Lines connect teams a relief pitcher moved between, colored by archetype.
         </figcaption>
@@ -115,6 +116,7 @@ const colors = archetypeColors(meta.k);
   import { renderLeague, movesFor, short, type League, type LeagueView } from '../../scripts/bullpens/league';
   import { archetypeColors } from '../../scripts/bullpens/palette';
   import { setupPicker } from '../../scripts/bullpens/picker';
+  import { attachTooltip } from '../../scripts/bullpens/tooltip';
 
   const league = leagueJson as unknown as League;
   const root = document.querySelector<HTMLElement>('[data-league]');
@@ -128,6 +130,14 @@ const colors = archetypeColors(meta.k);
     const colors = archetypeColors(meta.k);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const v: LeagueView = { year: 2015, state: null, pitchers: [], team: null };
+    const PITCHER_COLORS = ['#e66465', '#9db0ff', '#f2c14e', '#5fd3a6', '#d98cf2', '#f28c38'];
+    const swatch = (p: number) => PITCHER_COLORS[p % PITCHER_COLORS.length];
+    const text = {
+      pitcherNames: careers.names,
+      labels: meta.labels,
+      pitcherColor: (i: number) => swatch(Math.max(0, v.pitchers.indexOf(i))),
+    };
+    attachTooltip(slot.closest<HTMLElement>('.league-chart')!);
     let timer = 0;
 
     const teamInfo = () => {
@@ -179,7 +189,7 @@ const colors = archetypeColors(meta.k);
     const draw = () => {
       const w = slot.clientWidth;
       const size = Math.min(w, 760);
-      slot.innerHTML = renderLeague(league, v, w, size, names, meta.k);
+      slot.innerHTML = renderLeague(league, v, w, size, names, meta.k, text);
       const moves = movesFor(league, v);
       const period = v.year === 'all' ? 'From 2005 to 2015' : `In ${v.year}`;
       summary.textContent = `${period}, ${moves.length.toLocaleString('en-US')} relief pitcher moves between teams${
@@ -233,6 +243,13 @@ const colors = archetypeColors(meta.k);
       if (v.team) slot.querySelector<SVGElement>(`[data-team="${v.team}"]`)?.focus();
     };
     slot.addEventListener('click', (e) => {
+      const link = (e.target as Element).closest<SVGElement>('.lg-link[data-tip]');
+      if (link) {
+        const i = Number(link.dataset.pitcher);
+        const now = picker.get();
+        picker.set(now.includes(i) ? now.filter((x) => x !== i) : [...now, i]);
+        return;
+      }
       const g = (e.target as Element).closest<SVGElement>('[data-team]');
       selectTeam(g ? g.dataset.team! : null);
     });
@@ -245,10 +262,16 @@ const colors = archetypeColors(meta.k);
       if (e.key === 'Escape' && v.team) selectTeam(v.team);
     });
 
-    setupPicker(root.querySelector<HTMLElement>('[data-picker]')!, careers.names, [], (next) => {
-      v.pitchers = next;
-      if (slot.clientWidth) draw();
-    });
+    const picker = setupPicker(
+      root.querySelector<HTMLElement>('[data-picker]')!,
+      careers.names,
+      [],
+      (next) => {
+        v.pitchers = next;
+        if (slot.clientWidth) draw();
+      },
+      swatch,
+    );
     new ResizeObserver(draw).observe(slot);
   }
 </script>

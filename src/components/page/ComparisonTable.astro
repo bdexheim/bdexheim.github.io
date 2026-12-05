@@ -1,0 +1,150 @@
+---
+interface Cell {
+  title: string;
+  text?: string;
+}
+
+interface Props {
+  /** One label per row, e.g. ['Today', 'Design for'] */
+  rows?: string[];
+  /** Each column lists its cells top to bottom, one per row */
+  columns: Cell[][];
+  caption?: string;
+  class?: string;
+}
+
+const { rows = [], columns, caption, class: className } = Astro.props;
+const rowCount = Math.max(rows.length, ...columns.map((c) => c.length));
+const labelled = rows.length > 0;
+---
+
+<div class:list={['comparison', labelled && 'is-labelled', className]} style={`--cols: ${columns.length}`}>
+  {caption && <p class="comparison-caption">{caption}</p>}
+  <div class="cmp-grid">
+    {Array.from({ length: rowCount - 1 }, (_, i) => <span class="divider" style={`--r: ${i + 2}`} aria-hidden="true" />)}
+    {
+      labelled &&
+        rows.map((r, i) => (
+          <p class="row-label" style={`--r: ${i + 1}`} aria-hidden="true">
+            {r}
+          </p>
+        ))
+    }
+    {
+      columns.map((col, c) => (
+        <div class="col">
+          {col.slice(0, rowCount).map((cell, r) => (
+            <div class:list={['cell', r > 0 && 'is-after']} style={`--r: ${r + 1}; --c: ${c + (labelled ? 2 : 1)}`}>
+              {labelled && rows[r] && <p class="cell-label">{rows[r]}</p>}
+              <h3>{cell.title}</h3>
+              {cell.text && <p class="text">{cell.text}</p>}
+            </div>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .comparison-caption {
+    max-width: var(--measure-body);
+    margin-bottom: var(--space-5);
+  }
+
+  .row-label,
+  .cell-label {
+    font-size: var(--step--1);
+    line-height: var(--leading-snug);
+    color: var(--color-text-muted);
+  }
+
+  h3 {
+    font-size: var(--step-1);
+    line-height: 1.2;
+  }
+
+  .text {
+    margin-top: var(--space-2);
+  }
+
+  .row-label,
+  .divider {
+    display: none;
+  }
+
+  .col {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .col + .col {
+    margin-top: var(--space-within);
+  }
+
+  .cell-label {
+    margin-bottom: var(--space-1);
+  }
+
+  @media (min-width: 48rem) {
+    .cmp-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      column-gap: var(--gutter);
+    }
+
+    .is-labelled .cmp-grid {
+      grid-template-columns: minmax(7rem, 0.6fr) repeat(var(--cols), minmax(0, 1fr));
+    }
+
+    .col {
+      display: contents;
+    }
+
+    .col + .col {
+      margin-top: 0;
+    }
+
+    .cell-label {
+      display: none;
+    }
+
+    .row-label {
+      display: block;
+      grid-column: 1;
+    }
+
+    .cell,
+    .row-label {
+      grid-row: var(--r);
+      padding-top: var(--space-5);
+    }
+
+    .cell {
+      grid-column: var(--c);
+    }
+
+    .divider {
+      grid-row: var(--r);
+    }
+
+    .cell:not(.is-after) {
+      padding-top: 0;
+    }
+
+    .row-label:first-of-type {
+      padding-top: 0.3em;
+    }
+
+    .divider {
+      display: block;
+      grid-column: 1 / -1;
+      align-self: start;
+      border-top: var(--rule);
+    }
+
+    .row-label:not(:first-of-type) {
+      padding-top: calc(var(--space-5) + 0.3em);
+    }
+  }
+</style>

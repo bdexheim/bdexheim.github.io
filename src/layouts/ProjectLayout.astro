@@ -42,7 +42,7 @@ const actions = [...d.links, ...(d.external ? [d.external] : [])];
     </header>
 
     <div class="wrap hero">
-      <Figure src={d.hero} alt={d.heroAlt} caption={d.heroCaption ?? d.heroAlt} fit={d.heroFit} loading="eager" />
+      <Figure src={d.hero} alt={d.heroAlt} caption={d.heroCaption ?? d.heroAlt} fit={d.heroFit} priority />
     </div>
 
     <div class="wrap meta">
@@ -86,10 +86,6 @@ const actions = [...d.links, ...(d.external ? [d.external] : [])];
     padding: 0;
     margin-top: var(--space-6);
     font-weight: var(--weight-medium);
-  }
-
-  .actions a::after {
-    content: ' →';
   }
 
   .hero {
@@ -138,37 +134,14 @@ const actions = [...d.links, ...(d.external ? [d.external] : [])];
   .body > :global(.note) {
     font-size: var(--step--1);
     color: var(--color-text-muted);
-    padding-left: var(--space-3);
-    border-left: 2px solid var(--color-rule);
-  }
-
-  .body > :global(.pair) {
-    display: grid;
-    gap: var(--gutter);
-  }
-
-  .body > :global(.trio) {
-    display: grid;
-    gap: var(--gutter);
   }
 
   .body > :global(.hmw) {
     padding-block: var(--space-5);
     border-top: var(--rule-strong);
-    border-bottom: 1px solid var(--color-rule);
     font-size: var(--step-2);
     font-weight: var(--weight-semibold);
     line-height: 1.25;
-  }
-
-  @media (min-width: 40rem) {
-    .body > :global(.pair) {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .body > :global(.trio) {
-      grid-template-columns: repeat(3, 1fr);
-    }
   }
 
   .next {

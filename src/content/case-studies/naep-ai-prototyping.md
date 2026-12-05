@@ -8,10 +8,11 @@ status: in-progress
 meta: U.S. Department of Education (NAGB, NCES) · Education First · 2026
 order: 2
 role: Design researcher and AI strategist
-category: AI strategy and prototyping
+category: AI prototyping
 team: []
 methods: []
 outcomes: []
+cardSummary: "Working prototypes showing NAGB and NCES what AI could do for NAEP, and how much of it they could control."
 ---
 
 ## Context

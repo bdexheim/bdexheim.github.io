@@ -1,0 +1,72 @@
+---
+import type { ImageMetadata } from 'astro';
+import Figure from '../Figure.astro';
+import type { Ratio, Fit } from '../Figure.astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption: string;
+  ratio?: Ratio;
+  fit?: Fit;
+  reverse?: boolean;
+  line?: boolean;
+  half?: boolean;
+}
+
+const { src, alt, caption, ratio = '4/3', fit = 'cover', reverse = false, line = false, half = false } = Astro.props;
+---
+
+<div class:list={['spread', reverse && 'is-reverse', half && 'is-half']}>
+  <Figure src={src} alt={alt} caption={caption} ratio={ratio} fit={fit} line={line} sizes="(min-width: 75rem) 44rem, 100vw" />
+  <div class="spread-text">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .spread {
+    display: grid;
+    gap: var(--space-within) var(--gutter);
+    align-items: end;
+  }
+
+  .spread-text > :global(* + *) {
+    margin-top: var(--space-4);
+  }
+
+  @media (min-width: 56rem) {
+    .spread {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .spread > :global(.figure) {
+      grid-column: 1 / span 7;
+    }
+
+    .spread-text {
+      grid-column: 8 / -1;
+      padding-left: var(--space-5);
+    }
+
+    .is-half > :global(.figure) {
+      grid-column: 1 / span 6;
+    }
+
+    .is-half .spread-text {
+      grid-column: 7 / -1;
+    }
+
+    .is-reverse > :global(.figure) {
+      grid-column: 6 / -1;
+      grid-row: 1;
+    }
+
+    .is-reverse .spread-text {
+      grid-column: 1 / span 5;
+      grid-row: 1;
+      padding-left: 0;
+      padding-right: var(--space-5);
+    }
+  }
+</style>
