@@ -1,0 +1,129 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  title: string;
+  summary: string;
+  meta?: string;
+  status?: string;
+  image?: ImageMetadata;
+  alt?: string;
+  fit?: 'cover' | 'contain';
+}
+
+const { title, summary, meta, status = 'Case study in progress', image, alt = '', fit = 'cover' } = Astro.props;
+---
+
+<article class="featured-card" data-fit={fit}>
+  <div class:list={['frame', !image && 'is-text']}>
+    {
+      image ? (
+        <Picture
+          src={image}
+          alt={alt}
+          widths={[400, 800, 1200, 1600].filter((w) => w <= image.width).concat(image.width < 400 ? [image.width] : [])}
+          sizes="(min-width: 64rem) 50rem, 100vw"
+          formats={['avif']}
+          fallbackFormat="webp"
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <p class="frame-title" aria-hidden="true">
+          {title}
+        </p>
+      )
+    }
+  </div>
+  <div class="text">
+    <p class="label">{status}</p>
+    <h3 class="title">{title}</h3>
+    <p class="summary">{summary}</p>
+    {meta && <p class="meta">{meta}</p>}
+  </div>
+</article>
+
+<style>
+  .featured-card {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+  }
+
+  .frame {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--color-mat);
+  }
+
+  .frame :global(picture),
+  .frame :global(img) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .frame :global(img) {
+    object-fit: cover;
+  }
+
+  [data-fit='contain'] .frame {
+    padding: 4%;
+  }
+
+  [data-fit='contain'] .frame :global(img) {
+    object-fit: contain;
+  }
+
+  .is-text {
+    display: flex;
+    align-items: flex-end;
+    padding: clamp(1.25rem, 4%, 2.5rem);
+  }
+
+  .frame-title {
+    max-width: 18ch;
+    font-size: clamp(1.5rem, 1rem + 2.6vw, 2.75rem);
+    font-weight: var(--weight-semibold);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  .text {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .title {
+    font-size: var(--step-3);
+    line-height: var(--leading-tight);
+  }
+
+  .summary {
+    font-size: var(--step-0);
+    color: var(--color-text-muted);
+    max-width: var(--measure);
+  }
+
+  .meta {
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 56rem) {
+    .featured-card {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: start;
+    }
+
+    .frame {
+      grid-column: 1 / span 7;
+    }
+
+    .text {
+      grid-column: 8 / span 5;
+    }
+  }
+</style>

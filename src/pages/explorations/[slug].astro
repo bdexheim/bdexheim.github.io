@@ -1,0 +1,21 @@
+---
+import { render } from 'astro:content';
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import { published, explorationHref } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const all = await published('explorations');
+  return all.map((entry, i) => {
+    const nextEntry = all[(i + 1) % all.length];
+    const next = all.length > 1 ? { href: explorationHref(nextEntry.id), title: nextEntry.data.title } : undefined;
+    return { params: { slug: entry.id }, props: { entry, next } };
+  });
+}
+
+const { entry, next } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<ProjectLayout entry={entry} next={next}>
+  <Content />
+</ProjectLayout>

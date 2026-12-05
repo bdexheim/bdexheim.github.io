@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+_source/
+_source:/
+*.tar
+sources/

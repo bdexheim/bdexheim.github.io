@@ -1,0 +1,129 @@
+---
+import data from '../../data/bullpens/careers.json';
+import meta from '../../data/bullpens/archetypes.json';
+import { renderSankey, describePath } from '../../scripts/bullpens/sankey';
+
+const defaults = ['Rich Hill', 'Joel Zumaya', 'zeidj001'].map((n) => data.names.indexOf(n)).filter((i) => i >= 0);
+const staticSvg = renderSankey(data.careers, data.names, meta.labels, defaults, 1100, 620);
+const descriptions = defaults.map((i) => describePath(data.names[i], data.careers[i], meta.labels));
+---
+
+<section class="chapter" id="chapter-5" aria-labelledby="ch5-title" data-chapter="5">
+  <header class="wrap chapter-head">
+    <p class="label">Chapter 5</p>
+    <h2 id="ch5-title">Relief pitcher changes</h2>
+  </header>
+
+  <div class="wrap chapter-notes">
+    <p>
+      Instead of looking at traditional performance changes, let's examine career changes based on the archetypes.
+      Explore the larger trends over this decade, as well as particular player careers.
+    </p>
+    <p>What trends do you see? Who has longevity and archetype stability?</p>
+    <details>
+      <summary>Trends to consider</summary>
+      <p>
+        There are a lot of pitchers who are out of MLB every year, and many who join. Longevity is very challenging. And
+        yet, just making it is a huge accomplishment. Depending on the source, in any given year there are over 2,000,000
+        youth baseball players, over 400,000 high school players, 25,000 college players, 7,000 minor league players, and
+        just over 1,000 MLB players.
+      </p>
+      <p>
+        "Relievers are failed starters" is a common perception held by many. And yet, perhaps relief pitchers are
+        undervalued by fans: see SABR's
+        <a href="https://sabr.org/journal/article/more-relief-pitchers-belong-in-the-hall-of-fame-which-ones/">More
+        relief pitchers belong in the Hall of Fame</a>.
+      </p>
+    </details>
+    <details>
+      <summary>Suggestions for pitchers to explore</summary>
+      <ul>
+        <li><strong>Rich Hill:</strong> a fascinating career of perseverance.</li>
+        <li><strong>Joel Zumaya:</strong> a rapid rise followed by an injury-shortened career.</li>
+        <li>
+          <strong>zeidj001:</strong> likely the greatest player from my high school conference, and yet the data sources I
+          used do not even recognize his name beyond the user ID.
+        </li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="wrap interactive" data-sankey>
+    <h3 class="interactive-title">Careers across archetypes, 2005–2015</h3>
+    <form class="controls picker" aria-label="Pitcher filter" data-picker>
+      <label>
+        <span class="label">Add a pitcher</span>
+        <input type="search" list="bp-pitchers" placeholder="Type a name" autocomplete="off" />
+      </label>
+      <div class="picker-chips">
+        <span class="label">Following</span>
+        <ul class="chips" data-chips></ul>
+        <button type="button" class="button" data-clear>Clear all</button>
+      </div>
+    </form>
+    <datalist id="bp-pitchers">{data.names.map((n) => <option value={n} />)}</datalist>
+    <div class="sankey-actions">
+      <button type="button" class="button" data-replay>Replay animation</button>
+    </div>
+    <div class="scroll-x">
+      <div class="chart-slot sankey-slot" data-slot set:html={staticSvg} />
+    </div>
+    <ul class="path-notes" data-paths aria-live="polite">{descriptions.map((d) => <li>{d}</li>)}</ul>
+  </div>
+</section>
+
+<script>
+  import data from '../../data/bullpens/careers.json';
+  import meta from '../../data/bullpens/archetypes.json';
+  import { renderSankey, describePath } from '../../scripts/bullpens/sankey';
+  import { setupPicker } from '../../scripts/bullpens/picker';
+
+  const root = document.querySelector<HTMLElement>('[data-sankey]');
+  if (root) {
+    const slot = root.querySelector<HTMLElement>('[data-slot]')!;
+    const paths = root.querySelector<HTMLElement>('[data-paths]')!;
+    const defaults = ['Rich Hill', 'Joel Zumaya', 'zeidj001'].map((n) => data.names.indexOf(n)).filter((i) => i >= 0);
+    let selected = defaults;
+
+    const draw = () => {
+      const w = Math.max(720, slot.parentElement!.clientWidth);
+      const h = Math.round(Math.min(680, Math.max(480, w * 0.56)));
+      slot.innerHTML = renderSankey(data.careers, data.names, meta.labels, selected, w, h);
+    };
+
+    setupPicker(root.querySelector<HTMLElement>('[data-picker]')!, data.names, defaults, (next) => {
+      selected = next;
+      paths.innerHTML = '';
+      for (const i of next) {
+        const li = document.createElement('li');
+        li.textContent = describePath(data.names[i], data.careers[i], meta.labels);
+        paths.append(li);
+      }
+      draw();
+    });
+    new ResizeObserver(draw).observe(slot.parentElement!);
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = 0;
+    const play = () => {
+      clearTimeout(timer);
+      slot.classList.remove('is-waiting', 'is-playing');
+      void slot.offsetWidth;
+      slot.classList.add('is-playing');
+      timer = window.setTimeout(() => slot.classList.remove('is-playing'), 10 * 320 + 900);
+    };
+    if (!reduce) {
+      slot.classList.add('is-waiting');
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          io.disconnect();
+          play();
+        },
+        { threshold: 0.35 },
+      );
+      io.observe(slot);
+    }
+    root.querySelector('[data-replay]')!.addEventListener('click', play);
+  }
+</script>

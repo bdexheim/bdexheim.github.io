@@ -1,0 +1,217 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import FeaturedCard from '../components/FeaturedCard.astro';
+import { published, inProgress, workHref, explorationHref } from '../lib/content';
+
+const underway = await inProgress();
+
+const caseStudies = await published('caseStudies');
+const projects = await published('projects');
+const explorations = await published('explorations');
+---
+
+<BaseLayout>
+  <section class="wrap hero" aria-labelledby="headline">
+    <h1 id="headline">Public-interest innovation strategist with an engineer's background.</h1>
+    <p class="sub">
+      I turn complex, multi-stakeholder problems into practical innovation: defining the opportunity and moving it into
+      action within real-world constraints.
+    </p>
+    <p class="current">
+      <span class="label">Currently</span>
+      <span>Design research and AI strategy for Next-Gen NAEP, the Nation's Report Card.</span>
+    </p>
+  </section>
+
+  <section id="work" class="wrap block" aria-labelledby="work-heading">
+    <h2 id="work-heading" class="block-heading">Selected work</h2>
+
+    {
+      underway.length > 0 && (
+        <div class="featured">
+          {underway.map((entry) => (
+            <FeaturedCard
+              title={entry.data.title}
+              summary={entry.data.summary ?? ''}
+              meta={entry.data.meta}
+              image={entry.data.hero}
+              alt={entry.data.heroAlt}
+              fit={entry.data.heroFit}
+            />
+          ))}
+        </div>
+      )
+    }
+
+    {
+      caseStudies.length > 0 && (
+        <div class="featured">
+          {caseStudies.map((entry) => (
+            <ProjectCard
+              size="featured"
+              href={workHref(entry.id)}
+              title={entry.data.title}
+              summary={entry.data.summary!}
+              image={entry.data.hero!}
+              alt={entry.data.heroAlt!}
+              fit={entry.data.heroFit}
+              meta={[entry.data.category, entry.data.timeline].filter(Boolean).join(' · ')}
+            />
+          ))}
+        </div>
+      )
+    }
+
+    <div class="grid projects">
+      {
+        projects.map((entry) => (
+          <ProjectCard
+            href={workHref(entry.id)}
+            title={entry.data.title}
+            summary={entry.data.summary}
+            image={entry.data.hero}
+            alt={entry.data.heroAlt}
+            fit={entry.data.heroFit}
+            meta={entry.data.category}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  {
+    explorations.length > 0 && (
+      <section class="wrap block" aria-labelledby="explorations-heading">
+        <div class="block-head">
+          <h2 id="explorations-heading" class="block-heading">Explorations</h2>
+          <a href="/explorations/">All explorations</a>
+        </div>
+        <div class="grid explorations">
+          {explorations.slice(0, 6).map((entry) => (
+            <ProjectCard
+              size="small"
+              href={explorationHref(entry.id)}
+              title={entry.data.title}
+              summary={entry.data.summary}
+              image={entry.data.hero}
+              alt={entry.data.heroAlt}
+              meta={String(entry.data.year)}
+            />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="wrap block" aria-labelledby="about-heading">
+    <h2 id="about-heading" class="block-heading">About</h2>
+    <div class="grid about">
+      <p class="about-text">Design strategist with an engineer's background: mechanical engineering, seven years at National Instruments, then the Institute of Design.</p>
+      <p class="about-link"><a href="/about/">About me</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: var(--space-10) var(--space-9);
+  }
+
+  h1 {
+    max-width: 22ch;
+    font-size: var(--step-4);
+    line-height: var(--leading-tight);
+  }
+
+  .sub {
+    max-width: 34em;
+    margin-top: var(--space-6);
+    font-size: var(--step-1);
+    line-height: var(--leading-snug);
+  }
+
+  .current {
+    display: grid;
+    gap: var(--space-1);
+    max-width: 34em;
+    margin-top: var(--space-7);
+    padding-top: var(--space-3);
+    border-top: var(--rule-strong);
+  }
+
+  .block {
+    padding-top: var(--space-9);
+  }
+
+  .block-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-4);
+    border-bottom: var(--rule-strong);
+    margin-bottom: var(--space-6);
+  }
+
+  .block-heading {
+    font-size: var(--step-1);
+    letter-spacing: 0;
+    padding-bottom: var(--space-3);
+    margin-bottom: var(--space-6);
+    border-bottom: var(--rule-strong);
+  }
+
+  .block-head .block-heading {
+    border-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  .featured {
+    display: grid;
+    gap: var(--space-9);
+    margin-bottom: var(--space-9);
+  }
+
+  .projects,
+  .explorations,
+  .about {
+    row-gap: var(--space-7);
+  }
+
+  .projects > :global(*),
+  .explorations > :global(*),
+  .about > * {
+    grid-column: span 12;
+  }
+
+  .about-text {
+    font-size: var(--step-1);
+    line-height: var(--leading-snug);
+    max-width: 34em;
+  }
+
+  .about-link {
+    align-self: end;
+  }
+
+  @media (min-width: 40rem) {
+    .explorations > :global(*) {
+      grid-column: span 6;
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .projects > :global(*),
+    .explorations > :global(*) {
+      grid-column: span 4;
+    }
+
+    .about-text {
+      grid-column: 1 / span 8;
+    }
+
+    .about-link {
+      grid-column: 10 / span 3;
+    }
+  }
+</style>

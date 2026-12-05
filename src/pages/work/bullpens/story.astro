@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Chapter1 from '../../../components/bullpens/Chapter1.astro';
+import Chapter2 from '../../../components/bullpens/Chapter2.astro';
+import Chapter3 from '../../../components/bullpens/Chapter3.astro';
+import Chapter4 from '../../../components/bullpens/Chapter4.astro';
+import Chapter5 from '../../../components/bullpens/Chapter5.astro';
+import Chapter6 from '../../../components/bullpens/Chapter6.astro';
+import Chapter7 from '../../../components/bullpens/Chapter7.astro';
+import '../../../styles/story.css';
+
+const chapters = [
+  { n: 1, title: 'Who comes out of the bullpen?', href: '#chapter-1' },
+  { n: 2, title: 'The complexity of bullpen systems over 162 games', href: '#chapter-2' },
+  { n: 3, title: 'Overlooked experiences', href: '#chapter-3' },
+  { n: 4, title: 'Pitcher role archetypes', href: '#chapter-4' },
+  { n: 5, title: 'Relief pitcher changes', href: '#chapter-5' },
+  { n: 6, title: 'Movement across the league and bullpen makeup', href: '#chapter-6' },
+  { n: 7, title: 'What else are we overlooking?', href: '#chapter-7' },
+];
+---
+
+<BaseLayout
+  theme="dark"
+  title="Data and Baseball Bullpens: the story"
+  description="An interactive data story about relief pitchers: complexity and overlooked experiences in baseball's most measured jobs."
+>
+  <header class="wrap story-head">
+    <p class="label"><a href="/work/bullpens/">Data and Baseball Bullpens</a></p>
+    <h1>Complexity and overlooked experiences in baseball's bullpens</h1>
+    <p class="lede">
+      Relief pitchers work inside some of the most measured jobs in sports. This story follows the data, and the people inside
+      it, from a single game to eleven seasons of every bullpen in baseball.
+    </p>
+    <nav aria-label="Chapters" class="toc">
+      <ol>
+        {
+          chapters.map((c) => (
+            <li>
+              <span class="toc-n">{c.n}</span>
+              {c.href ? <a href={c.href}>{c.title}</a> : <span class="muted">{c.title}</span>}
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+  </header>
+
+  <Chapter1 />
+  <Chapter2 />
+  <Chapter3 />
+  <Chapter4 />
+  <Chapter5 />
+  <Chapter6 />
+  <Chapter7 />
+
+  <footer class="wrap story-foot">
+    <h2 class="foot-title">Credits</h2>
+    <p class="muted">
+      Data: <a href="https://www.kaggle.com/datasets/bdilday/retrosheet-events-1970-2015">Retrosheet game logs and player
+      register, 2005–2015, via Kaggle</a>, and FanGraphs via the
+      <a href="https://pypi.org/project/pybaseball/">pybaseball</a> package (pitching stats, Chadwick register and team
+      pitching). The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested
+      parties may contact Retrosheet at <a href="https://www.retrosheet.org">www.retrosheet.org</a>.
+    </p>
+    <p class="muted">
+      Archetypes are recomputed for this page with the notebook's method, so cluster counts can differ slightly from the
+      original on <a href="https://observablehq.com/@briandexheimer/data-and-baseball-bullpens">Observable</a>. Many,
+      many Observable examples to learn from.
+    </p>
+  </footer>
+</BaseLayout>

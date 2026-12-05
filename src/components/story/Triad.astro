@@ -1,0 +1,87 @@
+---
+interface Item {
+  reason: [string, string];
+  principle: [string, string];
+}
+interface Props {
+  items: Item[];
+  reasonLabel?: string;
+  principleLabel?: string;
+}
+const { items, reasonLabel = 'Why it does not', principleLabel = 'So the design needs' } = Astro.props;
+---
+
+<div class="triad wide">
+  {
+    items.map((it, i) => (
+      <div class="col reveal" style={`--i: ${i}`}>
+        <div class="reason">
+          <p class="label">{reasonLabel}</p>
+          <h3>{it.reason[0]}</h3>
+          <p>{it.reason[1]}</p>
+        </div>
+        <span class="arrow" aria-hidden="true">↓</span>
+        <div class="principle">
+          <p class="label">{principleLabel}</p>
+          <h3>{it.principle[0]}</h3>
+          <p>{it.principle[1]}</p>
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .triad {
+    display: grid;
+    gap: var(--space-6) var(--gutter);
+  }
+
+  .col {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    align-content: start;
+    gap: var(--space-3);
+    transition-delay: calc(var(--i) * 120ms);
+  }
+
+  .reason,
+  .principle {
+    padding-top: var(--space-3);
+  }
+
+  .reason {
+    border-top: 1px solid var(--color-rule);
+    color: var(--color-text-muted);
+  }
+
+  .principle {
+    border-top: var(--rule-strong);
+  }
+
+  h3 {
+    font-size: var(--step-1);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text);
+  }
+
+  h3 + p {
+    margin-top: var(--space-2);
+  }
+
+  .label + h3 {
+    margin-top: var(--space-2);
+  }
+
+  .arrow {
+    color: var(--color-text-muted);
+    font-size: var(--step-1);
+    line-height: 1;
+  }
+
+  @media (min-width: 48rem) {
+    .triad {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

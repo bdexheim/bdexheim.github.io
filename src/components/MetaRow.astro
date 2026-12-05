@@ -1,0 +1,60 @@
+---
+interface Item {
+  label: string;
+  value: string | string[];
+}
+
+interface Props {
+  items: Item[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="meta">
+  {
+    items.map(({ label, value }) => (
+      <div class="item">
+        <dt class="label">{label}</dt>
+        <dd>
+          {Array.isArray(value) ? (
+            <ul>
+              {value.map((v) => (
+                <li>{v}</li>
+              ))}
+            </ul>
+          ) : (
+            value
+          )}
+        </dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    column-gap: var(--gutter);
+    row-gap: var(--space-5);
+    padding-block: var(--space-5);
+    border-top: var(--rule-strong);
+    border-bottom: var(--rule);
+  }
+
+  dt {
+    margin-bottom: var(--space-1);
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--step--1);
+    line-height: var(--leading-snug);
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+</style>

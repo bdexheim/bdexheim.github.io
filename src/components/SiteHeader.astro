@@ -1,0 +1,82 @@
+---
+const links = [
+  { href: '/#work', label: 'Work', match: '/work/' },
+  { href: '/explorations/', label: 'Explorations', match: '/explorations/' },
+  { href: '/about/', label: 'About', match: '/about/' },
+];
+
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="name" href="/">Brian Dexheimer</a>
+    <nav aria-label="Main">
+      <ul>
+        {
+          links.map(({ href, label, match }) => {
+            const current = path.startsWith(match);
+            return (
+              <li>
+                <a href={href} aria-current={current ? 'page' : undefined}>
+                  {label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: var(--rule);
+  }
+
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-5);
+    padding-block: var(--space-5);
+  }
+
+  .name {
+    font-weight: var(--weight-semibold);
+    color: var(--color-text);
+    text-decoration: none;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  ul {
+    display: flex;
+    gap: var(--space-5);
+    list-style: none;
+    padding: 0;
+  }
+
+  nav a {
+    color: var(--color-text);
+    text-decoration: none;
+    padding-block: var(--space-1);
+    border-bottom: 1px solid transparent;
+  }
+
+  nav a:hover {
+    border-bottom-color: var(--color-text);
+  }
+
+  nav a[aria-current='page'] {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+  }
+
+  @media (max-width: 30rem) {
+    .bar {
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+  }
+</style>

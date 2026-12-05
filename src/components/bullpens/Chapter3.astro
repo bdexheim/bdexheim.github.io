@@ -1,0 +1,101 @@
+---
+const steps = [
+  {
+    effect: 'none',
+    text: [
+      "As could be observed in the bullpen networks, individual relief pitchers' experiences vary greatly. Some have more defined roles with clear handoffs, some pitch in high-pressure moments, and some just pitch whenever they are called.",
+    ],
+  },
+  {
+    effect: 'none',
+    text: ['While relief pitchers are often measured by fans on performance metrics, what about psychological measures?'],
+  },
+  {
+    effect: 'pressure',
+    text: [
+      'We have introduced leverage index (gmLI) as pressure. High-leverage scenarios can greatly impact the game and lead to a relief pitcher losing the game or maintaining a lead. What does it feel like to have your heart beating?',
+    ],
+  },
+  {
+    effect: 'uncertainty',
+    text: [
+      "What about role uncertainty? What is the psychological impact for a pitcher who doesn't know when they will enter a game? Or who doesn't even know when they will play next, either because they are not called in, they get demoted, or because of injury?",
+    ],
+  },
+  {
+    effect: 'competitiveness',
+    text: [
+      'How about the impact of playing for a team battling for a playoff spot versus a team that is fractured and was eliminated early on?',
+    ],
+  },
+  {
+    effect: 'all',
+    text: ["Let's explore these characteristics more."],
+  },
+];
+const fragments = Array.from({ length: 8 }, (_, i) => (i / 8) * Math.PI * 2);
+---
+
+<section class="chapter scrolly" id="chapter-3" aria-labelledby="ch3-title" data-chapter="3">
+  <header class="wrap chapter-head">
+    <p class="label">Chapter 3</p>
+    <h2 id="ch3-title">Overlooked experiences</h2>
+    <p class="chapter-sub">The psychological toll of pressure, role uncertainty, and team competitiveness</p>
+  </header>
+
+  <div class="wrap scrolly-body">
+    <div class="panel" data-panel>
+      <figure class="view is-active feel-view" data-effect="none" data-fallback>
+        <figcaption class="visually-hidden">
+          One relief pitcher, drawn as a circle. It pulses red for pressure, fades in and out for uncertainty, and breaks
+          apart for a team out of contention.
+        </figcaption>
+        <svg class="feel" viewBox="-160 -120 320 240" aria-hidden="true">
+          <circle class="feel-glow" r="34"></circle>
+          <circle class="feel-node" r="34"></circle>
+          <g class="feel-fragments">
+            {
+              fragments.map((a, i) => (
+                <circle
+                  r="6"
+                  cx={Math.cos(a) * 17}
+                  cy={Math.sin(a) * 17}
+                  style={`--dx:${(Math.cos(a) * 60).toFixed(1)}px;--dy:${(Math.sin(a) * 60).toFixed(1)}px;--d:${i * 40}ms`}
+                />
+              ))
+            }
+          </g>
+        </svg>
+        <dl class="feel-legend">
+          <div data-key="pressure"><dt>Pressure</dt><dd>Leverage index, gmLI</dd></div>
+          <div data-key="uncertainty"><dt>Uncertainty</dt><dd>Role uncertainty index, RUI</dd></div>
+          <div data-key="competitiveness"><dt>Team context</dt><dd>Share of innings for a contender</dd></div>
+        </dl>
+      </figure>
+    </div>
+
+    <ol class="steps">
+      {
+        steps.map((s) => (
+          <li class="step" data-effect={s.effect}>
+            {s.text.map((t) => (
+              <p>{t}</p>
+            ))}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+
+</section>
+
+<script>
+  import { observeSteps } from '../../scripts/bullpens/scrolly';
+
+  const root = document.querySelector<HTMLElement>('[data-chapter="3"]');
+  if (root) {
+    const view = root.querySelector<HTMLElement>('.feel-view')!;
+    const steps = [...root.querySelectorAll<HTMLElement>('.step')];
+    observeSteps(steps, (i) => (view.dataset.effect = steps[i].dataset.effect ?? 'none'));
+  }
+</script>

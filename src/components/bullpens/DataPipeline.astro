@@ -1,0 +1,128 @@
+---
+const columns = [
+  {
+    label: 'Sources',
+    items: [
+      { title: 'Retrosheet event files, 2005–2015', detail: 'Every play of every game, via Kaggle, plus the player ID register' },
+      { title: 'FanGraphs, via pybaseball', detail: 'Pitcher performance, team records and playoff results' },
+    ],
+  },
+  {
+    label: 'Processing',
+    items: [
+      {
+        title: 'Python pipeline',
+        detail:
+          'Finds every relief appearance, separates relievers from starters, orders each game’s handoffs, and computes inning of entry, days of rest and pressure for each pitcher-season',
+      },
+    ],
+  },
+  {
+    label: 'Datasets',
+    items: [
+      { title: 'Pitchers', detail: '1,427 pitchers across 5,297 pitcher-seasons' },
+      { title: 'Handoffs', detail: '50,808 pitcher-to-pitcher handoff records, by team and season' },
+      { title: 'Teams', detail: '30 teams, season results and bullpen totals' },
+    ],
+  },
+];
+---
+
+<figure class="pipeline wide">
+  <ol class="cols">
+    {
+      columns.map((col) => (
+        <li class="col">
+          <p class="label">{col.label}</p>
+          <ul>
+            {col.items.map((item) => (
+              <li class="node">
+                <p class="title">{item.title}</p>
+                <p class="detail">{item.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ol>
+  <figcaption>From raw play-by-play logs to the three datasets the story is built on.</figcaption>
+</figure>
+
+<style>
+  .pipeline {
+    margin: 0;
+  }
+
+  .cols {
+    display: grid;
+    gap: var(--space-5);
+    list-style: none;
+    padding: 0;
+  }
+
+  .col {
+    position: relative;
+  }
+
+  .col > .label {
+    padding-bottom: var(--space-2);
+    border-bottom: var(--rule-strong);
+    margin-bottom: var(--space-3);
+  }
+
+  .col ul {
+    display: grid;
+    gap: var(--space-3);
+    list-style: none;
+    padding: 0;
+  }
+
+  .node {
+    padding: var(--space-4);
+    background: var(--color-mat);
+  }
+
+  .col:nth-child(2) .node {
+    border-left: 3px solid var(--color-accent);
+  }
+
+  .title {
+    font-weight: var(--weight-semibold);
+  }
+
+  .detail {
+    margin-top: var(--space-1);
+    font-size: var(--step--1);
+    line-height: var(--leading-snug);
+    color: var(--color-text-muted);
+  }
+
+  figcaption {
+    margin-top: var(--space-4);
+    padding-top: var(--space-2);
+    border-top: var(--rule);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 56rem) {
+    .cols {
+      grid-template-columns: 1fr 1fr 1fr;
+      column-gap: var(--space-8);
+    }
+
+    .col + .col::before {
+      content: '→';
+      position: absolute;
+      left: calc(-1 * var(--space-8) / 2);
+      top: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--color-text-muted);
+    }
+
+    .col:nth-child(2) ul {
+      height: calc(100% - 2.5rem);
+    }
+  }
+</style>

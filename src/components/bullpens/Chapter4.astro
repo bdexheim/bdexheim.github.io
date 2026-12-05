@@ -1,0 +1,282 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import meta from '../../data/bullpens/archetypes.json';
+import { renderStrip, renderKChart, renderScatter, DIMENSIONS, type ArchetypeData } from '../../scripts/bullpens/archetypes';
+import { archetypeColors } from '../../scripts/bullpens/palette';
+
+const data: ArchetypeData = JSON.parse(
+  fs.readFileSync(path.join(process.cwd(), 'public', 'data', 'bullpens', 'archetypes.json'), 'utf8'),
+);
+const every = <T,>(arr: T[], n: number) => arr.filter((_, i) => i % n === 0);
+const run = data.runs[meta.k];
+const colors = archetypeColors(meta.k);
+const stripSvg = renderStrip(every(data.raw.map((r) => r[0]), 2), null, ['var(--color-data-ink)'], DIMENSIONS[0].label, 720);
+const kSvg = renderKChart(meta.kStats, meta.k, 720);
+const scatterSvg = renderScatter(every(data.z, 3), every(run.assign, 3), colors, 720, 460);
+const best = [...meta.kStats].sort((a, b) => b.silhouette - a.silhouette)[0];
+---
+
+<section class="chapter" id="chapter-4" aria-labelledby="ch4-title" data-chapter="4">
+  <header class="wrap chapter-head">
+    <p class="label">Chapter 4</p>
+    <h2 id="ch4-title">Pitcher role archetypes</h2>
+  </header>
+
+  <div class="wrap chapter-notes">
+    <p>
+      Let's create archetypes and cluster all relief pitchers' individual seasons into distinct <strong>archetypes</strong> by
+      quantifying the <strong>pressure</strong>, <strong>uncertainty</strong>, and <strong>team context</strong> of their roles.
+      This is achieved by creating three primary indices, standardizing them using <strong>z-score normalization</strong>, and
+      then applying <strong>k-means clustering</strong>.
+    </p>
+    <details>
+      <summary>Explore the details of this methodology</summary>
+      <h4>1. Feature engineering: the three indices</h4>
+      <p>
+        Three independent features are engineered for each pitcher-season to represent the full scope of their role:
+        pressure, uncertainty, and team competitiveness context. Together they form the 3D feature vector used for
+        clustering: gmLI<sub>Z</sub>, RUI<sub>Z</sub>, Context<sub>Z</sub>.
+      </p>
+      <p>
+        <strong>A. Pressure index (gmLI).</strong> This index directly measures the average leverage faced by the pitcher:
+        the average leverage index of all plate appearances during a pitcher's season.
+      </p>
+      <p>
+        <strong>B. Role uncertainty index (RUI).</strong> A synthetic metric designed to capture how unpredictable a
+        pitcher's usage is, based on three factors: the variation of a pitcher's inning of entry, the average number of
+        days of rest, and a penalty for a low number of innings pitched. The reason for this uncertainty could vary
+        greatly, from injuries to demotion and promotion assignments to psychological challenges.
+      </p>
+      <p class="formula">RUI = ((StdDevInnEntry* + AvgDaysRest*) / 2) × (1 + Volume Penalty)</p>
+      <p>
+        The two uncertainty components, in-game (StdDevInnEntry) and between-game (AvgDaysRest), are first min-max
+        normalized to a 0–1 scale. The volume penalty is derived from innings pitched (Volume Penalty = 1 − IP*), so
+        low-volume pitchers have their RUI boosted, reflecting the inherent uncertainty of a role without much volume. The
+        final RUI runs from 0 to 2.
+      </p>
+      <p>
+        <strong>C. Team competitiveness context (Context).</strong> This index measures the pitcher's time on a
+        competitive team. If a pitcher played for a playoff team all year, this index would be 1.0; for the worst team
+        in the league, it would be lower. Playoff teams get 1.0, scaling down to 0.0 by games back from the playoffs
+        (Team Competitiveness = max(0, 1 − GB / 99)). For pitchers who played for multiple teams in one season, the
+        value is weighted by innings pitched for each team.
+      </p>
+      <h4>2. Feature standardization: z-score normalization</h4>
+      <p>
+        Since the three indices are measured on different scales, they are standardized so no one feature dominates the
+        clustering distance calculation. Z-score normalization transforms each feature to a mean of 0 and a standard
+        deviation of 1:
+      </p>
+      <p class="formula">Z = (X − μ) / σ</p>
+      <h4>3. K-means clustering</h4>
+      <p>
+        K-means then groups the {meta.seasons.toLocaleString('en-US')} relief seasons into k clusters by repeatedly
+        assigning each season to its nearest centroid and moving each centroid to the average of its seasons, until the
+        centroids stop moving.
+      </p>
+    </details>
+    <h3>Archetype creation with k-means clustering</h3>
+    <p>
+      With the methodology above, we can now normalize the data and then perform k-means clustering to group each
+      pitcher-season into clusters across three dimensions. Before doing so, explore the 1D data and the transformation
+      from raw data to normalized data to three clusters along each dimension.
+    </p>
+  </div>
+
+  <div class="wrap interactive" data-strip>
+    <h3 class="interactive-title">One dimension at a time</h3>
+    <form class="controls" aria-label="One-dimension controls">
+      <label>
+        <span class="label">Dimension</span>
+        <select name="dim">{DIMENSIONS.map((d) => <option value={d.key}>{d.label}</option>)}</select>
+      </label>
+      <label>
+        <span class="label">Data</span>
+        <select name="type">
+          <option value="raw">Raw data</option>
+          <option value="z">Z-score normalized</option>
+          <option value="clusters">K-means, 3 clusters</option>
+        </select>
+      </label>
+    </form>
+    <figure>
+      <div class="chart-slot" data-slot set:html={stripSvg} />
+      <figcaption class="muted fig-note" data-note>
+        Each dot is one relief season. The solid line marks the mean, dashed lines one standard deviation either side.
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap chapter-notes">
+    <h3>3D k-means clustering</h3>
+    <p>
+      The clustering becomes more interesting when factoring in all three dimensions. The computation becomes more
+      complex, so finding the optimal "k value", the number of clusters, can be vital for large datasets. There are two
+      approaches we can take to find this optimal value: the elbow method and the silhouette method.
+    </p>
+    <details>
+      <summary>Explore the details of these two approaches</summary>
+      <p>
+        <strong>A. The elbow method: WCSS (within-cluster sum of squares, or inertia).</strong> WCSS measures the
+        compactness of the clusters: the sum of the squared distances between every data point and the center (centroid)
+        of its assigned cluster. A lower value means points are closer to their cluster centers. WCSS always decreases as
+        k increases, so we look for the "elbow": the point where adding another cluster gives diminishing returns,
+        suggesting the true structure of the data has largely been captured.
+      </p>
+      <p>
+        <strong>B. The silhouette score.</strong> The silhouette score measures how well-separated the clusters are. It
+        gives a score for every point, averaged across the dataset, from −1.0 to +1.0: +1.0 means the point is close to
+        its own centroid and far from the others, 0 means it sits near a boundary between two clusters, and −1.0 means
+        it is misclassified. The optimal k produces the highest average silhouette score, the best combination of
+        compactness and separation.
+      </p>
+    </details>
+    <p>
+      Use the optimal k from either method (the highest average silhouette score, here k&nbsp;=&nbsp;{best.k}, or the
+      elbow) or tweak it to your liking, and watch the centroids move and the clusters update as they approach
+      convergence. The rest of this story uses k&nbsp;=&nbsp;{meta.k}.
+    </p>
+  </div>
+
+  <div class="wrap interactive">
+    <h3 class="interactive-title">Choosing k</h3>
+    <div class="chart-slot" data-kchart set:html={kSvg} />
+  </div>
+
+  <div class="wrap interactive" data-scene-block>
+    <h3 class="interactive-title">Archetypes in three dimensions</h3>
+    <form class="controls" aria-label="Clustering controls">
+      <label>
+        <span class="label">Clusters (k) <output name="kOut">{meta.k}</output></span>
+        <input type="range" name="k" min="3" max="9" step="1" value={meta.k} />
+      </label>
+      <div class="control-row">
+        <button type="button" class="button" data-replay>Replay clustering</button>
+        <p class="muted iteration" data-iteration aria-live="polite"></p>
+      </div>
+    </form>
+    <div class="scene-wrap">
+      <div class="scene" data-scene hidden></div>
+      <figure class="scene-fallback" data-fallback-scatter>
+        <div class="chart-slot" set:html={scatterSvg} />
+        <figcaption class="muted fig-note">
+          Relief seasons by pressure and role uncertainty, colored by archetype (k&nbsp;=&nbsp;{meta.k}). A sample of one
+          in three seasons is shown.
+        </figcaption>
+      </figure>
+    </div>
+    <ol class="legend archetype-legend" data-legend>
+      {
+        meta.labels.map((l, i) => (
+          <li style={`--c:${colors[i]}`}>
+            <span class="swatch" />
+            {l} <span class="muted">{meta.counts[i].toLocaleString('en-US')}</span>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="muted fig-note scene-hint" data-scene-hint hidden>Drag the chart to rotate it. On a touch screen, drag sideways.</p>
+  </div>
+</section>
+
+<script>
+  import { renderStrip, renderKChart, kmeans1D, DIMENSIONS, type ArchetypeData, type KStat } from '../../scripts/bullpens/archetypes';
+  import { archetypeColors } from '../../scripts/bullpens/palette';
+  import meta from '../../data/bullpens/archetypes.json';
+
+  const root = document.querySelector<HTMLElement>('[data-chapter="4"]');
+  if (root) {
+    let data: ArchetypeData | null = null;
+    const load = async () => (data ??= await (await fetch('/data/bullpens/archetypes.json')).json());
+
+    // 1D strip
+    const strip = root.querySelector<HTMLElement>('[data-strip]')!;
+    const stripForm = strip.querySelector('form')!;
+    const stripSlot = strip.querySelector<HTMLElement>('[data-slot]')!;
+    const note = strip.querySelector<HTMLElement>('[data-note]')!;
+    const ink = getComputedStyle(root).getPropertyValue('--color-data-ink').trim();
+    const drawStrip = () => {
+      if (!data) return;
+      const f = new FormData(stripForm);
+      const dim = Number(f.get('dim'));
+      const type = String(f.get('type'));
+      const source = type === 'raw' ? data.raw : data.z;
+      const values = source.map((r) => r[dim]);
+      const groups = type === 'clusters' ? kmeans1D(values, 3) : null;
+      const label = `${DIMENSIONS[dim].label}${type === 'raw' ? '' : ', z-score'}`;
+      stripSlot.innerHTML = renderStrip(values, groups, groups ? archetypeColors(3) : [ink], label, stripSlot.clientWidth);
+      note.textContent = groups
+        ? 'Each dot is one relief season, colored by its cluster when k-means runs on this one dimension alone.'
+        : 'Each dot is one relief season. The solid line marks the mean, dashed lines one standard deviation either side.';
+    };
+    stripForm.addEventListener('change', drawStrip);
+    new ResizeObserver(() => drawStrip()).observe(stripSlot);
+
+    // k chart
+    const kSlot = root.querySelector<HTMLElement>('[data-kchart]')!;
+    let k = meta.k;
+    const drawK = () => (kSlot.innerHTML = renderKChart(meta.kStats as KStat[], k, kSlot.clientWidth));
+    new ResizeObserver(drawK).observe(kSlot);
+
+    // 3D
+    const block = root.querySelector<HTMLElement>('[data-scene-block]')!;
+    const form = block.querySelector('form')!;
+    const stage = block.querySelector<HTMLElement>('[data-scene]')!;
+    const fallback = block.querySelector<HTMLElement>('[data-fallback-scatter]')!;
+    const legend = block.querySelector<HTMLElement>('[data-legend]')!;
+    const iteration = block.querySelector<HTMLElement>('[data-iteration]')!;
+    const hint = block.querySelector<HTMLElement>('[data-scene-hint]')!;
+    let scene: { setK: (k: number) => void; replay: () => void } | null = null;
+
+    const drawLegend = () => {
+      if (!data) return;
+      const run = data.runs[k];
+      const colors = archetypeColors(k);
+      legend.innerHTML = run.labels
+        .map(
+          (l, i) =>
+            `<li style="--c:${colors[i]}"><span class="swatch"></span>${l} <span class="muted">${run.counts[i].toLocaleString('en-US')}</span></li>`,
+        )
+        .join('');
+    };
+
+    const start = async () => {
+      await load();
+      drawStrip();
+      const canvas = document.createElement('canvas');
+      if (!canvas.getContext('webgl2') && !canvas.getContext('webgl')) return;
+      const importScene = () => import('../../scripts/bullpens/archetype3d');
+      const { createArchetypeScene } = await importScene().catch(
+        () => new Promise<Awaited<ReturnType<typeof importScene>>>((r) => setTimeout(() => r(importScene()), 1000)),
+      );
+      stage.hidden = false;
+      fallback.hidden = true;
+      hint.hidden = false;
+      scene = createArchetypeScene(stage, data!, archetypeColors, (i, total) => {
+        iteration.textContent = i === total ? `Converged after ${total} iterations.` : `Iteration ${i} of ${total}`;
+      });
+      scene.setK(k);
+    };
+
+    form.addEventListener('input', () => {
+      k = Number(new FormData(form).get('k'));
+      form.querySelector('output')!.value = String(k);
+      drawK();
+      drawLegend();
+      scene?.setK(k);
+    });
+    block.querySelector('[data-replay]')!.addEventListener('click', () => scene?.replay());
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          start().catch(() => {});
+        }
+      },
+      { rootMargin: '600px 0px' },
+    );
+    io.observe(root);
+  }
+</script>

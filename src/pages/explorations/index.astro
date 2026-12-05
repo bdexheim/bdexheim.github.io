@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { published, explorationHref } from '../../lib/content';
+
+const explorations = await published('explorations');
+---
+
+<BaseLayout title="Explorations" description="Shorter studio projects: objects, light, prototypes and experiments.">
+  <header class="wrap head">
+    <h1>Explorations</h1>
+    <p class="lede">Shorter studio projects, mostly made by hand: objects, light, prototypes and experiments.</p>
+  </header>
+  <div class="wrap grid list">
+    {
+      explorations.map((entry) => (
+        <ProjectCard
+          size="small"
+          href={explorationHref(entry.id)}
+          title={entry.data.title}
+          summary={entry.data.summary}
+          image={entry.data.hero}
+          alt={entry.data.heroAlt}
+          meta={String(entry.data.year)}
+        />
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .head {
+    padding-block: var(--space-9) var(--space-7);
+  }
+
+  .lede {
+    margin-top: var(--space-4);
+    max-width: 34em;
+  }
+
+  .list {
+    row-gap: var(--space-7);
+  }
+
+  .list > :global(*) {
+    grid-column: span 12;
+  }
+
+  @media (min-width: 40rem) {
+    .list > :global(*) {
+      grid-column: span 6;
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .list > :global(*) {
+      grid-column: span 4;
+    }
+  }
+</style>

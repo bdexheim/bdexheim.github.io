@@ -1,0 +1,55 @@
+---
+title: Data and Baseball Bullpens
+summary: A data story about relief pitchers, the overlooked labor inside baseball's most measured jobs, and a way to show non-experts how an algorithm sorts people.
+category: Data storytelling
+order: 2
+role: Data experience designer (solo project)
+timeline: Nov – Dec 2025
+methods:
+  - Network analysis
+  - K-means clustering
+  - Python, D3.js, three.js
+hero: ../../assets/projects/bullpens/sankey-hero.png
+heroAlt: Sankey diagram tracing relief pitchers as they move between archetypes from season to season
+heroCaption: "Relief pitchers moving between archetypes from season to season, 2005–2015, with three careers traced: Rich Hill, Joel Zumaya and zeidj001."
+heroFit: contain
+theme: dark
+links:
+  - label: Read the story
+    href: /work/bullpens/story/
+external:
+  label: Original notebook on Observable
+  href: https://observablehq.com/@briandexheimer/data-and-baseball-bullpens
+---
+
+import DataPipeline from '../../components/bullpens/DataPipeline.astro';
+
+## Why bullpens
+
+Baseball measures individual players more directly than any other team sport, and its front offices run on that data. Relief pitchers are an odd corner of that world. Their roles are set by analytics and their every pitch is tracked, yet they spend most of each game apart from the team, waiting to find out whether they will play at all.
+
+That made them a good subject for two questions I care about beyond baseball. How do you help a general audience understand complex, connected data without flattening it? And what does a measurement system miss about the people it measures?
+
+## What I did
+
+I worked alone on this, from data to design to code: I built the data pipeline in Python, designed the story and the visualizations, and wrote them in D3 and three.js. Critique sessions shaped three design choices that carry through the whole piece:
+
+- **Explain before showing.** Readers aren't all data experts or baseball fans, so each chart is introduced by a short scrolling explainer before the reader is handed the controls.
+- **Reveal complexity gradually.** The networks are dense. Filters and thresholds let readers start with the strongest patterns and add detail as they get comfortable.
+- **Keep the people visible.** The story opens with individual pitchers, and every chart lets you follow one person through the data.
+
+## The data
+
+<DataPipeline />
+
+The pipeline reads the play-by-play logs for every game from 2005 through 2015 [CHECK: about 2 million events], finds each relief appearance, and records who handed the ball to whom. It then joins those appearances to performance and team results. The handoff records are the basis for the network chapters; the per-season measures of pressure, role uncertainty and team competitiveness feed the clustering chapters.
+
+## The story
+
+The interactive piece is told in seven chapters: who relief pitchers are, how a bullpen fits together over a season, how pressure becomes data, the archetypes a clustering algorithm finds, how careers move between them, how teams build and trade bullpens, and what else the numbers overlook.
+
+[Read the story](/work/bullpens/story/)
+
+## Reflection
+
+Data visualization can teach more than its subject. People who came for baseball left asking how clustering works and what it leaves out. [CHECK: describe who tested it and how you collected this feedback] Next time I would go further and let readers make choices as a pitcher and watch how their own career sorts out.

@@ -1,0 +1,149 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Figure from '../components/Figure.astro';
+import MetaRow from '../components/MetaRow.astro';
+
+interface Props {
+  entry: CollectionEntry<'caseStudies'>;
+  next?: { href: string; title: string };
+}
+
+const { entry, next } = Astro.props;
+const d = entry.data;
+
+const meta = [
+  { label: 'Role', value: d.role! },
+  ...(d.team.length ? [{ label: 'Team', value: d.team }] : []),
+  { label: 'Timeline', value: d.timeline! },
+  { label: 'Context', value: d.context! },
+  ...(d.methods.length ? [{ label: 'Methods', value: d.methods }] : []),
+];
+---
+
+<BaseLayout title={d.title} description={d.summary}>
+  <article class="case">
+    <header class="wrap head">
+      {d.category && <p class="label">{d.category}</p>}
+      <h1>{d.title}</h1>
+      <p class="lede">{d.summary}</p>
+    </header>
+
+    <div class="wrap hero">
+      <Figure src={d.hero!} alt={d.heroAlt!} caption={d.heroCaption!} fit={d.heroFit} loading="eager" />
+    </div>
+
+    <section class="wrap summary" aria-label="Summary">
+      <MetaRow items={meta} />
+      {
+        d.outcomes.length > 0 && (
+          <div class="outcomes">
+            <h2 class="label">Outcomes</h2>
+            <ul>
+              {d.outcomes.map((o) => (
+                <li>{o}</li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </section>
+
+    <div class="wrap body">
+      <div class="prose">
+        <slot />
+      </div>
+    </div>
+
+    {
+      d.confidentiality && (
+        <aside class="wrap note">
+          <p class="muted">{d.confidentiality}</p>
+        </aside>
+      )
+    }
+
+    {
+      next && (
+        <nav class="wrap next" aria-label="Next case study">
+          <p class="label">Next</p>
+          <a href={next.href}>{next.title}</a>
+        </nav>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .head {
+    padding-top: var(--space-9);
+  }
+
+  .head h1 {
+    max-width: 22ch;
+    margin-block: var(--space-3) var(--space-5);
+  }
+
+  .head .lede {
+    max-width: 36em;
+  }
+
+  .hero {
+    margin-top: var(--space-8);
+  }
+
+  .summary {
+    margin-top: var(--space-8);
+  }
+
+  .outcomes {
+    padding-block: var(--space-5);
+    border-bottom: var(--rule);
+  }
+
+  .outcomes ul {
+    margin-top: var(--space-3);
+    padding-left: 1.1em;
+    max-width: var(--measure);
+  }
+
+  .outcomes li + li {
+    margin-top: var(--space-2);
+  }
+
+  .body {
+    margin-top: var(--space-9);
+  }
+
+  .body :global(h2) {
+    font-size: var(--step-2);
+  }
+
+  .body :global(figure) {
+    margin-block: var(--space-7);
+  }
+
+  .note {
+    margin-top: var(--space-8);
+    font-size: var(--step--1);
+  }
+
+  .next {
+    margin-top: var(--space-9);
+    padding-top: var(--space-5);
+    border-top: var(--rule-strong);
+  }
+
+  .next a {
+    display: inline-block;
+    margin-top: var(--space-2);
+    font-size: var(--step-2);
+    font-weight: var(--weight-semibold);
+  }
+
+  @media (min-width: 56rem) {
+    .body .prose {
+      margin-left: calc((100% - 11 * var(--gutter)) / 12 * 4 + 4 * var(--gutter));
+    }
+  }
+</style>

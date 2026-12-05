@@ -1,0 +1,190 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import portrait from '../assets/about/portrait.jpg';
+import { statement, current, workedWith, education, publications, links } from '../data/about';
+---
+
+<BaseLayout title="About" description={statement[0]}>
+  <div class="wrap">
+    <section class="grid intro" aria-labelledby="about-title">
+      <div class="portrait">
+        <Picture
+          src={portrait}
+          alt="Portrait of Brian Dexheimer"
+          widths={[200, 400]}
+          sizes="12.5rem"
+          formats={['avif']}
+          fallbackFormat="webp"
+          loading="eager"
+        />
+      </div>
+      <div class="statement">
+        <h1 id="about-title" class="label">About</h1>
+        {statement.map((p) => <p class="lede">{p}</p>)}
+        <p class="current">
+          <span class="label">Currently</span>
+          <span>{current}</span>
+        </p>
+      </div>
+    </section>
+
+    <dl class="facts">
+      <div class="row grid">
+        <dt class="label">Worked with</dt>
+        <dd>{workedWith.join(' · ')}</dd>
+      </div>
+      <div class="row grid">
+        <dt class="label">Education</dt>
+        <dd>
+          <ul>
+            {
+              education.map((e) => (
+                <li>
+                  {e.school}, {e.degree}
+                  {e.year && ` (${e.year})`}
+                </li>
+              ))
+            }
+          </ul>
+        </dd>
+      </div>
+      <Fragment set:html="<!-- SKILLS: TBD -->" />
+      <div class="row grid">
+        <dt class="label">Publications</dt>
+        <dd>
+          <p>{publications.project}. {publications.note} of two papers:</p>
+          <ul class="pubs">
+            {
+              publications.items.map((pub) => (
+                <li>
+                  {pub.title}, <span class="muted">{pub.venue} · {pub.status}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </dd>
+      </div>
+      <div class="row grid">
+        <dt class="label">Elsewhere</dt>
+        <dd>
+          <ul class="links">
+            {
+              links.map((link) => (
+                <li>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</BaseLayout>
+
+<style>
+  .intro {
+    padding-top: var(--space-9);
+    row-gap: var(--space-6);
+    align-items: start;
+  }
+
+  .portrait,
+  .statement {
+    grid-column: span 12;
+  }
+
+  .portrait {
+    width: 10rem;
+  }
+
+  .portrait :global(picture),
+  .portrait :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .statement h1 {
+    margin-bottom: var(--space-4);
+  }
+
+  .lede {
+    max-width: 34em;
+  }
+
+  .current {
+    display: grid;
+    gap: var(--space-1);
+    max-width: 34em;
+    margin-top: var(--space-6);
+    padding-top: var(--space-3);
+    border-top: var(--rule-strong);
+  }
+
+  .facts {
+    margin-top: var(--space-9);
+    border-top: var(--rule-strong);
+  }
+
+  .row {
+    row-gap: var(--space-2);
+    padding-block: var(--space-5);
+    border-bottom: var(--rule);
+  }
+
+  dt,
+  dd {
+    grid-column: span 12;
+  }
+
+  dd {
+    margin: 0;
+    max-width: var(--measure);
+  }
+
+  dd ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  dd li + li {
+    margin-top: var(--space-1);
+  }
+
+  .pubs {
+    margin-top: var(--space-2);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+  }
+
+  .links li + li {
+    margin-top: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .portrait {
+      grid-column: 1 / span 3;
+      width: 100%;
+      max-width: 12.5rem;
+    }
+
+    .statement {
+      grid-column: 5 / span 8;
+    }
+
+    dt {
+      grid-column: 1 / span 3;
+      padding-top: 0.2em;
+    }
+
+    dd {
+      grid-column: 5 / span 8;
+    }
+  }
+</style>

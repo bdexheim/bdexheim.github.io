@@ -1,0 +1,254 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import league from '../../data/bullpens/league.json';
+import meta from '../../data/bullpens/archetypes.json';
+import { renderLeague, type League } from '../../scripts/bullpens/league';
+import { archetypeColors, stateColor, STARTER } from '../../scripts/bullpens/palette';
+
+const teamMeta = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public', 'data', 'bullpens', 'meta.json'), 'utf8'));
+const names: Record<string, string> = Object.fromEntries(teamMeta.teams.map((t: { id: string; name: string }) => [t.id, t.name]));
+const view = { year: 2015 as number | 'all', state: null, pitchers: [], team: null };
+const staticSvg = renderLeague(league as unknown as League, view, 720, 720, names);
+const colors = archetypeColors(meta.k);
+---
+
+<section class="chapter" id="chapter-6" aria-labelledby="ch6-title" data-chapter="6">
+  <header class="wrap chapter-head">
+    <p class="label">Chapter 6</p>
+    <h2 id="ch6-title">Movement across the league and bullpen makeup</h2>
+  </header>
+
+  <div class="wrap chapter-notes">
+    <p>
+      Instead of looking at traditional performance changes, let's examine team movement and bullpen makeup based on the
+      archetypes.
+    </p>
+    <p>
+      What are bullpen makeups, and how do they relate to team success? Perhaps surprisingly, even the best teams still
+      have relief pitchers with very uncertain roles. Which players have had stable careers, and which have seen lots of
+      changes?
+    </p>
+    <details>
+      <summary>Suggestions for pitchers to explore</summary>
+      <ul>
+        <li><strong>Mariano Rivera:</strong> the elite, lifetime Yankee closer.</li>
+        <li><strong>Octavio Dotel:</strong> a long career with 13 different MLB teams.</li>
+        <li>
+          <strong>Rich Hill:</strong> not only did his role change greatly throughout his career, he also played for 14
+          teams.
+        </li>
+        <li>
+          Any of your favorite pitchers! Or look up your favorite team and filter by some relief pitchers from this era you
+          don't recognize.
+        </li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="wrap interactive" data-league>
+    <h3 class="interactive-title">Pitchers moving between teams</h3>
+    <form class="controls" aria-label="League movement controls">
+      <label>
+        <span class="label">Season <output name="yearOut">2015</output></span>
+        <input type="range" name="year" min="2005" max="2015" step="1" value="2015" />
+      </label>
+      <div class="control-row">
+        <label class="inline"><input type="checkbox" name="all" /> All seasons</label>
+        <button type="button" class="button" data-play>Play 2005–2015</button>
+      </div>
+      <label>
+        <span class="label">Archetype</span>
+        <select name="state">
+          <option value="">All</option>
+          {meta.labels.map((l, i) => <option value={i}>{l}</option>)}
+          <option value={STARTER}>Starter</option>
+        </select>
+      </label>
+      <div data-picker class="picker-inline">
+        <label>
+          <span class="label">Follow a pitcher</span>
+          <input type="search" list="bp-pitchers" placeholder="Type a name" autocomplete="off" />
+        </label>
+        <ul class="chips" data-chips></ul>
+        <button type="button" class="button" data-clear hidden>Clear</button>
+      </div>
+    </form>
+
+    <div class="league-body">
+      <figure class="league-chart">
+        <div class="chart-slot" data-slot set:html={staticSvg} />
+        <figcaption class="visually-hidden" data-caption>
+          Teams arranged in a circle by division. Lines connect teams a relief pitcher moved between, colored by archetype.
+        </figcaption>
+      </figure>
+      <aside class="info" aria-live="polite">
+        <p class="summary" data-summary></p>
+        <div data-team-info>
+          <p class="muted">Select a team to see its record and bullpen makeup.</p>
+        </div>
+      </aside>
+    </div>
+    <ul class="legend">
+      {
+        meta.labels.map((l, i) => (
+          <li style={`--c:${colors[i]}`}>
+            <span class="swatch" />
+            {l}
+          </li>
+        ))
+      }
+      <li style={`--c:${stateColor(STARTER)}`}><span class="swatch"></span>Starter</li>
+      <li><span class="line-key"></span>Traded during the season</li>
+      <li><span class="line-key dashed"></span>Moved between seasons</li>
+      <li><span class="ring-key"></span>Made the playoffs</li>
+      <li><span class="ring-key filled"></span>Won the World Series</li>
+    </ul>
+    <script type="application/json" data-names set:html={JSON.stringify(names)} />
+  </div>
+</section>
+
+<script>
+  import leagueJson from '../../data/bullpens/league.json';
+  import careers from '../../data/bullpens/careers.json';
+  import meta from '../../data/bullpens/archetypes.json';
+  import { renderLeague, movesFor, short, type League, type LeagueView } from '../../scripts/bullpens/league';
+  import { archetypeColors } from '../../scripts/bullpens/palette';
+  import { setupPicker } from '../../scripts/bullpens/picker';
+
+  const league = leagueJson as unknown as League;
+  const root = document.querySelector<HTMLElement>('[data-league]');
+  if (root) {
+    const form = root.querySelector('form')!;
+    const slot = root.querySelector<HTMLElement>('[data-slot]')!;
+    const summary = root.querySelector<HTMLElement>('[data-summary]')!;
+    const info = root.querySelector<HTMLElement>('[data-team-info]')!;
+    const playBtn = root.querySelector<HTMLButtonElement>('[data-play]')!;
+    const names = JSON.parse(root.querySelector('[data-names]')!.textContent!) as Record<string, string>;
+    const colors = archetypeColors(meta.k);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const v: LeagueView = { year: 2015, state: null, pitchers: [], team: null };
+    let timer = 0;
+
+    const teamInfo = () => {
+      if (!v.team) {
+        info.innerHTML = '<p class="muted">Select a team to see its record and bullpen makeup.</p>';
+        return;
+      }
+      const t = v.team;
+      const years = v.year === 'all' ? Object.keys(league.teamSeasons[t] ?? {}) : [String(v.year)];
+      const seasons = years.map((y) => league.teamSeasons[t]?.[y]).filter(Boolean);
+      const w = seasons.reduce((s, x) => s + x.w, 0);
+      const l = seasons.reduce((s, x) => s + x.l, 0);
+      const po = seasons.filter((x) => x.po).length;
+      const ws = seasons.filter((x) => x.ws).length;
+      const mix = Array(meta.k).fill(0);
+      for (const y of years) (league.makeup[`${t}-${y}`] ?? []).forEach((c, i) => (mix[i] += c));
+      const total = mix.reduce((a, b) => a + b, 0) || 1;
+      const moves = movesFor(league, v);
+      const joined = moves.filter((m) => m[3] === t).length;
+      const left = moves.filter((m) => m[2] === t).length;
+      const bar = mix
+        .map((c, i) => (c ? `<span style="flex:${c};background:${colors[i]}" title="${meta.labels[i]}: ${c}"></span>` : ''))
+        .join('');
+      const rows = mix
+        .map((c, i) => (c ? `<li><span><span class="swatch" style="background:${colors[i]}"></span>${meta.labels[i]}</span><span class="muted">${c}</span></li>` : ''))
+        .join('');
+      const period = v.year === 'all' ? '2005–2015' : String(v.year);
+      const result =
+        v.year === 'all'
+          ? `${po} playoff ${po === 1 ? 'season' : 'seasons'}${ws ? `, ${ws} World Series ${ws === 1 ? 'title' : 'titles'}` : ''}`
+          : ws
+            ? 'Won the World Series'
+            : po
+              ? 'Made the playoffs'
+              : 'Missed the playoffs';
+      info.innerHTML = `
+        <p class="info-name">${names[t] ?? t}, ${period}</p>
+        <dl class="info-stats">
+          <div><dt>Record</dt><dd>${w}–${l}</dd></div>
+          <div><dt>Relievers in</dt><dd>${joined}</dd></div>
+          <div><dt>Relievers out</dt><dd>${left}</dd></div>
+        </dl>
+        <p>${result}</p>
+        <p class="label">Bullpen makeup</p>
+        <div class="makeup-bar" aria-hidden="true">${bar}</div>
+        <ul class="makeup-list">${rows}</ul>`;
+    };
+
+    const draw = () => {
+      const w = slot.clientWidth;
+      const size = Math.min(w, 760);
+      slot.innerHTML = renderLeague(league, v, w, size, names, meta.k);
+      const moves = movesFor(league, v);
+      const period = v.year === 'all' ? 'From 2005 to 2015' : `In ${v.year}`;
+      summary.textContent = `${period}, ${moves.length.toLocaleString('en-US')} relief pitcher moves between teams${
+        v.team ? `, ${moves.filter((m) => m[2] === v.team || m[3] === v.team).length} involving ${short(v.team)}` : ''
+      }.`;
+      teamInfo();
+    };
+
+    const read = () => {
+      const f = new FormData(form);
+      const all = f.get('all') === 'on';
+      v.year = all ? 'all' : Number(f.get('year'));
+      const st = String(f.get('state'));
+      v.state = st === '' ? null : Number(st);
+      form.querySelector<HTMLOutputElement>('output[name="yearOut"]')!.value = all ? 'all' : String(v.year);
+      draw();
+    };
+
+    const stop = () => {
+      clearInterval(timer);
+      timer = 0;
+      playBtn.textContent = 'Play 2005–2015';
+    };
+
+    form.addEventListener('input', (e) => {
+      if ((e.target as HTMLElement).closest('[data-picker]')) return;
+      stop();
+      read();
+    });
+
+    playBtn.addEventListener('click', () => {
+      if (timer) return stop();
+      const range = form.querySelector<HTMLInputElement>('input[name="year"]')!;
+      form.querySelector<HTMLInputElement>('input[name="all"]')!.checked = false;
+      let y = 2005;
+      range.value = String(y);
+      read();
+      if (reduce) return;
+      playBtn.textContent = 'Stop';
+      timer = window.setInterval(() => {
+        y++;
+        if (y > 2015) return stop();
+        range.value = String(y);
+        read();
+      }, 1400);
+    });
+
+    const selectTeam = (t: string | null) => {
+      v.team = v.team === t ? null : t;
+      draw();
+      if (v.team) slot.querySelector<SVGElement>(`[data-team="${v.team}"]`)?.focus();
+    };
+    slot.addEventListener('click', (e) => {
+      const g = (e.target as Element).closest<SVGElement>('[data-team]');
+      selectTeam(g ? g.dataset.team! : null);
+    });
+    slot.addEventListener('keydown', (e) => {
+      const g = (e.target as Element).closest<SVGElement>('[data-team]');
+      if (g && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        selectTeam(g.dataset.team!);
+      }
+      if (e.key === 'Escape' && v.team) selectTeam(v.team);
+    });
+
+    setupPicker(root.querySelector<HTMLElement>('[data-picker]')!, careers.names, [], (next) => {
+      v.pitchers = next;
+      if (slot.clientWidth) draw();
+    });
+    new ResizeObserver(draw).observe(slot);
+  }
+</script>

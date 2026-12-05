@@ -1,0 +1,378 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { renderNetwork, type Season } from '../../scripts/bullpens/network';
+
+const dataDir = path.join(process.cwd(), 'public', 'data', 'bullpens');
+const meta = JSON.parse(fs.readFileSync(path.join(dataDir, 'meta.json'), 'utf8'));
+const kc = JSON.parse(fs.readFileSync(path.join(dataDir, 'succession', 'KCA.json'), 'utf8'));
+const season: Season = kc.years['2015'];
+
+const guided = { team: 'KCA', year: 2015, minApps: 25, minHandoffs: 8 };
+const base = {
+  sortBy: 'gmli' as const,
+  shadeBy: 'era' as const,
+  minApps: guided.minApps,
+  minHandoffs: guided.minHandoffs,
+  maxApps: meta.maxApps,
+  maxHandoffs: meta.maxHandoffs,
+};
+const staticSvg = renderNetwork(season, { ...base, width: 720, height: 440 });
+---
+
+<section class="chapter scrolly" id="chapter-2" aria-labelledby="ch2-title" data-chapter="2">
+  <header class="wrap chapter-head">
+    <p class="label">Chapter 2</p>
+    <h2 id="ch2-title">The complexity of bullpen systems over 162 games</h2>
+    <div class="chapter-intro">
+      <details>
+        <summary>What is a bullpen? What are relief pitchers?</summary>
+        <p>
+          The "bullpen" can refer to a physical location or the group of relief pitchers on a team. For MLB teams, the
+          physical location is almost always separate from the dugout (where the rest of the team sits) and may be located
+          in foul territory on the field or beyond the outfield fence. This is where relief pitchers sit and warm up during
+          games.
+        </p>
+        <p>
+          Relief pitchers are the pitchers who do not start games. Typically, a starting pitcher may pitch between 5 and 7
+          innings before tiring or struggling, and they will be "relieved" by a pitcher from the bullpen. Historically,
+          relief pitcher usage was relatively rare, as starting pitchers would pitch entire 9-inning games. However, as
+          science has informed teams and individuals about the health dangers of throwing lots of pitches consistently,
+          and analytics has shown how hitters gain an advantage when they face a pitcher 3+ times in a game, relief
+          pitcher usage has grown in recent decades.
+        </p>
+        <p>
+          Teams and fans alike recognize a bullpen's "Closer", the pitcher who typically enters in the 9th inning with a
+          close lead to "close" the game out. This is usually a team's best relief pitcher. Other common roles are the
+          "Setup Pitcher" (more commonly known as the "Setup Man"), who bridges the gap between a starting pitcher and the
+          closer in the 7th and 8th innings; the "Middle Relief Pitcher", a more commonly forgettable role; and various
+          specialists, like left-handed pitchers who enter specifically to face power-hitting left-handed hitters
+          (occasionally called a LOOGY, or "left-handed one-out guy").
+        </p>
+        <p>
+          For all of these roles, however, relief pitchers are generally recognized as "just doing their job" when they
+          do not allow runs and hold onto a lead, but can be heavily criticized when they do allow runs. For a Closer,
+          traditional stats like "Saves" and "Blown Saves" track when they hold a close lead or allow the other team to
+          tie or take the lead.
+        </p>
+      </details>
+      <p>
+        The reality over 162 games is far more complex than the simplicity of two extreme examples. Here is the entire
+        ecosystem for a given team in a given year between 2005 and 2015.
+      </p>
+    </div>
+  </header>
+
+  <div class="wrap scrolly-body">
+    <div class="panel" data-panel>
+      <figure class="view is-active net-view" data-fallback data-mode="edges">
+        <figcaption class="view-title">Kansas City Royals, 2015</figcaption>
+        <div class="svg-slot" data-net set:html={staticSvg} />
+        <p class="net-key">
+          <span class="key-item"><span class="swatch dark"></span>lower ERA</span>
+          <span class="key-item"><span class="swatch light"></span>higher ERA</span>
+          <span class="key-item">← lower pressure · higher pressure →</span>
+        </p>
+      </figure>
+    </div>
+
+    <ol class="steps">
+      <li class="step" data-mode="nodes">
+        <p>
+          Each circle is a reliever who pitched at least 25 times in relief for the 2015 Royals. Bigger circles pitched
+          more often; darker ones allowed fewer runs.
+        </p>
+        <p>
+          They're ordered by the pressure of the moments they entered, measured by leverage index. A score of 1.0 is an
+          average moment; a closer often works above 1.5.
+        </p>
+      </li>
+      <li class="step" data-mode="edges">
+        <p>
+          Each arc is a handoff: one pitcher replacing another, shown when it happened at least 8 times. Thicker arcs
+          mean more handoffs.
+        </p>
+        <p>
+          Handoffs to a pitcher used in higher-pressure moments arc above the line (solid on a phone); handoffs back down
+          arc below it (dashed).
+        </p>
+      </li>
+      <li
+        class="step"
+        data-mode="edges"
+        data-hl-nodes="herrk001,daviw001,hollg001"
+        data-hl-edges="herrk001>daviw001,daviw001>hollg001"
+      >
+        <p>
+          The late-inning chain stands out. Kelvin Herrera handed the ball to Wade Davis 35 times, and Davis handed it to
+          Greg Holland 30 times. These are the three who closed out the tight game in chapter 1.
+        </p>
+      </li>
+      <li
+        class="step"
+        data-mode="edges"
+        data-hl-nodes="SP,madsr001,moraf001"
+        data-hl-edges="SP>madsr001,SP>moraf001"
+      >
+        <p>
+          Starters most often handed off to Ryan Madson (29 times) and Franklin Morales (28). Morales entered some of the
+          lowest-pressure moments on the staff, with a leverage index of 0.92: the innings nobody remembers.
+        </p>
+      </li>
+      <li class="step" data-mode="edges">
+        <p>
+          That's one team in one season. Explore this complexity below: select a team and year, then use the sliders to
+          adjust which pitchers appear based on their number of relief appearances, and which connections appear based
+          on common relief handoffs.
+        </p>
+        <p>What roles are most important to their bullpen? Is this based on performance, inning of entry, pressure?</p>
+      </li>
+    </ol>
+  </div>
+
+  <div class="wrap explorer" data-explorer>
+    <h3 class="explorer-title">Explore any bullpen</h3>
+    <form class="controls" aria-label="Bullpen network controls">
+      <label>
+        <span class="label">Team</span>
+        <select name="team">
+          {meta.teams.map((t: { id: string; name: string }) => <option value={t.id} selected={t.id === guided.team}>{t.name}</option>)}
+        </select>
+      </label>
+      <label>
+        <span class="label">Season</span>
+        <select name="year">
+          {meta.years.map((y: number) => <option value={y} selected={y === guided.year}>{y}</option>)}
+        </select>
+      </label>
+      <fieldset>
+        <legend class="label">Order by</legend>
+        <label class="inline"><input type="radio" name="sortBy" value="gmli" checked /> Pressure</label>
+        <label class="inline"><input type="radio" name="sortBy" value="inn" /> Inning of entry</label>
+      </fieldset>
+      <label>
+        <span class="label">Shade by</span>
+        <select name="shadeBy">
+          <option value="era" selected>ERA</option>
+          <option value="fip">FIP</option>
+          <option value="war">WAR</option>
+          <option value="none">None</option>
+        </select>
+      </label>
+      <label>
+        <span class="label">Min. relief appearances <output name="minAppsOut">{guided.minApps}</output></span>
+        <input type="range" name="minApps" min="1" max="60" value={guided.minApps} />
+      </label>
+      <label>
+        <span class="label">Min. handoffs <output name="minHandoffsOut">{guided.minHandoffs}</output></span>
+        <input type="range" name="minHandoffs" min="1" max="30" value={guided.minHandoffs} />
+      </label>
+    </form>
+
+    <div class="explorer-body">
+      <div class="explorer-chart" data-chart>
+        <div class="svg-slot" set:html={staticSvg} />
+      </div>
+      <aside class="info" aria-live="polite">
+        <p class="summary" data-summary></p>
+        <div data-detail>
+          <p class="muted">Select a pitcher to see who they took the ball from and handed it to.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script type="application/json" data-config set:html={JSON.stringify({ base, guided, season })} />
+</section>
+
+<script>
+  import { renderNetwork, describe, type Season, type NetOptions, type SortBy, type ShadeBy } from '../../scripts/bullpens/network';
+  import { observeSteps, observeSize } from '../../scripts/bullpens/scrolly';
+
+  const root = document.querySelector<HTMLElement>('[data-chapter="2"]');
+
+  if (root) {
+    const config = JSON.parse(root.querySelector('[data-config]')!.textContent!) as {
+      base: Omit<NetOptions, 'width' | 'height'>;
+      guided: { team: string; year: number };
+      season: Season;
+    };
+
+    // Guided view
+    const panel = root.querySelector<HTMLElement>('[data-panel]')!;
+    const view = panel.querySelector<HTMLElement>('.net-view')!;
+    const slot = view.querySelector<HTMLElement>('[data-net]')!;
+    const steps = [...root.querySelectorAll<HTMLElement>('.step')];
+    let activeStep = 0;
+
+    const applyHighlight = (svgRoot: Element, nodes: string[], edges: string[]) => {
+      svgRoot.classList.toggle('has-hl', nodes.length > 0);
+      svgRoot.querySelectorAll<SVGElement>('.node').forEach((n) => n.classList.toggle('is-hl', nodes.includes(n.dataset.id!)));
+      svgRoot
+        .querySelectorAll<SVGElement>('.edge')
+        .forEach((e) => e.classList.toggle('is-hl', edges.includes(`${e.dataset.s}>${e.dataset.t}`)));
+    };
+
+    const showStep = (i: number) => {
+      activeStep = i;
+      const step = steps[i];
+      view.dataset.mode = step.dataset.mode ?? 'edges';
+      const svg = slot.querySelector('svg');
+      if (svg) {
+        applyHighlight(
+          svg,
+          step.dataset.hlNodes?.split(',') ?? [],
+          step.dataset.hlEdges?.split(',') ?? [],
+        );
+      }
+    };
+
+    observeSize(slot, (w, h) => {
+      slot.innerHTML = renderNetwork(config.season, { ...config.base, width: w, height: h });
+      slot.querySelectorAll('.node').forEach((n) => n.removeAttribute('tabindex'));
+      showStep(activeStep);
+    });
+    showStep(0);
+    observeSteps(steps, showStep);
+
+    // Explorer
+    const explorer = root.querySelector<HTMLElement>('[data-explorer]')!;
+    const form = explorer.querySelector('form')!;
+    const chart = explorer.querySelector<HTMLElement>('[data-chart]')!;
+    const chartSlot = chart.querySelector<HTMLElement>('.svg-slot')!;
+    const summary = explorer.querySelector<HTMLElement>('[data-summary]')!;
+    const detail = explorer.querySelector<HTMLElement>('[data-detail]')!;
+    const cache = new Map<string, Record<string, Season>>();
+    cache.set(config.guided.team, { [config.guided.year]: config.season });
+    let current: Season = config.season;
+    let selected: string | null = null;
+    let width = 0;
+
+    const read = () => {
+      const f = new FormData(form);
+      return {
+        team: String(f.get('team')),
+        year: String(f.get('year')),
+        sortBy: f.get('sortBy') as SortBy,
+        shadeBy: f.get('shadeBy') as ShadeBy,
+        minApps: Number(f.get('minApps')),
+        minHandoffs: Number(f.get('minHandoffs')),
+      };
+    };
+
+    const load = async (team: string) => {
+      if (!cache.has(team) || Object.keys(cache.get(team)!).length < 2) {
+        const res = await fetch(`/data/bullpens/succession/${team}.json`);
+        const json = await res.json();
+        cache.set(team, json.years);
+      }
+      return cache.get(team)!;
+    };
+
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+    const showDetail = () => {
+      const svg = chartSlot.querySelector('svg');
+      if (!svg) return;
+      svg.querySelectorAll<SVGElement>('.node').forEach((n) => n.setAttribute('aria-pressed', String(n.dataset.id === selected)));
+      if (!selected) {
+        applyHighlight(svg, [], []);
+        detail.innerHTML = '<p class="muted">Select a pitcher to see who they took the ball from and handed it to.</p>';
+        return;
+      }
+      const touching = [...svg.querySelectorAll<SVGElement>('.edge')].filter(
+        (e) => e.dataset.s === selected || e.dataset.t === selected,
+      );
+      applyHighlight(
+        svg,
+        [selected],
+        touching.map((e) => `${e.dataset.s}>${e.dataset.t}`),
+      );
+      const name = (id: string) => (id === 'SP' ? 'Starters' : current.nodes.find((n) => n.id === id)?.name ?? id);
+      const from = current.edges.filter((e) => e.t === selected).sort((a, b) => b.n - a.n).slice(0, 3);
+      const to = current.edges.filter((e) => e.s === selected).sort((a, b) => b.n - a.n).slice(0, 3);
+      const list = (items: typeof from, key: 's' | 't') =>
+        items.length
+          ? `<ul>${items.map((e) => `<li>${esc(name(e[key]))} <span class="muted">${e.n}</span></li>`).join('')}</ul>`
+          : '<p class="muted">None</p>';
+      if (selected === 'SP') {
+        detail.innerHTML = `<p class="info-name">Starting pitchers</p><p class="muted">All starters combined.</p><p class="label">Handed off to</p>${list(to, 't')}`;
+        return;
+      }
+      const n = current.nodes.find((d) => d.id === selected);
+      if (!n) return;
+      detail.innerHTML = `
+        <p class="info-name">${esc(n.name)}</p>
+        <dl class="info-stats">
+          <div><dt>Relief apps</dt><dd>${n.apps}</dd></div>
+          <div><dt>Leverage</dt><dd>${n.gmli ?? '–'}</dd></div>
+          <div><dt>Avg. inning</dt><dd>${n.inn ?? '–'}</dd></div>
+          <div><dt>ERA</dt><dd>${n.era ?? '–'}</dd></div>
+          <div><dt>FIP</dt><dd>${n.fip ?? '–'}</dd></div>
+          <div><dt>WAR</dt><dd>${n.war ?? '–'}</dd></div>
+        </dl>
+        <p class="label">Took the ball from</p>${list(from, 's')}
+        <p class="label">Handed it to</p>${list(to, 't')}`;
+    };
+
+    const draw = () => {
+      const o = read();
+      if (!width) return;
+      const vertical = width < 560;
+      const count = current.nodes.filter((d) => d.apps >= o.minApps).length + 1;
+      const height = vertical ? Math.max(320, count * 36 + 48) : 520;
+      chartSlot.innerHTML = renderNetwork(current, {
+        ...config.base,
+        sortBy: o.sortBy,
+        shadeBy: o.shadeBy,
+        minApps: o.minApps,
+        minHandoffs: o.minHandoffs,
+        width,
+        height,
+      });
+      const d = describe(current, o.minApps, o.minHandoffs);
+      const teamName = form.team.selectedOptions[0].textContent;
+      summary.textContent = `${teamName}, ${o.year}: ${d.relievers} relievers and ${d.handoffs} handoffs shown.`;
+      if (selected && !chartSlot.querySelector(`[data-id="${selected}"]`)) selected = null;
+      showDetail();
+    };
+
+    const update = async () => {
+      const o = read();
+      (form.elements.namedItem('minAppsOut') as HTMLOutputElement).value = String(o.minApps);
+      (form.elements.namedItem('minHandoffsOut') as HTMLOutputElement).value = String(o.minHandoffs);
+      const years = await load(o.team);
+      current = years[o.year] ?? { nodes: [], edges: [] };
+      draw();
+    };
+
+    form.addEventListener('input', update);
+    form.addEventListener('submit', (e) => e.preventDefault());
+
+    const pick = (target: EventTarget | null) => {
+      const node = (target as Element | null)?.closest<SVGElement>('.node');
+      if (!node) return false;
+      selected = selected === node.dataset.id ? null : node.dataset.id!;
+      showDetail();
+      return true;
+    };
+    chartSlot.addEventListener('click', (e) => {
+      if (!pick(e.target)) {
+        selected = null;
+        showDetail();
+      }
+    });
+    chartSlot.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && pick(e.target)) e.preventDefault();
+      if (e.key === 'Escape') {
+        selected = null;
+        showDetail();
+      }
+    });
+
+    observeSize(chart, (w) => {
+      width = w;
+      draw();
+    });
+  }
+</script>

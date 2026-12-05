@@ -1,0 +1,102 @@
+---
+const steps = [
+  {
+    view: 'question',
+    text: [
+      "In the modern game, MLB teams all have analytics personnel running far more complicated models in an effort to determine and locate value. Yet, are teams and fans still missing out on data? And perhaps a larger question: if baseball, arguably the most quantified occupation, can still miscalculate 'value', what does that mean for other occupations and experiences?",
+    ],
+  },
+  {
+    view: 'scorecard',
+    text: [
+      "And yet, perhaps other industries can learn from baseball and its wealth of data. Since Henry Chadwick invented the scorecard in 1859, individuals have been collecting data on outcomes. This has become so entrenched that all baseball fans understand what a series of numbers like '6-4-3' means.",
+    ],
+  },
+  {
+    view: 'retrosheet',
+    text: [
+      "Thanks to volunteer organizations like Retrosheet, we now have this data digitized back into the 1880s! Pioneers like Bill James and the rest of the sabermetrics movement have pushed data and baseball forward. And with the rise of sports technology, more data can be captured and analyzed.",
+    ],
+  },
+  {
+    view: 'method',
+    text: [
+      'All of this data allowed us to explore these concepts today. More rigorous methods could be used (for example, properly designating relievers instead of assigning them based on a minimum of 2 appearances and more than 85% of appearances in relief), and other interesting data like transaction history, injuries, and pitch types could be analyzed.',
+    ],
+  },
+  {
+    view: 'close',
+    text: ['What other data, experiences, and stories are we overlooking?'],
+  },
+];
+---
+
+<section class="chapter scrolly" id="chapter-7" aria-labelledby="ch7-title" data-chapter="7">
+  <header class="wrap chapter-head">
+    <p class="label">Chapter 7</p>
+    <h2 id="ch7-title">What else are we overlooking?</h2>
+    <p class="chapter-sub">What can baseball still learn from data, and what can other industries learn from baseball?</p>
+  </header>
+
+  <div class="wrap scrolly-body">
+    <div class="panel" data-panel>
+      <div class="view view-type is-active" data-view="question">
+        <p class="type-big">Are teams and fans still missing out on data?</p>
+      </div>
+      <div class="view view-type" data-view="scorecard">
+        <p class="type-big type-mono">6-4-3</p>
+        <p class="view-note">Shortstop to second baseman to first baseman: a double play, in scorecard shorthand.</p>
+        <p class="view-note">[IMAGE: a Henry Chadwick–era scorecard, or a scorecard photo you have rights to]</p>
+      </div>
+      <div class="view view-type" data-view="retrosheet">
+        <dl class="stats">
+          <div><dt>Scorecard invented</dt><dd>1859</dd></div>
+          <div><dt>Play-by-play digitized back to</dt><dd>1880s</dd></div>
+        </dl>
+        <p class="view-note">[IMAGE: Retrosheet or SABR material you have rights to]</p>
+      </div>
+      <div class="view view-type" data-view="method">
+        <ul class="method-list">
+          <li>Designate relievers properly, not by a 2-appearance, 85%-in-relief rule</li>
+          <li>Transaction history</li>
+          <li>Injuries</li>
+          <li>Pitch types</li>
+        </ul>
+      </div>
+      <div class="view view-type" data-view="close">
+        <blockquote class="pull">
+          <p>
+            There was but one question he left unasked, and it vibrated between his lines: if gross miscalculations of a
+            person's value could occur on a baseball field, before a live audience of thirty thousand, and a television
+            audience of millions more, what did that say about the measurement of performance in other lines of work? If
+            professional baseball players could be over- or undervalued, who couldn't?
+          </p>
+          <footer>Michael Lewis, <cite>Moneyball</cite></footer>
+        </blockquote>
+      </div>
+    </div>
+
+    <ol class="steps">
+      {
+        steps.map((s) => (
+          <li class="step" data-view={s.view}>
+            {s.text.map((t) => (
+              <p>{t}</p>
+            ))}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<script>
+  import { observeSteps } from '../../scripts/bullpens/scrolly';
+
+  const root = document.querySelector<HTMLElement>('[data-chapter="7"]');
+  if (root) {
+    const views = [...root.querySelectorAll<HTMLElement>('.panel [data-view]')];
+    const steps = [...root.querySelectorAll<HTMLElement>('.step')];
+    observeSteps(steps, (i) => views.forEach((v) => v.classList.toggle('is-active', v.dataset.view === steps[i].dataset.view)));
+  }
+</script>

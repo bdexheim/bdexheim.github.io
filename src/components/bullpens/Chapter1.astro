@@ -1,0 +1,169 @@
+---
+import data from '../../data/bullpens/chapter1.json';
+import { renderCareer, type Career } from '../../scripts/bullpens/careers';
+import { renderGames } from '../../scripts/bullpens/games';
+
+const careers = data.careers as Record<string, Career>;
+const { totals } = data;
+const fmt = (v: number) => v.toLocaleString('en-US');
+
+const W = 720;
+const H = 440;
+
+const people = [
+  {
+    key: 'rivera',
+    text: [
+      "Mariano Rivera is arguably the greatest and most well-known relief pitcher ever. He played for the Yankees for his entire 19-year career, beginning as a starter before spending 17 years as a closer.",
+      "Well known for his 'Enter Sandman' entrance song and as the last player to wear the number 42 full-time, he won five World Series and pitched the most playoff relief innings while allowing fewer earned runs than people have landed on the moon. And yet even he has an unfortunate part of history: he gave up the game-winning hit in Game 7 of the 2001 World Series.",
+    ],
+  },
+  {
+    key: 'hill',
+    text: [
+      "Rich Hill's career took a much less stable route. From starter to reliever and back to starter, across 14 teams in a 21-year career, he persevered through injuries as well as team and role changes to put in arguably his best years late in his career.",
+    ],
+  },
+  {
+    key: 'wagner',
+    text: [
+      "Billy Wagner was another dominant closer who was recently inducted into the Hall of Fame. A natural-born righty who learned to throw lefty after breaking his arm as a child, he overcame many odds to become a dominant, hard-throwing pitcher for five different teams across a 16-year MLB career.",
+    ],
+  },
+  {
+    key: 'zumaya',
+    text: [
+      "Joel Zumaya was one of the hardest-throwing pitchers of all time, slightly predating the modern-day arms race for ultra-high-velocity pitchers. He was dominant for the Tigers before injuries derailed his career. The first notable injury may or may not have been a Guitar Hero–induced one.",
+    ],
+  },
+];
+---
+
+<section class="chapter scrolly" id="chapter-1" aria-labelledby="ch1-title" data-chapter="1">
+  <header class="wrap chapter-head">
+    <p class="label">Chapter 1</p>
+    <h2 id="ch1-title">Who comes out of the bullpen?</h2>
+  </header>
+
+  <div class="wrap scrolly-body">
+    <div class="panel" data-panel>
+      <div class="view view-type" data-view="opener">
+        <p class="type-big">While baseball is a team game, it is in many ways an individual game.</p>
+      </div>
+
+      <div class="view view-type" data-view="stat">
+        <dl class="stats">
+          <div><dt>Relief pitchers</dt><dd>{fmt(totals.relievers)}</dd></div>
+          <div><dt>Relief appearances</dt><dd>{fmt(totals.reliefAppearances)}</dd></div>
+          <div><dt>Seasons</dt><dd>2005–2015</dd></div>
+        </dl>
+        <p class="view-note">[IMAGE: optional photo of a bullpen that you have rights to]</p>
+      </div>
+
+      {
+        people.map((p) => (
+          <figure class="view view-career" data-view={p.key}>
+            <figcaption class="view-title">{careers[p.key].name}</figcaption>
+            <div class="svg-slot" data-career={p.key} set:html={renderCareer(careers[p.key], W, H - 40)} />
+          </figure>
+        ))
+      }
+
+      <figure class="view view-games" data-view="games" data-fallback>
+        <figcaption class="visually-hidden">
+          Two Royals games in April 2015. In the close game, Herrera, Davis and Holland pitched the seventh, eighth and ninth.
+          In the blowout, Madson pitched the seventh and Morales the ninth.
+        </figcaption>
+        <div class="svg-slot" data-games set:html={renderGames(W, H)} />
+      </figure>
+    </div>
+
+    <ol class="steps">
+      <li class="step" data-view="opener">
+        <p>
+          Baseball is arguably the sport that most relies on data for personnel decisions, both for roster construction
+          and in-game strategy. While baseball is a team game, it is in many ways an individual game. In other team
+          sports, events rely heavily on an individual, their teammates, and how they scheme against their competition.
+        </p>
+        <p>
+          In baseball, players can get traded to a new team and immediately play, as the game is structured so that every
+          player has a particular job to perform at a moment. This makes baseball the sport that can quantify individual
+          players most directly.
+        </p>
+      </li>
+      <li class="step" data-view="stat">
+        <p>
+          MLB bullpens are an oddity in this highly analytical world. While their performance is heavily quantified and
+          their roles are governed by analytics, they still spend several hours almost every day for six months sitting
+          apart from the rest of their team, patiently waiting and wondering if they will play today.
+        </p>
+        <p>While the bullpen is a unit, each relief pitcher has their own unique experience.</p>
+      </li>
+      {
+        people.map((p) => (
+          <li class="step" data-view={p.key}>
+            {p.text.map((t) => (
+              <p>{t}</p>
+            ))}
+          </li>
+        ))
+      }
+      <li class="step" data-view="games" data-state="close">
+        <p>
+          Close games are memorable; they rely on high-leverage relievers who are recognizable. Let's examine a game from
+          the Kansas City Royals on April 17, 2015.
+        </p>
+      </li>
+      <li class="step" data-view="games" data-state="both">
+        <p>
+          Blowouts are forgettable and may use the forgotten labor of middle relievers. Now, let's look at another game
+          from the Kansas City Royals, on April 13, 2015.
+        </p>
+      </li>
+      <li class="step" data-view="games" data-state="both">
+        <p>The reality over 162 games is far more complex than the simplicity of two examples.</p>
+        <p>
+          What roles are most important to their bullpen? Is this based on performance, usage, pressure? Does it vary by
+          team and year?
+        </p>
+      </li>
+    </ol>
+  </div>
+
+  <script type="application/json" data-careers set:html={JSON.stringify(careers)} />
+</section>
+
+<script>
+  import { renderCareer, type Career } from '../../scripts/bullpens/careers';
+  import { renderGames } from '../../scripts/bullpens/games';
+  import { observeSteps, observeSize } from '../../scripts/bullpens/scrolly';
+
+  const root = document.querySelector<HTMLElement>('[data-chapter="1"]');
+  if (root) {
+    const panel = root.querySelector<HTMLElement>('[data-panel]')!;
+    const views = [...panel.querySelectorAll<HTMLElement>('[data-view]')];
+    const steps = [...root.querySelectorAll<HTMLElement>('.step')];
+    const careers = JSON.parse(root.querySelector('[data-careers]')!.textContent!) as Record<string, Career>;
+
+    observeSize(panel, (w, h) => {
+      for (const slot of panel.querySelectorAll<HTMLElement>('[data-career]')) {
+        slot.innerHTML = renderCareer(careers[slot.dataset.career!], w, Math.max(240, h - 56));
+      }
+      panel.querySelector<HTMLElement>('[data-games]')!.innerHTML = renderGames(w, Math.max(300, h));
+    });
+
+    const show = (index: number) => {
+      const step = steps[index];
+      const name = step.dataset.view;
+      for (const v of views) {
+        const active = v.dataset.view === name;
+        v.classList.toggle('is-active', active);
+        if (!active) delete v.dataset.state;
+        else if (step.dataset.state) requestAnimationFrame(() => (v.dataset.state = step.dataset.state));
+      }
+    };
+
+    show(0);
+    observeSteps(steps, show);
+  }
+</script>

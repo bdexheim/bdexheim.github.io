@@ -1,0 +1,73 @@
+---
+title: Shared Airspace Commons
+summary: A proposal for treating Chicago's low airspace as a shared commons, so drone operators, city agencies and residents can work from one picture of the sky.
+category: Civic systems proposal
+order: 1
+role: Systems and infrastructure designer
+collaborators:
+  - Ruoming Xin
+  - Pratyusha Vellala
+timeline: Aug – Nov 2026
+methods:
+  - Systems mapping
+  - Governance design
+  - Scenario prototyping
+hero: ../../assets/projects/airspace/first-launch.jpg
+heroAlt: Illustration of a drone hub beside a residential street, with the data layer that governs the airspace drawn above it
+heroCaption: "The first launch: the hub opens, and the terms switch on with the first flight. Scene illustration generated with the course's AI tools."
+heroFit: contain
+external:
+  label: Open the full proposal
+  href: https://bdexheim.github.io/airspacecommons/
+---
+
+import Figure from '../../components/Figure.astro';
+import twoReaders from '../../assets/projects/airspace/two-readers.jpg';
+import listResorts from '../../assets/projects/airspace/list-resorts.jpg';
+import noAndYes from '../../assets/projects/airspace/no-and-yes.jpg';
+import blockCard from '../../assets/projects/airspace/block-card.jpg';
+
+<p class="note">Hypothetical class project. Student work for Complex Systems Innovation at Illinois Tech, not affiliated with, endorsed by or produced by the City of Chicago or the Chicago Department of Public Health. Programs, budgets, names and numbers in the mock materials are illustrative.</p>
+
+## The problem
+
+Drones are about to become Chicago's newest sensing network, and most of the data they collect will stay with the companies that fly them. At the same time, the city is short on money and the Chicago Department of Public Health (CDPH) is short on people: three air inspectors, most of whose inspections answer complaints, and most complaints come from higher-income areas. The federal grant behind the city's air sensor network ended in September 2026.
+
+Drones are showing up with police first, and the rules for who can read the data get written after the fact. We wanted to write them first.
+
+## Many readers, one sky
+
+CDPH isn't the only public agency that would read the urban airspace. Fire and emergency, transportation, aviation, operators, residents and the lakefront's migratory birds all have a stake in the same sky, and the parts that look easy to share are exactly where they collide. We mapped seven collisions, from two agencies wanting the same fleet on the same afternoon to cameras passing over people's windows.
+
+## The proposal
+
+Treat the low sky as one shared commons, built once by the city, that every relationship runs through. It rests on three relationships that hold each other in check:
+
+- **Flights pay their way.** Operators pay in data, not money: use a city launch site, share a basic flight record; share more, get better weather and route information back.
+- **One sky, many readers.** One sensor pod serves several agencies, so added readers don't add flights, and operators face one front door instead of five departments.
+- **The sky answers to the street.** Every reading remembers why it was taken, a public ledger shows every flight, and no new use joins without neighborhood panels and a public vote.
+
+<Figure src={twoReaders} alt="Illustration of one drone reading air quality and bridge condition on the same flight, with its route bending around a bird flyway" caption="Two readers, one flight: one pod reads air quality for CDPH and bridge photos for transportation, and the route bends around the spring flyway." credit="Scene illustration generated with the course's AI tools (the D-Droid)." ratio="16/9" fit="contain" class="wide" />
+
+## The commons in six moments
+
+We told the system through six action situations, from the morning the first hub opens to the day every drone is grounded. Each is one instant where the three relationships meet, with prototypes working on the street and behind it.
+
+<div class="pair wide">
+  <Figure src={listResorts} alt="Illustration of a resident crew, a school rooftop sensor and a drone reading agreeing, and an inspector's list re-sorting in an office" caption="The list re-sorts: three readings agree, and the inspector's list puts the facility first." credit="Scene illustration generated with the course's AI tools (the D-Droid)." ratio="16/9" fit="contain" />
+  <Figure src={noAndYes} alt="Illustration of a police data request stopped at a gate and a neighborhood panel voting to approve bridge cameras" caption="No and yes: a police request stops at the gate; bridge cameras pass a public vote." credit="Scene illustration generated with the course's AI tools (the D-Droid)." ratio="16/9" fit="contain" />
+</div>
+
+Behind the scenes we built the pieces people would actually touch: an operator brief and terms ladder, and for residents a monthly block card that shows what flew over the block, why, and how much of the block's share of the sky was used.
+
+<Figure src={blockCard} alt="Mock monthly block card for residents showing flights over the block, share of the sky used and what residents can do" caption="The block card: what flew over your block this month, and what you can do about it. Example numbers and names." ratio="16/9" fit="contain" class="wide" />
+
+## Does it hold, and is it worth it?
+
+We traced every unintended impact we found, from surveillance creep to burden stacking up across agencies, to the feature that holds it back; seven of ten are held by a different relationship than the one that creates them. The commons grows in three gated steps, and a mock budget compares it with getting the same capacity the usual way: about $0.75M a year in new spending, against $1.4M for hiring, buying and flying it all separately.
+
+## My role
+
+I was the team's systems and infrastructure designer.
+
+The full proposal, with the interactive collision map, all six moments and the cost model, is on its own site.

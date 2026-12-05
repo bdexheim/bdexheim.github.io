@@ -1,0 +1,427 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Figure from '../components/Figure.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import MetaRow from '../components/MetaRow.astro';
+import VideoLoop from '../components/VideoLoop.astro';
+import teams from '../data/bullpens/teams.json';
+
+// Sample media from the v1 site, used here only until real project assets exist.
+import burstHero from '../../projects/Explorations/Burst/Hero_full.png';
+import pipeline from '../../projects/Data_Baseball_Bullpens/datapipeline.png';
+import fowHero from '../../projects/Explorations/FutureofWork/FutureofWork_Hero.png';
+import inclusive from '../../projects/Explorations/InclusiveDesignForEducation/full_prototype.png';
+import sankeyStill from '../../projects/Data_Baseball_Bullpens/Archetypemovement_sankey_filter.png';
+import sankeyClip from '../../projects/Data_Baseball_Bullpens/sankey_trim.mp4?url';
+
+const colors = [
+  { name: 'Background', token: '--color-bg', hex: '#F8F7F4' },
+  { name: 'Mat', token: '--color-mat', hex: '#EFEEEA' },
+  { name: 'Rule', token: '--color-rule', hex: '#DAD8D3' },
+  { name: 'Text muted', token: '--color-text-muted', hex: '#5A5A5A' },
+  { name: 'Text', token: '--color-text', hex: '#151515' },
+  { name: 'Accent', token: '--color-accent', hex: '#1E40C8' },
+  { name: 'Data context', token: '--color-data-context', hex: '#C4C1BA' },
+];
+
+const steps = [
+  { token: '--step-4', use: 'Page title' },
+  { token: '--step-3', use: 'Section heading, featured card' },
+  { token: '--step-2', use: 'Subheading' },
+  { token: '--step-1', use: 'Lede, card title' },
+  { token: '--step-0', use: 'Body' },
+  { token: '--step--1', use: 'Caption, label, metadata' },
+];
+
+const series = teams.map((t) => ({
+  team: t.team_id,
+  values: t.seasons.map((s) => ({ year: s.year, era: Math.round(s.bullpen.era * 100) / 100 })),
+}));
+const royals = series.find((s) => s.team === 'KCA')!;
+---
+
+<BaseLayout title="Styleguide" noindex>
+  <div class="wrap page">
+    <header class="intro">
+      <p class="label">Internal</p>
+      <h1>Styleguide</h1>
+      <p class="lede muted">Tokens and components for the v2 portfolio. Not linked from navigation.</p>
+    </header>
+
+    <section aria-labelledby="sg-color">
+      <h2 id="sg-color" class="sg-heading">Color</h2>
+      <ul class="swatches">
+        {
+          colors.map((c) => (
+            <li>
+              <span class="chip" style={`background: var(${c.token})`} />
+              <span class="sw-name">{c.name}</span>
+              <code>{c.token}</code>
+              <code>{c.hex}</code>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="note muted">
+        The accent is reserved for links, the active nav item, and one highlighted series per chart. Muted text on the
+        background is 6.4:1; the accent is 7.5:1. Context gray is for data only, never text.
+      </p>
+    </section>
+
+    <section aria-labelledby="sg-type">
+      <h2 id="sg-type" class="sg-heading">Type</h2>
+      <p class="muted note">IBM Plex Sans 400, 400 italic, 500, 600. Self-hosted, Latin subset.</p>
+      <dl class="type-scale">
+        {
+          steps.map((s) => (
+            <div>
+              <dt>
+                <code>{s.token}</code>
+                <span class="muted">{s.use}</span>
+              </dt>
+              <dd style={`font-size: var(${s.token}); line-height: var(--leading-snug)`}>
+                Turning complex problems into practical action
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="prose sample">
+        <p class="label">Body sample</p>
+        <p>
+          Body copy is set at 17px with a 1.6 line height and a measure of about 66 characters. <em>Italic</em> is
+          used sparingly for emphasis, and <strong>semibold</strong> for the rare word that has to carry weight.
+          Inline links <a href="#sg-links">look like this</a>.
+        </p>
+        <p>
+          Numbers use tabular figures so that columns of data line up: 4,018 installs, 2.44 ERA, 1,427 pitchers.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="sg-grid">
+      <h2 id="sg-grid" class="sg-heading">Grid</h2>
+      <p class="muted note">12 columns, max width 1200px, fluid gutter and page margin.</p>
+      <div class="grid demo-grid" aria-hidden="true">
+        {Array.from({ length: 12 }, (_, i) => <span>{i + 1}</span>)}
+      </div>
+      <div class="grid demo-spans" aria-hidden="true">
+        <span style="grid-column: span 8">8</span>
+        <span style="grid-column: span 4">4</span>
+        <span style="grid-column: span 6">6</span>
+        <span style="grid-column: span 6">6</span>
+        <span style="grid-column: span 4">4</span>
+        <span style="grid-column: span 4">4</span>
+        <span style="grid-column: span 4">4</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="sg-links">
+      <h2 id="sg-links" class="sg-heading">Links</h2>
+      <div class="links-demo">
+        <p><a href="#sg-links">Inline link</a> in body text.</p>
+        <p><a href="#sg-links" class="arrow">Open the full proposal</a></p>
+        <p class="muted">Hover thickens the underline. Keyboard focus shows a 2px accent outline.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="sg-figure">
+      <h2 id="sg-figure" class="sg-heading">Figure</h2>
+      <div class="grid two-up">
+        <Figure
+          src={burstHero}
+          alt="A wooden side table with radiating fins, lit from within"
+          caption="Cover: photographs fill the frame and may be cropped. 16:9."
+          ratio="16/9"
+          fit="cover"
+          sizes="(min-width: 48rem) 37rem, 100vw"
+        />
+        <Figure
+          src={pipeline}
+          alt="Diagram of data sources flowing through a Python script into datasets"
+          caption="Contain: diagrams and screenshots sit whole on the mat, never cropped. 16:9."
+          ratio="16/9"
+          fit="contain"
+          sizes="(min-width: 48rem) 37rem, 100vw"
+        />
+      </div>
+      <div class="grid three-up">
+        <Figure src={fowHero} alt="Chatterbox concept model" caption="4:3 cover" ratio="4/3" sizes="(min-width: 48rem) 24rem, 100vw" />
+        <Figure src={inclusive} alt="VR headset prototype with sensor add-on" caption="1:1 cover" ratio="1/1" sizes="(min-width: 48rem) 24rem, 100vw" />
+        <Figure src={inclusive} alt="VR headset prototype with sensor add-on" caption="4:5 contain" ratio="4/5" fit="contain" sizes="(min-width: 48rem) 24rem, 100vw" />
+      </div>
+    </section>
+
+    <section aria-labelledby="sg-cards">
+      <h2 id="sg-cards" class="sg-heading">Project card</h2>
+      <p class="label size-label">Featured</p>
+      <ProjectCard
+        size="featured"
+        href="#sg-cards"
+        title="Next-Gen NAEP: research and concept definition"
+        summary="Sample summary. One or two sentences on the problem and what changed because of the work."
+        image={burstHero}
+        alt="Sample image"
+        meta="Design research · 2025–26"
+      />
+      <p class="label size-label">Medium</p>
+      <div class="grid two-up">
+        <ProjectCard
+          href="#sg-cards"
+          title="Shared Airspace Commons"
+          summary="Sample summary for a project page."
+          image={fowHero}
+          alt="Sample image"
+          meta="Systems proposal · 2026"
+        />
+        <ProjectCard
+          href="#sg-cards"
+          title="Data and Baseball Bullpens"
+          summary="Contain fit for a chart still."
+          image={sankeyStill}
+          alt="Sankey diagram of pitcher archetypes"
+          meta="Data storytelling · 2025"
+          fit="contain"
+        />
+      </div>
+      <p class="label size-label">Small</p>
+      <div class="grid three-up">
+        <ProjectCard size="small" href="#sg-cards" title="Lighting" summary="Exploration caption." image={burstHero} alt="Sample image" meta="2025" />
+        <ProjectCard size="small" href="#sg-cards" title="Future of Work" summary="Exploration caption." image={fowHero} alt="Sample image" meta="2025" />
+        <ProjectCard size="small" href="#sg-cards" title="Inclusive Design for Education" summary="Exploration caption." image={inclusive} alt="Sample image" meta="2025" />
+      </div>
+    </section>
+
+    <section aria-labelledby="sg-meta">
+      <h2 id="sg-meta" class="sg-heading">Meta row</h2>
+      <MetaRow
+        items={[
+          { label: 'Role', value: 'Design researcher and strategist' },
+          { label: 'Team', value: ['Name One', 'Name Two'] },
+          { label: 'Timeline', value: '2025–26' },
+          { label: 'Methods', value: ['Interviews', 'Co-design workshops', 'Prototyping'] },
+        ]}
+      />
+    </section>
+
+    <section aria-labelledby="sg-video">
+      <h2 id="sg-video" class="sg-heading">Video loop</h2>
+      <div class="grid video-demo">
+        <VideoLoop
+          src={sankeyClip}
+          poster={sankeyStill}
+          label="Sankey diagram animating as pitchers move between archetypes"
+          caption="Plays only while on screen. Starts paused when reduced motion is on. Always has a pause control."
+        />
+      </div>
+    </section>
+
+    <section aria-labelledby="sg-chart">
+      <h2 id="sg-chart" class="sg-heading">Data visualization</h2>
+      <figure class="chart-figure">
+        <p class="chart-title">Kansas City's bullpen went from the worst ERA in baseball in 2006 to the best in 2015</p>
+        <p class="chart-sub muted">Bullpen ERA by season, all 30 teams, 2005–2015</p>
+        <div class="chart" data-chart="bullpen-era" role="img" aria-label="Line chart of bullpen ERA by season for all 30 teams, 2005 to 2015. Kansas City's bullpen is highlighted, ranked last in 2006 at 5.60 and first in 2015 at 2.75.">
+          <script type="application/json" set:html={JSON.stringify(series)} />
+        </div>
+        <figcaption>
+          Gray lines carry context; the accent marks the one series the reader should follow. Source: Retrosheet event
+          files and FanGraphs, processed for the bullpens project.
+        </figcaption>
+        <table class="visually-hidden">
+          <caption>Kansas City bullpen ERA by season</caption>
+          <thead><tr><th scope="col">Season</th><th scope="col">ERA</th></tr></thead>
+          <tbody>{royals.values.map((v) => <tr><td>{v.year}</td><td>{v.era.toFixed(2)}</td></tr>)}</tbody>
+        </table>
+      </figure>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { mountBullpenEra, type Series } from '../scripts/charts/bullpen-era';
+
+  for (const el of document.querySelectorAll<HTMLElement>('[data-chart="bullpen-era"]')) {
+    const data = JSON.parse(el.querySelector('script')!.textContent!) as Series[];
+    mountBullpenEra(el, data, { highlight: 'KCA', highlightLabel: 'Kansas City' });
+  }
+</script>
+
+<style>
+  .page > * + * {
+    margin-top: var(--space-9);
+  }
+
+  .intro {
+    padding-top: var(--space-8);
+  }
+
+  .intro h1 {
+    margin-block: var(--space-2) var(--space-4);
+  }
+
+  .sg-heading {
+    font-size: var(--step-2);
+    padding-bottom: var(--space-3);
+    margin-bottom: var(--space-6);
+    border-bottom: var(--rule-strong);
+  }
+
+  .note {
+    margin-top: var(--space-4);
+    max-width: var(--measure);
+    font-size: var(--step--1);
+  }
+
+  code {
+    font-family: inherit;
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: var(--space-5) var(--gutter);
+    list-style: none;
+    padding: 0;
+  }
+
+  .swatches li {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .chip {
+    aspect-ratio: 3 / 2;
+    border: var(--rule);
+    margin-bottom: var(--space-2);
+  }
+
+  .sw-name {
+    font-weight: var(--weight-medium);
+  }
+
+  .type-scale > div {
+    display: grid;
+    grid-template-columns: minmax(10rem, 1fr) 3fr;
+    gap: var(--gutter);
+    align-items: baseline;
+    padding-block: var(--space-4);
+    border-bottom: var(--rule);
+  }
+
+  .type-scale dt {
+    display: grid;
+    font-size: var(--step--1);
+  }
+
+  .type-scale dd {
+    margin: 0;
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .sample {
+    margin-top: var(--space-7);
+  }
+
+  .demo-grid span,
+  .demo-spans span {
+    display: block;
+    padding-block: var(--space-3);
+    background: var(--color-mat);
+    font-size: var(--step--1);
+    text-align: center;
+    color: var(--color-text-muted);
+  }
+
+  .demo-spans {
+    margin-top: var(--space-4);
+    row-gap: var(--space-4);
+  }
+
+  .demo-spans span {
+    border-top: 2px solid var(--color-accent);
+  }
+
+  .links-demo > * + * {
+    margin-top: var(--space-3);
+  }
+
+  .arrow::after {
+    content: ' →';
+  }
+
+  .two-up,
+  .three-up {
+    row-gap: var(--space-7);
+  }
+
+  .two-up > :global(*) {
+    grid-column: span 12;
+  }
+
+  .three-up > :global(*) {
+    grid-column: span 12;
+  }
+
+  .three-up {
+    margin-top: var(--space-7);
+  }
+
+  .size-label {
+    margin: var(--space-8) 0 var(--space-4);
+  }
+
+  .size-label:first-of-type {
+    margin-top: 0;
+  }
+
+  .video-demo > :global(*) {
+    grid-column: span 12;
+  }
+
+  .chart-figure {
+    margin: 0;
+    max-width: 56rem;
+  }
+
+  .chart-title {
+    font-size: var(--step-1);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+  }
+
+  .chart-sub {
+    font-size: var(--step--1);
+    margin-bottom: var(--space-4);
+  }
+
+  .chart {
+    min-height: 280px;
+  }
+
+  .chart-figure figcaption {
+    margin-top: var(--space-3);
+    padding-top: var(--space-2);
+    border-top: var(--rule);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+    max-width: var(--measure);
+  }
+
+  @media (min-width: 48rem) {
+    .two-up > :global(*) {
+      grid-column: span 6;
+    }
+
+    .three-up > :global(*) {
+      grid-column: span 4;
+    }
+
+    .video-demo > :global(*) {
+      grid-column: 1 / span 8;
+    }
+  }
+</style>

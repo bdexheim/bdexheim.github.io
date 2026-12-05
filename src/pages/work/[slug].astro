@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import { published, workHref } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const caseStudies = await published('caseStudies');
+  const projects = await published('projects');
+  const all = [
+    ...caseStudies.map((entry) => ({ kind: 'case' as const, entry })),
+    ...projects.map((entry) => ({ kind: 'project' as const, entry })),
+  ];
+  return all.map((item, i) => {
+    const nextItem = all[(i + 1) % all.length];
+    const next = all.length > 1 ? { href: workHref(nextItem.entry.id), title: nextItem.entry.data.title } : undefined;
+    return { params: { slug: item.entry.id }, props: { ...item, next } };
+  });
+}
+
+const { kind, entry, next } = Astro.props;
+const { Content } = await render(entry);
+---
+
+{
+  kind === 'case' ? (
+    <CaseStudyLayout entry={entry} next={next}>
+      <Content />
+    </CaseStudyLayout>
+  ) : (
+    <ProjectLayout entry={entry} next={next}>
+      <Content />
+    </ProjectLayout>
+  )
+}

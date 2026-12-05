@@ -1,0 +1,311 @@
+{
+ "careers": {
+  "rivera": {
+   "name": "Mariano Rivera",
+   "seasons": [
+    {
+     "year": 2005,
+     "relief": 71,
+     "starts": 0,
+     "teams": [
+      "NYA"
+     ],
+     "gmli": 1.78
+    },
+    {
+     "year": 2006,
+     "relief": 63,
+     "starts": 0,
+     "teams": [
+      "NYA"
+     ],
+     "gmli": 1.72
+    },
+    {
+     "year": 2007,
+     "relief": 67,
+     "starts": 0,
+     "teams": [
+      "NYA"
+     ],
+     "gmli": 1.52
+    },
+    {
+     "year": 2008,
+     "relief": 64,
+     "starts": 0,
+     "teams": [
+      "NYA"
+     ],
+     "gmli": 1.92
+    },
+    {
+     "year": 2009,
+     "relief": 66,
+     "starts": 0,
+     "teams": [
+      "NYA"
+     ],
+     "gmli": 1.84
+    },
+    {
+     "year": 2010,
+     "relief": 61,
+     "starts": 0,
+     "teams": [
+      "NYA"
+     ],
+     "gmli": 1.86
+    },
+    {
+     "year": 2011,
+     "relief": 64,
+     "starts": 0,
+     "teams": [
+      "NYA"
+     ],
+     "gmli": 1.94
+    },
+    {
+     "year": 2012,
+     "relief": 9,
+     "starts": 0,
+     "teams": [
+      "NYA"
+     ],
+     "gmli": 2.14
+    },
+    {
+     "year": 2013,
+     "relief": 64,
+     "starts": 0,
+     "teams": [
+      "NYA"
+     ],
+     "gmli": 1.87
+    }
+   ]
+  },
+  "hill": {
+   "name": "Rich Hill",
+   "seasons": [
+    {
+     "year": 2005,
+     "relief": 6,
+     "starts": 4,
+     "teams": [
+      "CHN"
+     ],
+     "gmli": 0.5
+    },
+    {
+     "year": 2006,
+     "relief": 1,
+     "starts": 16,
+     "teams": [
+      "CHN"
+     ],
+     "gmli": 0.5
+    },
+    {
+     "year": 2007,
+     "relief": 0,
+     "starts": 32,
+     "teams": [
+      "CHN"
+     ],
+     "gmli": 0.5
+    },
+    {
+     "year": 2008,
+     "relief": 0,
+     "starts": 5,
+     "teams": [
+      "CHN"
+     ],
+     "gmli": 0.5
+    },
+    {
+     "year": 2009,
+     "relief": 1,
+     "starts": 13,
+     "teams": [
+      "BAL"
+     ],
+     "gmli": 0.5
+    },
+    {
+     "year": 2010,
+     "relief": 6,
+     "starts": 0,
+     "teams": [
+      "BOS"
+     ],
+     "gmli": 0.88
+    },
+    {
+     "year": 2011,
+     "relief": 9,
+     "starts": 0,
+     "teams": [
+      "BOS"
+     ],
+     "gmli": 1.02
+    },
+    {
+     "year": 2012,
+     "relief": 25,
+     "starts": 0,
+     "teams": [
+      "BOS"
+     ],
+     "gmli": 1.08
+    },
+    {
+     "year": 2013,
+     "relief": 63,
+     "starts": 0,
+     "teams": [
+      "CLE"
+     ],
+     "gmli": 1.35
+    },
+    {
+     "year": 2014,
+     "relief": 16,
+     "starts": 0,
+     "teams": [
+      "NYA",
+      "LAA"
+     ],
+     "gmli": 0.68
+    },
+    {
+     "year": 2015,
+     "relief": 0,
+     "starts": 4,
+     "teams": [
+      "BOS"
+     ],
+     "gmli": 0.5
+    }
+   ]
+  },
+  "wagner": {
+   "name": "Billy Wagner",
+   "seasons": [
+    {
+     "year": 2005,
+     "relief": 75,
+     "starts": 0,
+     "teams": [
+      "PHI"
+     ],
+     "gmli": 1.5
+    },
+    {
+     "year": 2006,
+     "relief": 70,
+     "starts": 0,
+     "teams": [
+      "NYN"
+     ],
+     "gmli": 1.77
+    },
+    {
+     "year": 2007,
+     "relief": 66,
+     "starts": 0,
+     "teams": [
+      "NYN"
+     ],
+     "gmli": 1.54
+    },
+    {
+     "year": 2008,
+     "relief": 45,
+     "starts": 0,
+     "teams": [
+      "NYN"
+     ],
+     "gmli": 1.53
+    },
+    {
+     "year": 2009,
+     "relief": 17,
+     "starts": 0,
+     "teams": [
+      "BOS",
+      "NYN"
+     ],
+     "gmli": 0.92
+    },
+    {
+     "year": 2010,
+     "relief": 71,
+     "starts": 0,
+     "teams": [
+      "ATL"
+     ],
+     "gmli": 1.44
+    }
+   ]
+  },
+  "zumaya": {
+   "name": "Joel Zumaya",
+   "seasons": [
+    {
+     "year": 2006,
+     "relief": 62,
+     "starts": 0,
+     "teams": [
+      "DET"
+     ],
+     "gmli": 1.58
+    },
+    {
+     "year": 2007,
+     "relief": 28,
+     "starts": 0,
+     "teams": [
+      "DET"
+     ],
+     "gmli": 1.65
+    },
+    {
+     "year": 2008,
+     "relief": 21,
+     "starts": 0,
+     "teams": [
+      "DET"
+     ],
+     "gmli": 1.48
+    },
+    {
+     "year": 2009,
+     "relief": 28,
+     "starts": 0,
+     "teams": [
+      "DET"
+     ],
+     "gmli": 1.37
+    },
+    {
+     "year": 2010,
+     "relief": 31,
+     "starts": 0,
+     "teams": [
+      "DET"
+     ],
+     "gmli": 1.37
+    }
+   ]
+  }
+ },
+ "totals": {
+  "relievers": 1427,
+  "reliefAppearances": 152180,
+  "handoffs": 151175,
+  "teams": 30
+ }
+}

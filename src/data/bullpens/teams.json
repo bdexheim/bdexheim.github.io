@@ -1,0 +1,5432 @@
+[
+  {
+    "team_id": "ARI",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 77,
+        "losses": 85,
+        "made_playoffs": 0,
+        "gb_to_playoff": 5.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 0.20000000000000007,
+          "wpa": 3.9399999999999995,
+          "ip": 374.1,
+          "era": 5.247567495322106,
+          "fip": 4.554608393477679
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 76,
+        "losses": 86,
+        "made_playoffs": 0,
+        "gb_to_playoff": 7.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 3.1999999999999997,
+          "wpa": 2.710000000000001,
+          "ip": 399.3,
+          "era": 4.275564738292012,
+          "fip": 4.20984723265715
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 90,
+        "losses": 72,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 3.5999999999999988,
+          "wpa": 8.790000000000001,
+          "ip": 414.8,
+          "era": 3.55730231436837,
+          "fip": 4.238664416586308
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 82,
+        "losses": 80,
+        "made_playoffs": 0,
+        "gb_to_playoff": 2.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 3.6999999999999997,
+          "wpa": 1.1500000000000001,
+          "ip": 367.1,
+          "era": 3.868894034323073,
+          "fip": 3.8600217924271316
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 70,
+        "losses": 92,
+        "made_playoffs": 0,
+        "gb_to_playoff": 21.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 1.9000000000000001,
+          "wpa": -0.9400000000000003,
+          "ip": 327.49999999999994,
+          "era": 4.655957251908398,
+          "fip": 3.9098137404580164
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 65,
+        "losses": 97,
+        "made_playoffs": 0,
+        "gb_to_playoff": 26.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": -2.8000000000000003,
+          "wpa": -4.739999999999999,
+          "ip": 345.79999999999995,
+          "era": 5.181810294968192,
+          "fip": 5.053597455176403
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 94,
+        "losses": 68,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 1.7999999999999998,
+          "wpa": 1.95,
+          "ip": 395.3,
+          "era": 3.831510245383254,
+          "fip": 3.8405287123703515
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 81,
+        "losses": 81,
+        "made_playoffs": 0,
+        "gb_to_playoff": 7.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 3.3,
+          "wpa": 1.4,
+          "ip": 333.0,
+          "era": 3.6047957957957957,
+          "fip": 3.41590990990991
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 81,
+        "losses": 81,
+        "made_playoffs": 0,
+        "gb_to_playoff": 9.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 1.6000000000000005,
+          "wpa": 6.1,
+          "ip": 487.3,
+          "era": 3.4470203160270882,
+          "fip": 3.802815514057049
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 64,
+        "losses": 98,
+        "made_playoffs": 0,
+        "gb_to_playoff": 24.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 1.1,
+          "wpa": -2.5000000000000004,
+          "ip": 442.6,
+          "era": 4.1702056032535015,
+          "fip": 3.6034342521464073
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 79,
+        "losses": 83,
+        "made_playoffs": 0,
+        "gb_to_playoff": 11.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 1.9000000000000001,
+          "wpa": 3.88,
+          "ip": 410.1,
+          "era": 3.650034138015118,
+          "fip": 3.98643013899049
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "ATL",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 90,
+        "losses": 72,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 2.2,
+          "wpa": -6.149999999999999,
+          "ip": 293.90000000000003,
+          "era": 4.983599863899284,
+          "fip": 3.8873698536917316
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 79,
+        "losses": 83,
+        "made_playoffs": 0,
+        "gb_to_playoff": 4.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 0.19999999999999996,
+          "wpa": -4.57,
+          "ip": 429.5,
+          "era": 4.405189755529686,
+          "fip": 4.682165308498253
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 84,
+        "losses": 78,
+        "made_playoffs": 0,
+        "gb_to_playoff": 1.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 2.4,
+          "wpa": 5.33,
+          "ip": 416.8,
+          "era": 3.330818138195777,
+          "fip": 4.126713051823415
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 72,
+        "losses": 90,
+        "made_playoffs": 0,
+        "gb_to_playoff": 12.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 0.9000000000000001,
+          "wpa": -2.4,
+          "ip": 489.6,
+          "era": 4.49499387254902,
+          "fip": 4.126370506535948
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 86,
+        "losses": 76,
+        "made_playoffs": 0,
+        "gb_to_playoff": 5.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 4.300000000000001,
+          "wpa": 2.16,
+          "ip": 441.20000000000005,
+          "era": 3.6469220308250216,
+          "fip": 3.5028377153218484
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 91,
+        "losses": 71,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 5.0,
+          "wpa": 4.4799999999999995,
+          "ip": 383.7,
+          "era": 2.3792155329684648,
+          "fip": 2.966353922335158
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 89,
+        "losses": 73,
+        "made_playoffs": 0,
+        "gb_to_playoff": 1.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 5.400000000000001,
+          "wpa": 9.16,
+          "ip": 485.00000000000006,
+          "era": 2.765721649484535,
+          "fip": 2.9758268041237117
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 94,
+        "losses": 68,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 3.9000000000000004,
+          "wpa": 7.06,
+          "ip": 388.9,
+          "era": 2.6454127024942142,
+          "fip": 3.1402134224736438
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 96,
+        "losses": 66,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 4.300000000000001,
+          "wpa": 9.180000000000001,
+          "ip": 368.4,
+          "era": 2.2863165038002173,
+          "fip": 3.0605266015200874
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 79,
+        "losses": 83,
+        "made_playoffs": 0,
+        "gb_to_playoff": 9.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 4.7,
+          "wpa": 3.05,
+          "ip": 433.50000000000006,
+          "era": 3.2319630911188,
+          "fip": 3.2651395617070356
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 67,
+        "losses": 95,
+        "made_playoffs": 0,
+        "gb_to_playoff": 23.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 0.09999999999999987,
+          "wpa": -2.0100000000000002,
+          "ip": 266.4,
+          "era": 4.976557807807809,
+          "fip": 4.338134384384385
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "BAL",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 74,
+        "losses": 88,
+        "made_playoffs": 0,
+        "gb_to_playoff": 21.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 2.4000000000000004,
+          "wpa": -1.2000000000000004,
+          "ip": 437.4,
+          "era": 4.184016918152721,
+          "fip": 4.359698216735254
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 70,
+        "losses": 92,
+        "made_playoffs": 0,
+        "gb_to_playoff": 23.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": -1.1000000000000003,
+          "wpa": -0.33000000000000024,
+          "ip": 414.0,
+          "era": 4.769386473429952,
+          "fip": 5.248280193236715
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 69,
+        "losses": 93,
+        "made_playoffs": 0,
+        "gb_to_playoff": 25.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 1.0,
+          "wpa": -3.7100000000000004,
+          "ip": 351.40000000000003,
+          "era": 5.337689243027888,
+          "fip": 4.717447353443369
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 68,
+        "losses": 93,
+        "made_playoffs": 0,
+        "gb_to_playoff": 20.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 0.3999999999999998,
+          "wpa": -5.77,
+          "ip": 500.7000000000001,
+          "era": 4.649516676652686,
+          "fip": 4.797671260235669
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 64,
+        "losses": 98,
+        "made_playoffs": 0,
+        "gb_to_playoff": 22.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": -0.09999999999999998,
+          "wpa": -2.46,
+          "ip": 405.9000000000001,
+          "era": 5.211051983247104,
+          "fip": 4.787625030795762
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 66,
+        "losses": 96,
+        "made_playoffs": 0,
+        "gb_to_playoff": 24.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 1.5000000000000002,
+          "wpa": -0.8899999999999999,
+          "ip": 406.6,
+          "era": 4.647897196261682,
+          "fip": 4.294481062469257
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 69,
+        "losses": 93,
+        "made_playoffs": 0,
+        "gb_to_playoff": 22.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": -0.40000000000000024,
+          "wpa": 0.5699999999999994,
+          "ip": 336.90000000000003,
+          "era": 4.368474324725438,
+          "fip": 4.5525437815375485
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 93,
+        "losses": 69,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 4.8,
+          "wpa": 11.73,
+          "ip": 419.99999999999994,
+          "era": 2.9420738095238095,
+          "fip": 3.724269047619048
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 85,
+        "losses": 77,
+        "made_playoffs": 0,
+        "gb_to_playoff": 6.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 3.4999999999999996,
+          "wpa": 2.79,
+          "ip": 433.7,
+          "era": 3.3833156559833983,
+          "fip": 3.7817270002305743
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 96,
+        "losses": 66,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 3.599999999999999,
+          "wpa": 7.769999999999999,
+          "ip": 471.30000000000007,
+          "era": 2.996392955654572,
+          "fip": 3.5511160619562903
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 81,
+        "losses": 81,
+        "made_playoffs": 0,
+        "gb_to_playoff": 5.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 6.0,
+          "wpa": 6.800000000000001,
+          "ip": 420.1,
+          "era": 2.912946917400619,
+          "fip": 3.291437752915972
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "BOS",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 95,
+        "losses": 67,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 1.6999999999999997,
+          "wpa": -1.7600000000000002,
+          "ip": 297.99999999999994,
+          "era": 4.441694630872484,
+          "fip": 4.120224832214767
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 86,
+        "losses": 76,
+        "made_playoffs": 0,
+        "gb_to_playoff": 7.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 4.3,
+          "wpa": 4.770000000000001,
+          "ip": 413.0,
+          "era": 4.301409200968523,
+          "fip": 4.075351089588378
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 96,
+        "losses": 66,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 1,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 3.8000000000000007,
+          "wpa": 9.870000000000001,
+          "ip": 349.8,
+          "era": 2.7136106346483704,
+          "fip": 3.8851629502572904
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 95,
+        "losses": 67,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 4.0,
+          "wpa": 2.3,
+          "ip": 387.09999999999997,
+          "era": 3.74054507879101,
+          "fip": 3.8949961250322915
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 95,
+        "losses": 67,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 3.399999999999999,
+          "wpa": 6.100000000000001,
+          "ip": 412.49999999999994,
+          "era": 3.7304266666666672,
+          "fip": 4.196792727272729
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 89,
+        "losses": 73,
+        "made_playoffs": 0,
+        "gb_to_playoff": 1.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 1.2000000000000002,
+          "wpa": 2.0500000000000003,
+          "ip": 317.99999999999994,
+          "era": 3.981641509433963,
+          "fip": 4.352176100628932
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 90,
+        "losses": 72,
+        "made_playoffs": 0,
+        "gb_to_playoff": 1.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 5.7,
+          "wpa": 6.349999999999999,
+          "ip": 472.20000000000005,
+          "era": 3.677526471833968,
+          "fip": 3.4505569673867
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 69,
+        "losses": 93,
+        "made_playoffs": 0,
+        "gb_to_playoff": 19.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 2.1000000000000005,
+          "wpa": -0.51,
+          "ip": 396.5,
+          "era": 3.9407137452711214,
+          "fip": 3.755914249684741
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 97,
+        "losses": 65,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 1,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 4.4,
+          "wpa": 4.36,
+          "ip": 444.7000000000001,
+          "era": 3.443530469979761,
+          "fip": 3.5543062738925104
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 71,
+        "losses": 91,
+        "made_playoffs": 0,
+        "gb_to_playoff": 17.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 2.2,
+          "wpa": 3.8699999999999997,
+          "ip": 385.7,
+          "era": 3.164705729841846,
+          "fip": 3.578236971739694
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 78,
+        "losses": 84,
+        "made_playoffs": 0,
+        "gb_to_playoff": 8.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 0.4999999999999998,
+          "wpa": -0.28000000000000025,
+          "ip": 438.0,
+          "era": 4.045634703196347,
+          "fip": 4.395369863013698
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "CHA",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 99,
+        "losses": 63,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 1,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 5.200000000000001,
+          "wpa": 7.9799999999999995,
+          "ip": 359.7,
+          "era": 3.034353628023353,
+          "fip": 3.8851765360022243
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 90,
+        "losses": 72,
+        "made_playoffs": 0,
+        "gb_to_playoff": 3.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 1.3,
+          "wpa": 2.1100000000000003,
+          "ip": 357.0,
+          "era": 4.836882352941177,
+          "fip": 5.005582633053222
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 72,
+        "losses": 90,
+        "made_playoffs": 0,
+        "gb_to_playoff": 22.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 2.5,
+          "wpa": -0.5800000000000001,
+          "ip": 390.1,
+          "era": 5.359202768520892,
+          "fip": 4.53017431427839
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 89,
+        "losses": 74,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 5.199999999999999,
+          "wpa": 5.34,
+          "ip": 397.9,
+          "era": 3.979002261874843,
+          "fip": 3.8682382508167885
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 79,
+        "losses": 83,
+        "made_playoffs": 0,
+        "gb_to_playoff": 7.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 4.300000000000001,
+          "wpa": 2.6500000000000004,
+          "ip": 374.09999999999997,
+          "era": 4.021184175354184,
+          "fip": 3.8941459502806737
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 88,
+        "losses": 74,
+        "made_playoffs": 0,
+        "gb_to_playoff": 2.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 6.800000000000001,
+          "wpa": 2.2,
+          "ip": 439.30000000000007,
+          "era": 3.730291372638287,
+          "fip": 3.5041156385158203
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 79,
+        "losses": 83,
+        "made_playoffs": 0,
+        "gb_to_playoff": 12.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 4.800000000000001,
+          "wpa": 4.0600000000000005,
+          "ip": 386.2,
+          "era": 3.8363723459347487,
+          "fip": 3.437731745209736
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 85,
+        "losses": 77,
+        "made_playoffs": 0,
+        "gb_to_playoff": 3.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 3.7000000000000015,
+          "wpa": 2.1599999999999997,
+          "ip": 387.8,
+          "era": 3.4205905105724597,
+          "fip": 3.927398143372873
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 63,
+        "losses": 99,
+        "made_playoffs": 0,
+        "gb_to_playoff": 28.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 5.600000000000001,
+          "wpa": 1.1100000000000003,
+          "ip": 404.50000000000006,
+          "era": 3.92112978986403,
+          "fip": 3.5516217552533984
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 73,
+        "losses": 89,
+        "made_playoffs": 0,
+        "gb_to_playoff": 15.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 0.30000000000000016,
+          "wpa": -5.97,
+          "ip": 410.2,
+          "era": 4.101099463676255,
+          "fip": 4.096399317406143
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 76,
+        "losses": 86,
+        "made_playoffs": 0,
+        "gb_to_playoff": 10.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 2.0999999999999996,
+          "wpa": 3.0400000000000005,
+          "ip": 412.20000000000005,
+          "era": 3.6475764192139732,
+          "fip": 3.8213245997088783
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "CHN",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 79,
+        "losses": 83,
+        "made_playoffs": 0,
+        "gb_to_playoff": 3.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 2.0000000000000004,
+          "wpa": 1.8099999999999996,
+          "ip": 333.9,
+          "era": 4.040802635519617,
+          "fip": 4.246930218628332
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 66,
+        "losses": 96,
+        "made_playoffs": 0,
+        "gb_to_playoff": 17.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 2.4,
+          "wpa": 0.10999999999999988,
+          "ip": 461.6,
+          "era": 4.007510831889081,
+          "fip": 4.502352686308492
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 85,
+        "losses": 77,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 5.1,
+          "wpa": 4.509999999999999,
+          "ip": 453.3999999999999,
+          "era": 3.7350904278782533,
+          "fip": 3.945906484340539
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 97,
+        "losses": 64,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 4.2,
+          "wpa": 1.9099999999999997,
+          "ip": 411.9,
+          "era": 3.9399465889779077,
+          "fip": 4.012884195193009
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 83,
+        "losses": 78,
+        "made_playoffs": 0,
+        "gb_to_playoff": 7.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 0.4999999999999999,
+          "wpa": 1.0200000000000002,
+          "ip": 394.29999999999995,
+          "era": 4.3551838701496335,
+          "fip": 4.581577479076846
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 75,
+        "losses": 87,
+        "made_playoffs": 0,
+        "gb_to_playoff": 16.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 1.7000000000000002,
+          "wpa": 2.3100000000000005,
+          "ip": 402.2,
+          "era": 4.5071680755842864,
+          "fip": 4.131892093485828
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 71,
+        "losses": 91,
+        "made_playoffs": 0,
+        "gb_to_playoff": 19.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 2.7,
+          "wpa": -1.1100000000000003,
+          "ip": 521.2,
+          "era": 3.725813507290867,
+          "fip": 3.9531427475057552
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 61,
+        "losses": 101,
+        "made_playoffs": 0,
+        "gb_to_playoff": 27.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": -1.5,
+          "wpa": -5.07,
+          "ip": 396.4,
+          "era": 4.656692734611505,
+          "fip": 4.617676589303734
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 66,
+        "losses": 96,
+        "made_playoffs": 0,
+        "gb_to_playoff": 24.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": -0.5999999999999999,
+          "wpa": -6.25,
+          "ip": 335.09999999999997,
+          "era": 4.2301760668457185,
+          "fip": 4.397236645777381
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 73,
+        "losses": 89,
+        "made_playoffs": 0,
+        "gb_to_playoff": 15.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 6.4,
+          "wpa": 2.38,
+          "ip": 482.0,
+          "era": 3.656778008298755,
+          "fip": 3.140410788381743
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 97,
+        "losses": 65,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 3.3000000000000003,
+          "wpa": 4.96,
+          "ip": 370.09999999999997,
+          "era": 3.2513050526884633,
+          "fip": 3.4750932180491763
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "CIN",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 73,
+        "losses": 89,
+        "made_playoffs": 0,
+        "gb_to_playoff": 9.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 1.2000000000000002,
+          "wpa": -0.7699999999999999,
+          "ip": 428.40000000000003,
+          "era": 4.70937675070028,
+          "fip": 4.468190943043883
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 80,
+        "losses": 82,
+        "made_playoffs": 0,
+        "gb_to_playoff": 3.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 0.19999999999999996,
+          "wpa": 2.19,
+          "ip": 281.8,
+          "era": 4.245149041873669,
+          "fip": 4.923030518097941
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 72,
+        "losses": 90,
+        "made_playoffs": 0,
+        "gb_to_playoff": 13.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 1.2000000000000008,
+          "wpa": -2.28,
+          "ip": 446.20000000000005,
+          "era": 5.223861497086508,
+          "fip": 4.83217167189601
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 74,
+        "losses": 88,
+        "made_playoffs": 0,
+        "gb_to_playoff": 10.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 1.5999999999999999,
+          "wpa": 1.3300000000000003,
+          "ip": 459.09999999999997,
+          "era": 3.8025419298627745,
+          "fip": 4.1200413853191025
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 78,
+        "losses": 84,
+        "made_playoffs": 0,
+        "gb_to_playoff": 13.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 2.8,
+          "wpa": 5.86,
+          "ip": 415.9,
+          "era": 3.620723731666266,
+          "fip": 4.0466722769896615
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 91,
+        "losses": 71,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 2.9000000000000004,
+          "wpa": 2.25,
+          "ip": 446.5,
+          "era": 3.855673012318029,
+          "fip": 3.8494311310190374
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 79,
+        "losses": 83,
+        "made_playoffs": 0,
+        "gb_to_playoff": 11.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 1.3,
+          "wpa": 1.1399999999999997,
+          "ip": 492.0,
+          "era": 3.496664634146341,
+          "fip": 3.961689024390243
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 97,
+        "losses": 65,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 5.200000000000001,
+          "wpa": 5.0,
+          "ip": 408.9,
+          "era": 2.648877476155539,
+          "fip": 3.3059232086084616
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 90,
+        "losses": 72,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 3.4,
+          "wpa": 5.880000000000001,
+          "ip": 445.8,
+          "era": 3.214816061013908,
+          "fip": 3.739419021982952
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 76,
+        "losses": 86,
+        "made_playoffs": 0,
+        "gb_to_playoff": 12.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 1.5999999999999992,
+          "wpa": -2.95,
+          "ip": 355.49999999999994,
+          "era": 4.395729957805909,
+          "fip": 3.9209873417721526
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 64,
+        "losses": 98,
+        "made_playoffs": 0,
+        "gb_to_playoff": 26.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 1.7000000000000002,
+          "wpa": -0.31,
+          "ip": 475.09999999999997,
+          "era": 4.003820248368765,
+          "fip": 4.120799831614397
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "CLE",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 93,
+        "losses": 69,
+        "made_playoffs": 0,
+        "gb_to_playoff": 2.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 4.5,
+          "wpa": 6.7700000000000005,
+          "ip": 416.3,
+          "era": 2.658020658179198,
+          "fip": 3.5578717271198657
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 78,
+        "losses": 84,
+        "made_playoffs": 0,
+        "gb_to_playoff": 15.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 1.8999999999999997,
+          "wpa": -2.02,
+          "ip": 281.1,
+          "era": 4.409662041977944,
+          "fip": 4.179146211312699
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 96,
+        "losses": 66,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 6.3999999999999995,
+          "wpa": 8.15,
+          "ip": 347.8,
+          "era": 3.2671880391029324,
+          "fip": 3.4570701552616443
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 81,
+        "losses": 81,
+        "made_playoffs": 0,
+        "gb_to_playoff": 7.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 0.5999999999999999,
+          "wpa": -5.5,
+          "ip": 385.99999999999994,
+          "era": 5.279808290155441,
+          "fip": 4.470761658031089
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 65,
+        "losses": 97,
+        "made_playoffs": 0,
+        "gb_to_playoff": 21.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": -0.20000000000000012,
+          "wpa": -2.2699999999999996,
+          "ip": 305.29999999999995,
+          "era": 4.728486734359647,
+          "fip": 4.824697019325254
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 69,
+        "losses": 93,
+        "made_playoffs": 0,
+        "gb_to_playoff": 21.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 0.2000000000000003,
+          "wpa": 4.07,
+          "ip": 401.5,
+          "era": 3.6199327521793276,
+          "fip": 4.349830635118306
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 80,
+        "losses": 82,
+        "made_playoffs": 0,
+        "gb_to_playoff": 11.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 4.5,
+          "wpa": 5.37,
+          "ip": 485.9,
+          "era": 3.7176620703848524,
+          "fip": 3.9064004939287917
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 68,
+        "losses": 94,
+        "made_playoffs": 0,
+        "gb_to_playoff": 20.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 4.1000000000000005,
+          "wpa": 2.8000000000000007,
+          "ip": 394.8,
+          "era": 3.740797872340426,
+          "fip": 3.906023302938197
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 92,
+        "losses": 70,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 1.5999999999999999,
+          "wpa": 2.1900000000000004,
+          "ip": 455.0000000000001,
+          "era": 3.6909978021978014,
+          "fip": 3.8653692307692302
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 85,
+        "losses": 77,
+        "made_playoffs": 0,
+        "gb_to_playoff": 3.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 3.0999999999999996,
+          "wpa": 6.37,
+          "ip": 366.7,
+          "era": 2.9579874556858465,
+          "fip": 3.461966184892283
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 81,
+        "losses": 80,
+        "made_playoffs": 0,
+        "gb_to_playoff": 4.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 4.599999999999999,
+          "wpa": 1.9600000000000009,
+          "ip": 426.50000000000006,
+          "era": 3.1562555685814764,
+          "fip": 3.33369753810082
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "COL",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 67,
+        "losses": 95,
+        "made_playoffs": 0,
+        "gb_to_playoff": 15.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 0.8999999999999998,
+          "wpa": 1.6300000000000001,
+          "ip": 284.8,
+          "era": 4.833560393258427,
+          "fip": 4.597587780898875
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 76,
+        "losses": 86,
+        "made_playoffs": 0,
+        "gb_to_playoff": 7.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 2.9000000000000004,
+          "wpa": 3.3100000000000005,
+          "ip": 383.29999999999995,
+          "era": 3.9667284111661893,
+          "fip": 4.333300286981477
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 90,
+        "losses": 73,
+        "made_playoffs": 0,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 3.4,
+          "wpa": 2.3500000000000005,
+          "ip": 401.40000000000003,
+          "era": 3.825067264573991,
+          "fip": 4.168946188340807
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 74,
+        "losses": 88,
+        "made_playoffs": 0,
+        "gb_to_playoff": 10.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 5.3,
+          "wpa": 1.4699999999999993,
+          "ip": 392.8,
+          "era": 4.3022683299389,
+          "fip": 3.932293788187372
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 92,
+        "losses": 70,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 2.9,
+          "wpa": 2.81,
+          "ip": 356.4,
+          "era": 4.69942760942761,
+          "fip": 4.138164983164984
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 83,
+        "losses": 79,
+        "made_playoffs": 0,
+        "gb_to_playoff": 8.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 4.500000000000001,
+          "wpa": 5.32,
+          "ip": 387.79999999999995,
+          "era": 3.7136410520887058,
+          "fip": 3.6581717380092833
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 73,
+        "losses": 89,
+        "made_playoffs": 0,
+        "gb_to_playoff": 17.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 4.6,
+          "wpa": 5.6499999999999995,
+          "ip": 403.0,
+          "era": 3.4222208436724566,
+          "fip": 3.566821339950372
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 64,
+        "losses": 98,
+        "made_playoffs": 0,
+        "gb_to_playoff": 24.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 5.600000000000001,
+          "wpa": -1.41,
+          "ip": 596.4,
+          "era": 4.322753185781355,
+          "fip": 3.8865895372233403
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 74,
+        "losses": 88,
+        "made_playoffs": 0,
+        "gb_to_playoff": 16.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 4.8,
+          "wpa": 2.26,
+          "ip": 503.9,
+          "era": 3.963546338559238,
+          "fip": 3.645016868426275
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 66,
+        "losses": 96,
+        "made_playoffs": 0,
+        "gb_to_playoff": 22.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 0.8000000000000004,
+          "wpa": -7.3,
+          "ip": 464.1,
+          "era": 4.946974789915966,
+          "fip": 4.162960568842922
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 68,
+        "losses": 94,
+        "made_playoffs": 0,
+        "gb_to_playoff": 22.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 3.0,
+          "wpa": -1.5499999999999998,
+          "ip": 476.5000000000001,
+          "era": 4.667177334732423,
+          "fip": 4.0165393494228745
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "DET",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 71,
+        "losses": 91,
+        "made_playoffs": 0,
+        "gb_to_playoff": 24.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": -0.9000000000000001,
+          "wpa": -0.68,
+          "ip": 363.80000000000007,
+          "era": 4.0842908191313905,
+          "fip": 4.86759758108851
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 95,
+        "losses": 67,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 3.9999999999999996,
+          "wpa": 5.170000000000001,
+          "ip": 414.90000000000003,
+          "era": 3.6419378163412865,
+          "fip": 4.21239093757532
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 88,
+        "losses": 74,
+        "made_playoffs": 0,
+        "gb_to_playoff": 6.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 3.9,
+          "wpa": 3.2200000000000006,
+          "ip": 391.30000000000007,
+          "era": 3.921078456427293,
+          "fip": 3.8953641707130076
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 74,
+        "losses": 88,
+        "made_playoffs": 0,
+        "gb_to_playoff": 14.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 1.0,
+          "wpa": -3.0800000000000005,
+          "ip": 375.3,
+          "era": 4.5690674127364765,
+          "fip": 4.496648014921396
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 86,
+        "losses": 77,
+        "made_playoffs": 0,
+        "gb_to_playoff": 1.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 2.5,
+          "wpa": 1.3299999999999996,
+          "ip": 451.40000000000003,
+          "era": 4.055321222862206,
+          "fip": 4.594840496233938
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 81,
+        "losses": 81,
+        "made_playoffs": 0,
+        "gb_to_playoff": 9.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 3.3000000000000003,
+          "wpa": -0.04000000000000006,
+          "ip": 477.29999999999995,
+          "era": 4.039979048816258,
+          "fip": 4.156666666666668
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 95,
+        "losses": 67,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 2.8,
+          "wpa": 6.370000000000001,
+          "ip": 344.7,
+          "era": 3.787093124456048,
+          "fip": 3.813820713664056
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 88,
+        "losses": 74,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 3.999999999999999,
+          "wpa": 1.8699999999999997,
+          "ip": 454.90000000000003,
+          "era": 3.7450120905693556,
+          "fip": 3.770142888546933
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 93,
+        "losses": 69,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 3.1999999999999997,
+          "wpa": 1.8500000000000005,
+          "ip": 380.2,
+          "era": 3.6973566543924257,
+          "fip": 3.4593556023145715
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 90,
+        "losses": 72,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 0.9999999999999998,
+          "wpa": 0.2699999999999998,
+          "ip": 389.1,
+          "era": 4.011919814957594,
+          "fip": 3.869832947828322
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 74,
+        "losses": 87,
+        "made_playoffs": 0,
+        "gb_to_playoff": 11.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 1.6999999999999997,
+          "wpa": 0.91,
+          "ip": 363.6,
+          "era": 4.240519801980198,
+          "fip": 4.20006600660066
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "FLO",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 83,
+        "losses": 79,
+        "made_playoffs": 0,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 1.6999999999999997,
+          "wpa": 0.33999999999999975,
+          "ip": 371.9,
+          "era": 4.8886582414627595,
+          "fip": 4.171742403872008
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 78,
+        "losses": 84,
+        "made_playoffs": 0,
+        "gb_to_playoff": 5.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 1.4,
+          "wpa": -4.19,
+          "ip": 388.00000000000006,
+          "era": 4.405077319587629,
+          "fip": 4.594675257731958
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 71,
+        "losses": 91,
+        "made_playoffs": 0,
+        "gb_to_playoff": 14.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 5.0,
+          "wpa": 6.010000000000001,
+          "ip": 463.09999999999997,
+          "era": 3.5444180522565323,
+          "fip": 3.945134960051826
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 84,
+        "losses": 77,
+        "made_playoffs": 0,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 2.5,
+          "wpa": -0.3500000000000002,
+          "ip": 433.29999999999995,
+          "era": 3.885266558966075,
+          "fip": 4.311421647819064
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 87,
+        "losses": 75,
+        "made_playoffs": 0,
+        "gb_to_playoff": 4.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 2.6999999999999993,
+          "wpa": 4.030000000000002,
+          "ip": 526.2,
+          "era": 3.7033599391866208,
+          "fip": 4.025302166476624
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 80,
+        "losses": 82,
+        "made_playoffs": 0,
+        "gb_to_playoff": 11.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 1.4,
+          "wpa": -1.0299999999999998,
+          "ip": 450.80000000000007,
+          "era": 3.875088731144631,
+          "fip": 4.107267080745341
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 72,
+        "losses": 90,
+        "made_playoffs": 0,
+        "gb_to_playoff": 18.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 2.6999999999999993,
+          "wpa": 0.07999999999999974,
+          "ip": 489.5,
+          "era": 3.5057282941777315,
+          "fip": 3.633969356486211
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 69,
+        "losses": 93,
+        "made_playoffs": 0,
+        "gb_to_playoff": 19.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 1.6,
+          "wpa": -2.6899999999999995,
+          "ip": 358.00000000000006,
+          "era": 4.24717597765363,
+          "fip": 3.848072625698323
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 62,
+        "losses": 100,
+        "made_playoffs": 0,
+        "gb_to_playoff": 28.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 4.4,
+          "wpa": 1.9200000000000004,
+          "ip": 455.59999999999997,
+          "era": 3.4428577699736613,
+          "fip": 3.317987269534679
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 77,
+        "losses": 85,
+        "made_playoffs": 0,
+        "gb_to_playoff": 11.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 4.7,
+          "wpa": 0.15000000000000036,
+          "ip": 410.9,
+          "era": 3.4243830615721587,
+          "fip": 3.2090362618642008
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 71,
+        "losses": 91,
+        "made_playoffs": 0,
+        "gb_to_playoff": 19.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 3.1999999999999997,
+          "wpa": 0.41999999999999993,
+          "ip": 368.2,
+          "era": 3.503633894622488,
+          "fip": 3.5578870179250406
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "HOU",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 89,
+        "losses": 73,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 4.3999999999999995,
+          "wpa": 4.83,
+          "ip": 351.6,
+          "era": 3.4208219567690556,
+          "fip": 3.6366865756541524
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 82,
+        "losses": 80,
+        "made_playoffs": 0,
+        "gb_to_playoff": 1.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 3.6999999999999997,
+          "wpa": 3.41,
+          "ip": 436.0,
+          "era": 4.018834862385321,
+          "fip": 4.181126146788991
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 73,
+        "losses": 89,
+        "made_playoffs": 0,
+        "gb_to_playoff": 12.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 2.0000000000000004,
+          "wpa": 1.8300000000000005,
+          "ip": 387.9,
+          "era": 4.221482340809487,
+          "fip": 4.367697860273267
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 86,
+        "losses": 75,
+        "made_playoffs": 0,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 0.19999999999999996,
+          "wpa": 1.87,
+          "ip": 407.99999999999994,
+          "era": 4.2929289215686275,
+          "fip": 4.775482843137256
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 74,
+        "losses": 88,
+        "made_playoffs": 0,
+        "gb_to_playoff": 17.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 1.7000000000000002,
+          "wpa": 0.6799999999999996,
+          "ip": 469.1,
+          "era": 3.766774674909401,
+          "fip": 4.25548710296312
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 76,
+        "losses": 86,
+        "made_playoffs": 0,
+        "gb_to_playoff": 15.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 0.6999999999999998,
+          "wpa": 1.1600000000000001,
+          "ip": 391.90000000000003,
+          "era": 4.349954069915794,
+          "fip": 4.067295228374585
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 56,
+        "losses": 106,
+        "made_playoffs": 0,
+        "gb_to_playoff": 34.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": -0.5,
+          "wpa": -3.9400000000000004,
+          "ip": 370.3,
+          "era": 4.041609505806104,
+          "fip": 4.161423170402377
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 55,
+        "losses": 107,
+        "made_playoffs": 0,
+        "gb_to_playoff": 33.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 2.9000000000000004,
+          "wpa": -1.0800000000000003,
+          "ip": 354.5,
+          "era": 4.327435825105783,
+          "fip": 3.6688011283497883
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 51,
+        "losses": 111,
+        "made_playoffs": 0,
+        "gb_to_playoff": 40.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": -1.4000000000000001,
+          "wpa": -3.99,
+          "ip": 225.9,
+          "era": 4.422235502434705,
+          "fip": 4.773714032757858
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 70,
+        "losses": 92,
+        "made_playoffs": 0,
+        "gb_to_playoff": 18.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": -0.5000000000000003,
+          "wpa": -2.73,
+          "ip": 367.00000000000006,
+          "era": 4.727972752043596,
+          "fip": 4.14059128065395
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 86,
+        "losses": 76,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 4.300000000000001,
+          "wpa": 0.4800000000000003,
+          "ip": 383.9,
+          "era": 3.0997785881740043,
+          "fip": 3.3196327168533477
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "KCA",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 56,
+        "losses": 106,
+        "made_playoffs": 0,
+        "gb_to_playoff": 39.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 2.4,
+          "wpa": -2.33,
+          "ip": 468.49999999999994,
+          "era": 5.049993596584845,
+          "fip": 4.246599786552829
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 62,
+        "losses": 100,
+        "made_playoffs": 0,
+        "gb_to_playoff": 31.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": -0.5000000000000001,
+          "wpa": -5.6899999999999995,
+          "ip": 378.4,
+          "era": 5.602312367864694,
+          "fip": 4.887727272727274
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 69,
+        "losses": 93,
+        "made_playoffs": 0,
+        "gb_to_playoff": 25.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 3.7,
+          "wpa": 2.849999999999999,
+          "ip": 428.09999999999997,
+          "era": 3.677201588413922,
+          "fip": 3.99177295024527
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 75,
+        "losses": 87,
+        "made_playoffs": 0,
+        "gb_to_playoff": 13.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 2.700000000000001,
+          "wpa": 4.6499999999999995,
+          "ip": 396.5,
+          "era": 4.238292559899118,
+          "fip": 4.393361916771752
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 65,
+        "losses": 97,
+        "made_playoffs": 0,
+        "gb_to_playoff": 21.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 0.7000000000000002,
+          "wpa": -2.43,
+          "ip": 374.9,
+          "era": 5.0365350760202725,
+          "fip": 4.600373432915444
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 67,
+        "losses": 95,
+        "made_playoffs": 0,
+        "gb_to_playoff": 23.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 0.8,
+          "wpa": 1.770000000000001,
+          "ip": 343.59999999999997,
+          "era": 4.6808585564610015,
+          "fip": 4.342284633294529
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 71,
+        "losses": 91,
+        "made_playoffs": 0,
+        "gb_to_playoff": 20.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 2.3,
+          "wpa": 1.7700000000000002,
+          "ip": 459.0,
+          "era": 3.426599128540305,
+          "fip": 4.039729847494553
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 72,
+        "losses": 90,
+        "made_playoffs": 0,
+        "gb_to_playoff": 16.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 6.1,
+          "wpa": 4.78,
+          "ip": 382.8,
+          "era": 3.2301280041797282,
+          "fip": 3.2335318704284215
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 86,
+        "losses": 76,
+        "made_playoffs": 0,
+        "gb_to_playoff": 5.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 6.6,
+          "wpa": 4.98,
+          "ip": 374.9,
+          "era": 2.4411789810616167,
+          "fip": 2.9922432648706323
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 89,
+        "losses": 73,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 5.3,
+          "wpa": 9.23,
+          "ip": 396.2,
+          "era": 2.881150933871782,
+          "fip": 3.230078243311459
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 95,
+        "losses": 67,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 1,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 4.6,
+          "wpa": 8.730000000000002,
+          "ip": 395.2,
+          "era": 2.75397520242915,
+          "fip": 3.4480819838056687
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "LAA",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 95,
+        "losses": 67,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 3.500000000000001,
+          "wpa": 5.199999999999999,
+          "ip": 423.2,
+          "era": 3.7790028355387526,
+          "fip": 4.048728733459357
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 89,
+        "losses": 73,
+        "made_playoffs": 0,
+        "gb_to_playoff": 4.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 4.5,
+          "wpa": 8.34,
+          "ip": 389.69999999999993,
+          "era": 3.72930459327688,
+          "fip": 3.8955735180908397
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 94,
+        "losses": 68,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 3.3,
+          "wpa": 4.999999999999999,
+          "ip": 403.09999999999997,
+          "era": 4.224185065740511,
+          "fip": 4.171833291987101
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 100,
+        "losses": 62,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 3.5000000000000004,
+          "wpa": 6.67,
+          "ip": 433.4,
+          "era": 3.6253184125519153,
+          "fip": 3.9729257037378867
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 97,
+        "losses": 65,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 2.599999999999999,
+          "wpa": 2.790000000000001,
+          "ip": 402.20000000000005,
+          "era": 4.460176529090004,
+          "fip": 4.126402287419194
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 80,
+        "losses": 82,
+        "made_playoffs": 0,
+        "gb_to_playoff": 10.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 0.8999999999999999,
+          "wpa": 0.3799999999999999,
+          "ip": 368.90000000000003,
+          "era": 4.173583626999187,
+          "fip": 4.190455407969639
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 86,
+        "losses": 76,
+        "made_playoffs": 0,
+        "gb_to_playoff": 5.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 0.6000000000000004,
+          "wpa": 1.0,
+          "ip": 397.00000000000006,
+          "era": 3.3354886649874054,
+          "fip": 4.005664987405541
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 89,
+        "losses": 73,
+        "made_playoffs": 0,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 0.7,
+          "wpa": -0.65,
+          "ip": 268.1,
+          "era": 3.8300522193211486,
+          "fip": 4.101163744871317
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 78,
+        "losses": 84,
+        "made_playoffs": 0,
+        "gb_to_playoff": 13.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 1.7999999999999996,
+          "wpa": 1.9700000000000002,
+          "ip": 317.1,
+          "era": 4.0610501419110685,
+          "fip": 3.6882087669504893
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 98,
+        "losses": 64,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 2.499999999999999,
+          "wpa": 4.819999999999999,
+          "ip": 348.90000000000003,
+          "era": 3.5187589567211237,
+          "fip": 3.265505875609057
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 85,
+        "losses": 77,
+        "made_playoffs": 0,
+        "gb_to_playoff": 1.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 3.4000000000000004,
+          "wpa": 3.880000000000001,
+          "ip": 460.3,
+          "era": 3.9009472083423855,
+          "fip": 3.521768411905279
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "LAN",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 71,
+        "losses": 91,
+        "made_playoffs": 0,
+        "gb_to_playoff": 11.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 0.7,
+          "wpa": -1.4700000000000002,
+          "ip": 397.4,
+          "era": 4.626962757926523,
+          "fip": 4.4344866633115245
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 88,
+        "losses": 74,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 4.1,
+          "wpa": 4.65,
+          "ip": 320.79999999999995,
+          "era": 3.5858790523690773,
+          "fip": 3.785654613466335
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 82,
+        "losses": 80,
+        "made_playoffs": 0,
+        "gb_to_playoff": 3.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 5.500000000000001,
+          "wpa": 6.46,
+          "ip": 355.9,
+          "era": 3.421941556617027,
+          "fip": 3.5293200337173367
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 84,
+        "losses": 78,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 6.499999999999999,
+          "wpa": 4.829999999999999,
+          "ip": 533.6,
+          "era": 3.2286525487256372,
+          "fip": 3.413506371814093
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 95,
+        "losses": 67,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 3.4000000000000004,
+          "wpa": 2.95,
+          "ip": 467.3,
+          "era": 3.3634517440616305,
+          "fip": 3.845180826021827
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 80,
+        "losses": 82,
+        "made_playoffs": 0,
+        "gb_to_playoff": 11.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 2.8000000000000003,
+          "wpa": 2.3200000000000003,
+          "ip": 399.9000000000001,
+          "era": 4.138269567391847,
+          "fip": 3.6416704176044004
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 82,
+        "losses": 79,
+        "made_playoffs": 0,
+        "gb_to_playoff": 7.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 3.3999999999999995,
+          "wpa": 0.8999999999999999,
+          "ip": 420.59999999999997,
+          "era": 3.9163100332857823,
+          "fip": 3.5510080836899665
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 86,
+        "losses": 76,
+        "made_playoffs": 0,
+        "gb_to_playoff": 2.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 3.7000000000000006,
+          "wpa": 1.55,
+          "ip": 369.49999999999994,
+          "era": 3.228362652232747,
+          "fip": 3.436527740189445
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 92,
+        "losses": 70,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 3.8,
+          "wpa": 4.46,
+          "ip": 405.30000000000007,
+          "era": 3.4122674562052797,
+          "fip": 3.478376511226252
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 94,
+        "losses": 68,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 2.4999999999999996,
+          "wpa": 1.4899999999999993,
+          "ip": 458.1000000000001,
+          "era": 3.6811635014189026,
+          "fip": 3.5823772102161096
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 92,
+        "losses": 70,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 4.1,
+          "wpa": -0.4399999999999999,
+          "ip": 387.8,
+          "era": 3.416686436307374,
+          "fip": 3.2340845796802475
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "MIL",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 81,
+        "losses": 81,
+        "made_playoffs": 0,
+        "gb_to_playoff": 1.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 2.4999999999999996,
+          "wpa": -0.029999999999999638,
+          "ip": 389.5,
+          "era": 3.70971245186136,
+          "fip": 4.115409499358152
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 75,
+        "losses": 87,
+        "made_playoffs": 0,
+        "gb_to_playoff": 8.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": -0.4,
+          "wpa": -3.8299999999999996,
+          "ip": 308.40000000000003,
+          "era": 5.305560959792477,
+          "fip": 4.9574837872892346
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 83,
+        "losses": 79,
+        "made_playoffs": 0,
+        "gb_to_playoff": 2.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 5.799999999999999,
+          "wpa": 4.33,
+          "ip": 426.6,
+          "era": 3.9331551804969527,
+          "fip": 3.8170276605719637
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 90,
+        "losses": 72,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": -0.8000000000000002,
+          "wpa": 0.45000000000000007,
+          "ip": 340.6,
+          "era": 4.178094539048738,
+          "fip": 4.814327657075748
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 80,
+        "losses": 82,
+        "made_playoffs": 0,
+        "gb_to_playoff": 11.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 1.6,
+          "wpa": -0.78,
+          "ip": 476.0,
+          "era": 4.2931743697478995,
+          "fip": 4.520640756302521
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 77,
+        "losses": 85,
+        "made_playoffs": 0,
+        "gb_to_playoff": 14.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 1.6999999999999997,
+          "wpa": -1.28,
+          "ip": 424.5000000000001,
+          "era": 4.522621908127207,
+          "fip": 3.837295641931684
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 96,
+        "losses": 66,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 3.1999999999999997,
+          "wpa": 2.8000000000000007,
+          "ip": 328.4,
+          "era": 3.2251613885505477,
+          "fip": 3.12437880633374
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 83,
+        "losses": 79,
+        "made_playoffs": 0,
+        "gb_to_playoff": 5.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 1.3,
+          "wpa": -5.239999999999999,
+          "ip": 447.79999999999995,
+          "era": 4.545109423849933,
+          "fip": 3.7886132201875844
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 74,
+        "losses": 88,
+        "made_playoffs": 0,
+        "gb_to_playoff": 16.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 1.2,
+          "wpa": -2.21,
+          "ip": 278.29999999999995,
+          "era": 3.322662594322674,
+          "fip": 3.4817139777218835
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 82,
+        "losses": 80,
+        "made_playoffs": 0,
+        "gb_to_playoff": 6.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 0.7999999999999999,
+          "wpa": 2.62,
+          "ip": 370.20000000000005,
+          "era": 3.801391139924365,
+          "fip": 3.77703133441383
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 68,
+        "losses": 94,
+        "made_playoffs": 0,
+        "gb_to_playoff": 22.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 3.1,
+          "wpa": 3.5500000000000003,
+          "ip": 372.90000000000003,
+          "era": 2.9798793242156068,
+          "fip": 3.460753553231429
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "MIN",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 83,
+        "losses": 79,
+        "made_playoffs": 0,
+        "gb_to_playoff": 12.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 4.200000000000001,
+          "wpa": 6.77,
+          "ip": 422.59999999999997,
+          "era": 3.1585376242309513,
+          "fip": 3.817752011358259
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 96,
+        "losses": 66,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 6.8999999999999995,
+          "wpa": 9.97,
+          "ip": 439.1,
+          "era": 2.89629241630608,
+          "fip": 3.377513094966978
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 79,
+        "losses": 83,
+        "made_playoffs": 0,
+        "gb_to_playoff": 15.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 2.0,
+          "wpa": 4.970000000000001,
+          "ip": 418.1,
+          "era": 3.7600478354460654,
+          "fip": 4.336376464960535
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 88,
+        "losses": 75,
+        "made_playoffs": 0,
+        "gb_to_playoff": 1.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 2.0999999999999996,
+          "wpa": 3.4799999999999995,
+          "ip": 292.0,
+          "era": 3.303328767123287,
+          "fip": 3.9462808219178083
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 87,
+        "losses": 76,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 2.1,
+          "wpa": 6.42,
+          "ip": 385.79999999999995,
+          "era": 3.578605495075169,
+          "fip": 4.171648522550545
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 94,
+        "losses": 68,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 2.1999999999999997,
+          "wpa": 1.1999999999999997,
+          "ip": 373.0,
+          "era": 3.8535388739946383,
+          "fip": 3.969174262734585
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 63,
+        "losses": 99,
+        "made_playoffs": 0,
+        "gb_to_playoff": 28.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": -0.9999999999999999,
+          "wpa": -2.2399999999999998,
+          "ip": 378.7,
+          "era": 4.51265381568524,
+          "fip": 4.519102191708477
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 66,
+        "losses": 96,
+        "made_playoffs": 0,
+        "gb_to_playoff": 22.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 1.2999999999999996,
+          "wpa": 2.8200000000000003,
+          "ip": 510.90000000000003,
+          "era": 3.9634468584850264,
+          "fip": 4.3144059502838115
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 66,
+        "losses": 96,
+        "made_playoffs": 0,
+        "gb_to_playoff": 25.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 6.300000000000001,
+          "wpa": 4.35,
+          "ip": 552.7,
+          "era": 3.392637959109824,
+          "fip": 3.480633254930342
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 70,
+        "losses": 92,
+        "made_playoffs": 0,
+        "gb_to_playoff": 18.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 2.6999999999999997,
+          "wpa": -1.79,
+          "ip": 474.9000000000001,
+          "era": 3.924933670246367,
+          "fip": 3.8840176879343016
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 83,
+        "losses": 79,
+        "made_playoffs": 0,
+        "gb_to_playoff": 3.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 1.7999999999999994,
+          "wpa": 0.6099999999999998,
+          "ip": 419.0,
+          "era": 3.971274463007161,
+          "fip": 4.165599045346062
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "NYA",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 95,
+        "losses": 67,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 3.0999999999999996,
+          "wpa": 2.6300000000000003,
+          "ip": 331.1,
+          "era": 3.759338568408336,
+          "fip": 4.057459981878586
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 97,
+        "losses": 65,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 3.7,
+          "wpa": 3.3999999999999995,
+          "ip": 435.90000000000003,
+          "era": 4.107634778618949,
+          "fip": 4.352610690525349
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 94,
+        "losses": 68,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 1.6999999999999993,
+          "wpa": 3.1400000000000006,
+          "ip": 412.99999999999994,
+          "era": 4.544302663438257,
+          "fip": 4.5347602905569016
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 89,
+        "losses": 73,
+        "made_playoffs": 0,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 4.699999999999999,
+          "wpa": 6.919999999999999,
+          "ip": 358.40000000000003,
+          "era": 3.332572544642857,
+          "fip": 3.602262834821428
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 103,
+        "losses": 59,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 1,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 5.800000000000001,
+          "wpa": 9.59,
+          "ip": 472.70000000000005,
+          "era": 3.754260630420985,
+          "fip": 4.109003596361329
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 95,
+        "losses": 67,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 3.9999999999999996,
+          "wpa": 3.240000000000001,
+          "ip": 332.8,
+          "era": 3.408497596153846,
+          "fip": 3.706231971153845
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 97,
+        "losses": 65,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 5.800000000000001,
+          "wpa": 9.349999999999998,
+          "ip": 414.6,
+          "era": 2.8383068017366138,
+          "fip": 3.3517342016401352
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 95,
+        "losses": 67,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 4.1000000000000005,
+          "wpa": 4.41,
+          "ip": 338.1,
+          "era": 3.4097012718130735,
+          "fip": 3.448382135462881
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 85,
+        "losses": 77,
+        "made_playoffs": 0,
+        "gb_to_playoff": 6.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 2.5999999999999996,
+          "wpa": 6.85,
+          "ip": 418.7,
+          "era": 3.450499164079293,
+          "fip": 3.8170766658705517
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 84,
+        "losses": 78,
+        "made_playoffs": 0,
+        "gb_to_playoff": 4.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 5.0,
+          "wpa": 6.120000000000001,
+          "ip": 354.90000000000003,
+          "era": 3.478393913778529,
+          "fip": 3.172679628064243
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 87,
+        "losses": 75,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 5.2,
+          "wpa": 7.900000000000001,
+          "ip": 423.7,
+          "era": 3.376910549917394,
+          "fip": 3.670578239320274
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "NYN",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 83,
+        "losses": 79,
+        "made_playoffs": 0,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 3.6,
+          "wpa": 0.3699999999999999,
+          "ip": 391.40000000000003,
+          "era": 3.7763745528870727,
+          "fip": 3.6775498211548285
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 97,
+        "losses": 65,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 6.6000000000000005,
+          "wpa": 9.229999999999999,
+          "ip": 475.49999999999994,
+          "era": 3.229882229232387,
+          "fip": 3.611667718191377
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 88,
+        "losses": 74,
+        "made_playoffs": 0,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 3.2,
+          "wpa": 0.7900000000000001,
+          "ip": 465.0,
+          "era": 3.9785225806451616,
+          "fip": 4.149731182795699
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 89,
+        "losses": 73,
+        "made_playoffs": 0,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 0.3999999999999997,
+          "wpa": -1.8999999999999997,
+          "ip": 449.09999999999997,
+          "era": 4.213144065909598,
+          "fip": 4.4779358717434885
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 70,
+        "losses": 92,
+        "made_playoffs": 0,
+        "gb_to_playoff": 21.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 1.7999999999999998,
+          "wpa": -2.87,
+          "ip": 458.99999999999994,
+          "era": 4.135455337690632,
+          "fip": 4.341326797385621
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 79,
+        "losses": 83,
+        "made_playoffs": 0,
+        "gb_to_playoff": 12.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 1.6,
+          "wpa": -0.2900000000000003,
+          "ip": 418.90000000000003,
+          "era": 3.86977798997374,
+          "fip": 4.019006922893292
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 77,
+        "losses": 85,
+        "made_playoffs": 0,
+        "gb_to_playoff": 13.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 0.6999999999999996,
+          "wpa": -5.63,
+          "ip": 412.3,
+          "era": 4.438855202522435,
+          "fip": 4.055658501091438
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 74,
+        "losses": 88,
+        "made_playoffs": 0,
+        "gb_to_playoff": 14.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 0.7999999999999999,
+          "wpa": -3.22,
+          "ip": 392.70000000000005,
+          "era": 4.3743621084797555,
+          "fip": 4.007333842627959
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 74,
+        "losses": 88,
+        "made_playoffs": 0,
+        "gb_to_playoff": 16.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 2.0,
+          "wpa": -2.48,
+          "ip": 436.09999999999997,
+          "era": 4.052783765191471,
+          "fip": 3.95670259114882
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 79,
+        "losses": 83,
+        "made_playoffs": 0,
+        "gb_to_playoff": 9.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 0.9999999999999991,
+          "wpa": 1.1600000000000004,
+          "ip": 461.5,
+          "era": 3.203638136511376,
+          "fip": 3.7867778981581792
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 90,
+        "losses": 72,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 3.0,
+          "wpa": 3.7,
+          "ip": 372.0,
+          "era": 3.2628413978494617,
+          "fip": 3.4081209677419357
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "OAK",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 88,
+        "losses": 74,
+        "made_playoffs": 0,
+        "gb_to_playoff": 7.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 3.5999999999999996,
+          "wpa": 5.170000000000001,
+          "ip": 384.3,
+          "era": 3.4117616445485295,
+          "fip": 3.8618397085610208
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 93,
+        "losses": 69,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 5.699999999999999,
+          "wpa": 7.29,
+          "ip": 453.1,
+          "era": 3.743533436327521,
+          "fip": 4.017137497241228
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 76,
+        "losses": 86,
+        "made_playoffs": 0,
+        "gb_to_playoff": 18.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 2.900000000000001,
+          "wpa": -0.3200000000000004,
+          "ip": 368.3,
+          "era": 4.840602769481401,
+          "fip": 4.144729839804507
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 75,
+        "losses": 86,
+        "made_playoffs": 0,
+        "gb_to_playoff": 13.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 3.6000000000000005,
+          "wpa": 4.67,
+          "ip": 426.40000000000003,
+          "era": 3.39124765478424,
+          "fip": 3.8653072232645407
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 75,
+        "losses": 87,
+        "made_playoffs": 0,
+        "gb_to_playoff": 11.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 6.3999999999999995,
+          "wpa": 5.1400000000000015,
+          "ip": 407.00000000000006,
+          "era": 3.3824570024570018,
+          "fip": 3.2623931203931202
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 81,
+        "losses": 81,
+        "made_playoffs": 0,
+        "gb_to_playoff": 9.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 1.5999999999999999,
+          "wpa": 0.9600000000000001,
+          "ip": 386.40000000000003,
+          "era": 3.5761206004140784,
+          "fip": 4.047287784679089
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 74,
+        "losses": 88,
+        "made_playoffs": 0,
+        "gb_to_playoff": 17.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 2.3,
+          "wpa": 0.49000000000000044,
+          "ip": 377.40000000000003,
+          "era": 3.868105458399576,
+          "fip": 3.8981875993640696
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 94,
+        "losses": 68,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 5.700000000000001,
+          "wpa": 9.020000000000001,
+          "ip": 447.4,
+          "era": 2.575055878408583,
+          "fip": 3.5728095663835493
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 96,
+        "losses": 66,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 4.8,
+          "wpa": 4.47,
+          "ip": 445.7,
+          "era": 3.178162441103882,
+          "fip": 3.4433991474085706
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 88,
+        "losses": 74,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 4.799999999999999,
+          "wpa": 2.8299999999999996,
+          "ip": 371.8,
+          "era": 2.382186659494352,
+          "fip": 3.157178590640129
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 68,
+        "losses": 94,
+        "made_playoffs": 0,
+        "gb_to_playoff": 18.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": -0.4,
+          "wpa": -5.359999999999999,
+          "ip": 323.3,
+          "era": 4.947915248994741,
+          "fip": 4.48395607794618
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "PHI",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 88,
+        "losses": 74,
+        "made_playoffs": 0,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 2.8000000000000003,
+          "wpa": 0.9399999999999997,
+          "ip": 371.9,
+          "era": 3.81461683248185,
+          "fip": 4.076426458725464
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 85,
+        "losses": 77,
+        "made_playoffs": 0,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 3.3000000000000003,
+          "wpa": 1.92,
+          "ip": 323.90000000000003,
+          "era": 4.02838221673356,
+          "fip": 4.058934856437172
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 89,
+        "losses": 73,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 0.29999999999999993,
+          "wpa": -0.8800000000000002,
+          "ip": 436.1000000000001,
+          "era": 4.758452189864709,
+          "fip": 4.831284109149276
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 92,
+        "losses": 70,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 1,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 4.5,
+          "wpa": 8.209999999999999,
+          "ip": 453.1,
+          "era": 3.1333392187155154,
+          "fip": 3.7739218715515337
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 93,
+        "losses": 69,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": -0.10000000000000009,
+          "wpa": -1.92,
+          "ip": 370.09999999999997,
+          "era": 4.054674412320995,
+          "fip": 4.533280194542016
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 97,
+        "losses": 65,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 2.0999999999999996,
+          "wpa": 2.66,
+          "ip": 384.5,
+          "era": 3.889960988296489,
+          "fip": 3.8584447334200265
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 102,
+        "losses": 60,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 2.6999999999999997,
+          "wpa": 6.739999999999998,
+          "ip": 339.7,
+          "era": 3.327630261995879,
+          "fip": 3.7984074183102745
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 81,
+        "losses": 81,
+        "made_playoffs": 0,
+        "gb_to_playoff": 7.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 3.599999999999999,
+          "wpa": -0.6999999999999995,
+          "ip": 351.4,
+          "era": 3.8491946499715426,
+          "fip": 3.49080250426864
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 73,
+        "losses": 89,
+        "made_playoffs": 0,
+        "gb_to_playoff": 17.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 1.2000000000000002,
+          "wpa": -0.9900000000000002,
+          "ip": 441.50000000000006,
+          "era": 4.2949898074745185,
+          "fip": 4.04051415628539
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 73,
+        "losses": 89,
+        "made_playoffs": 0,
+        "gb_to_playoff": 15.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 5.8,
+          "wpa": 3.0100000000000007,
+          "ip": 448.2,
+          "era": 3.6543507362784475,
+          "fip": 3.3707764390896924
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 63,
+        "losses": 99,
+        "made_playoffs": 0,
+        "gb_to_playoff": 27.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 3.0,
+          "wpa": -0.7599999999999998,
+          "ip": 418.1,
+          "era": 3.9750657737383395,
+          "fip": 3.8750514231045203
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "PIT",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 67,
+        "losses": 95,
+        "made_playoffs": 0,
+        "gb_to_playoff": 15.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 1.8,
+          "wpa": -1.0200000000000005,
+          "ip": 486.7,
+          "era": 3.926059174029176,
+          "fip": 4.1006020135607155
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 67,
+        "losses": 95,
+        "made_playoffs": 0,
+        "gb_to_playoff": 16.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 3.900000000000001,
+          "wpa": 3.79,
+          "ip": 437.2,
+          "era": 3.9161161939615736,
+          "fip": 4.017538883806039
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 68,
+        "losses": 94,
+        "made_playoffs": 0,
+        "gb_to_playoff": 17.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 1.4000000000000001,
+          "wpa": 0.8699999999999997,
+          "ip": 477.4,
+          "era": 4.801956430666108,
+          "fip": 4.706568914956012
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 67,
+        "losses": 95,
+        "made_playoffs": 0,
+        "gb_to_playoff": 17.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 1.0999999999999996,
+          "wpa": 1.1300000000000003,
+          "ip": 422.0,
+          "era": 4.558793838862559,
+          "fip": 4.794151658767773
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 62,
+        "losses": 99,
+        "made_playoffs": 0,
+        "gb_to_playoff": 28.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": -0.3999999999999999,
+          "wpa": -6.7700000000000005,
+          "ip": 288.8,
+          "era": 5.03593836565097,
+          "fip": 4.830817174515236
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 57,
+        "losses": 105,
+        "made_playoffs": 0,
+        "gb_to_playoff": 34.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 1.0999999999999999,
+          "wpa": 0.7299999999999998,
+          "ip": 231.9,
+          "era": 4.535830099180681,
+          "fip": 4.0808969383354885
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 72,
+        "losses": 90,
+        "made_playoffs": 0,
+        "gb_to_playoff": 18.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 3.0,
+          "wpa": 1.7299999999999995,
+          "ip": 499.59999999999997,
+          "era": 3.6777902321857496,
+          "fip": 3.74382706164932
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 79,
+        "losses": 83,
+        "made_playoffs": 0,
+        "gb_to_playoff": 9.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 1.8999999999999997,
+          "wpa": 4.029999999999999,
+          "ip": 401.6,
+          "era": 3.3211752988047816,
+          "fip": 3.845149402390438
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 94,
+        "losses": 68,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 4.199999999999999,
+          "wpa": 10.02,
+          "ip": 465.79999999999995,
+          "era": 2.677692142550451,
+          "fip": 3.269096178617433
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 88,
+        "losses": 74,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 2.3000000000000003,
+          "wpa": 5.309999999999999,
+          "ip": 398.79999999999995,
+          "era": 2.870027582748245,
+          "fip": 3.4430892678034106
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 98,
+        "losses": 64,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 2.6000000000000005,
+          "wpa": 11.790000000000001,
+          "ip": 427.1,
+          "era": 2.8016319363146804,
+          "fip": 3.5683001638960428
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "SDN",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 82,
+        "losses": 80,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 5.8,
+          "wpa": 4.4799999999999995,
+          "ip": 440.4,
+          "era": 3.1458106267029975,
+          "fip": 3.388605812897366
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 88,
+        "losses": 74,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 5.2,
+          "wpa": 7.449999999999999,
+          "ip": 421.0,
+          "era": 2.9993467933491686,
+          "fip": 3.718724465558195
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 89,
+        "losses": 74,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 6.800000000000001,
+          "wpa": 4.6,
+          "ip": 453.0,
+          "era": 2.8808830022075056,
+          "fip": 3.429346578366446
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 63,
+        "losses": 99,
+        "made_playoffs": 0,
+        "gb_to_playoff": 21.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 2.599999999999999,
+          "wpa": -3.1199999999999997,
+          "ip": 400.3,
+          "era": 4.377144641518861,
+          "fip": 4.0220159880089925
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 75,
+        "losses": 87,
+        "made_playoffs": 0,
+        "gb_to_playoff": 16.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 4.900000000000001,
+          "wpa": 1.5999999999999994,
+          "ip": 520.3000000000001,
+          "era": 3.7401614453200067,
+          "fip": 3.776052277532193
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 90,
+        "losses": 72,
+        "made_playoffs": 0,
+        "gb_to_playoff": 1.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 7.699999999999999,
+          "wpa": 8.26,
+          "ip": 432.0,
+          "era": 2.7327129629629634,
+          "fip": 2.68187037037037
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 71,
+        "losses": 91,
+        "made_playoffs": 0,
+        "gb_to_playoff": 19.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 1.1,
+          "wpa": 0.27,
+          "ip": 402.09999999999997,
+          "era": 3.0686719721462326,
+          "fip": 3.8690748570007463
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 76,
+        "losses": 86,
+        "made_playoffs": 0,
+        "gb_to_playoff": 12.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 2.7999999999999994,
+          "wpa": 3.669999999999999,
+          "ip": 405.7,
+          "era": 3.120004929751048,
+          "fip": 3.5331673650480657
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 76,
+        "losses": 86,
+        "made_playoffs": 0,
+        "gb_to_playoff": 14.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 1.1999999999999993,
+          "wpa": 0.5699999999999998,
+          "ip": 423.99999999999994,
+          "era": 3.447667452830189,
+          "fip": 3.756198113207547
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 77,
+        "losses": 85,
+        "made_playoffs": 0,
+        "gb_to_playoff": 11.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 2.9,
+          "wpa": 5.160000000000001,
+          "ip": 440.6,
+          "era": 2.9923581479800268,
+          "fip": 3.1660735360871537
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 74,
+        "losses": 88,
+        "made_playoffs": 0,
+        "gb_to_playoff": 16.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 1.6999999999999997,
+          "wpa": 4.19,
+          "ip": 424.9,
+          "era": 3.6688797364085666,
+          "fip": 3.763200753118381
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "SEA",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 69,
+        "losses": 93,
+        "made_playoffs": 0,
+        "gb_to_playoff": 26.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 1.1,
+          "wpa": -1.39,
+          "ip": 399.9,
+          "era": 3.8510302575643913,
+          "fip": 4.360917729432359
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 78,
+        "losses": 84,
+        "made_playoffs": 0,
+        "gb_to_playoff": 15.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 5.700000000000001,
+          "wpa": 6.98,
+          "ip": 357.8,
+          "era": 3.6838736724427057,
+          "fip": 3.7021855785354947
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 88,
+        "losses": 74,
+        "made_playoffs": 0,
+        "gb_to_playoff": 6.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 5.000000000000001,
+          "wpa": 6.840000000000002,
+          "ip": 421.4,
+          "era": 3.787320835310868,
+          "fip": 3.7841053630754633
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 61,
+        "losses": 101,
+        "made_playoffs": 0,
+        "gb_to_playoff": 27.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 2.3,
+          "wpa": -4.98,
+          "ip": 400.2,
+          "era": 4.405984507746127,
+          "fip": 4.214677661169415
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 85,
+        "losses": 77,
+        "made_playoffs": 0,
+        "gb_to_playoff": 1.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 3.4999999999999996,
+          "wpa": 2.8,
+          "ip": 372.4,
+          "era": 3.616329215896885,
+          "fip": 4.17672126745435
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 61,
+        "losses": 101,
+        "made_playoffs": 0,
+        "gb_to_playoff": 29.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": -0.2,
+          "wpa": -3.13,
+          "ip": 318.90000000000003,
+          "era": 4.2010536218250225,
+          "fip": 4.491307619943556
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 67,
+        "losses": 95,
+        "made_playoffs": 0,
+        "gb_to_playoff": 24.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 1.9000000000000001,
+          "wpa": -1.2000000000000002,
+          "ip": 261.4,
+          "era": 3.6336151491966344,
+          "fip": 3.534093343534813
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 75,
+        "losses": 87,
+        "made_playoffs": 0,
+        "gb_to_playoff": 13.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 4.2,
+          "wpa": 3.68,
+          "ip": 319.8,
+          "era": 3.230384615384615,
+          "fip": 3.3928736710444025
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 71,
+        "losses": 91,
+        "made_playoffs": 0,
+        "gb_to_playoff": 20.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 4.7,
+          "wpa": -1.26,
+          "ip": 449.8,
+          "era": 4.299281903068031,
+          "fip": 3.5118385949310804
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 87,
+        "losses": 75,
+        "made_playoffs": 0,
+        "gb_to_playoff": 1.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 3.0,
+          "wpa": 6.3500000000000005,
+          "ip": 443.5,
+          "era": 2.5907102593010145,
+          "fip": 3.32445321307779
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 76,
+        "losses": 86,
+        "made_playoffs": 0,
+        "gb_to_playoff": 10.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 1.1000000000000003,
+          "wpa": 0.14000000000000024,
+          "ip": 350.8,
+          "era": 4.0302936145952115,
+          "fip": 3.9601140250855185
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "SFN",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 75,
+        "losses": 87,
+        "made_playoffs": 0,
+        "gb_to_playoff": 7.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 2.8999999999999995,
+          "wpa": 1.6899999999999997,
+          "ip": 374.2,
+          "era": 3.770943345804383,
+          "fip": 3.960435595938001
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 76,
+        "losses": 85,
+        "made_playoffs": 0,
+        "gb_to_playoff": 7.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": -0.30000000000000004,
+          "wpa": -1.79,
+          "ip": 308.90000000000003,
+          "era": 5.089834898025251,
+          "fip": 4.890712204596957
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 71,
+        "losses": 91,
+        "made_playoffs": 0,
+        "gb_to_playoff": 14.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 3.4000000000000004,
+          "wpa": 1.0899999999999999,
+          "ip": 459.2,
+          "era": 4.105860191637632,
+          "fip": 4.203320993031359
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 72,
+        "losses": 90,
+        "made_playoffs": 0,
+        "gb_to_playoff": 12.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 0.09999999999999998,
+          "wpa": -0.05000000000000013,
+          "ip": 441.90000000000003,
+          "era": 4.032355736591988,
+          "fip": 4.58591989137814
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 88,
+        "losses": 74,
+        "made_playoffs": 0,
+        "gb_to_playoff": 3.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 3.9,
+          "wpa": 5.45,
+          "ip": 435.3,
+          "era": 3.431405926946933,
+          "fip": 3.853229956351941
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 92,
+        "losses": 70,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 1,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 4.499999999999999,
+          "wpa": 3.4500000000000006,
+          "ip": 379.9,
+          "era": 3.127004474861806,
+          "fip": 3.424451171360885
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 86,
+        "losses": 76,
+        "made_playoffs": 0,
+        "gb_to_playoff": 4.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 3.5000000000000004,
+          "wpa": 6.58,
+          "ip": 461.00000000000006,
+          "era": 3.0857570498915394,
+          "fip": 3.2031236442516264
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 94,
+        "losses": 68,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 1,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 0.9999999999999997,
+          "wpa": 2.7399999999999998,
+          "ip": 422.6,
+          "era": 3.501628017037387,
+          "fip": 3.6835281590156175
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 76,
+        "losses": 86,
+        "made_playoffs": 0,
+        "gb_to_playoff": 14.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 1.7000000000000002,
+          "wpa": -1.3399999999999994,
+          "ip": 418.2,
+          "era": 3.0720133907221436,
+          "fip": 3.379065040650407
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 88,
+        "losses": 74,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 1,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 0.4999999999999999,
+          "wpa": 3.5599999999999996,
+          "ip": 387.9,
+          "era": 2.9302345965455014,
+          "fip": 3.5327403970095386
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 84,
+        "losses": 78,
+        "made_playoffs": 0,
+        "gb_to_playoff": 6.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 1.5999999999999996,
+          "wpa": 2.87,
+          "ip": 449.1,
+          "era": 3.103208639501225,
+          "fip": 3.6160587842351366
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "SLN",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 100,
+        "losses": 62,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 1.8999999999999997,
+          "wpa": 4.580000000000001,
+          "ip": 389.1000000000001,
+          "era": 3.144595219737856,
+          "fip": 4.100948342328449
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 83,
+        "losses": 78,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 1,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 1.6,
+          "wpa": 1.4500000000000006,
+          "ip": 450.9,
+          "era": 3.870419161676647,
+          "fip": 4.2333510756265245
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 78,
+        "losses": 84,
+        "made_playoffs": 0,
+        "gb_to_playoff": 7.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 4.000000000000001,
+          "wpa": 6.0200000000000005,
+          "ip": 457.5,
+          "era": 3.8849661202185795,
+          "fip": 3.9831475409836066
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 86,
+        "losses": 76,
+        "made_playoffs": 0,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": -0.5000000000000002,
+          "wpa": -1.27,
+          "ip": 425.29999999999995,
+          "era": 4.050228074300494,
+          "fip": 4.511434281683519
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 91,
+        "losses": 71,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 0.7000000000000002,
+          "wpa": 3.56,
+          "ip": 338.70000000000005,
+          "era": 3.5409211691762614,
+          "fip": 4.190283436669619
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 86,
+        "losses": 76,
+        "made_playoffs": 0,
+        "gb_to_playoff": 5.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 0.09999999999999987,
+          "wpa": 3.8599999999999994,
+          "ip": 384.70000000000005,
+          "era": 3.3275331427086035,
+          "fip": 3.979948011437483
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 90,
+        "losses": 72,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 1,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 2.0999999999999996,
+          "wpa": -1.19,
+          "ip": 303.9,
+          "era": 3.3885159591971044,
+          "fip": 3.46896676538335
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 88,
+        "losses": 74,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 0.30000000000000016,
+          "wpa": -1.6599999999999997,
+          "ip": 399.2,
+          "era": 3.9376978957915836,
+          "fip": 3.9938001002004007
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 97,
+        "losses": 65,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 4.1000000000000005,
+          "wpa": 5.92,
+          "ip": 366.8,
+          "era": 2.75925572519084,
+          "fip": 2.9450190839694654
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 90,
+        "losses": 72,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 3.9,
+          "wpa": 4.720000000000001,
+          "ip": 483.7,
+          "era": 3.7818792640066152,
+          "fip": 3.573992143890842
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 100,
+        "losses": 62,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 4.6,
+          "wpa": 10.229999999999999,
+          "ip": 408.40000000000003,
+          "era": 2.8239324191968653,
+          "fip": 3.3632615083251713
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "TBA",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 67,
+        "losses": 95,
+        "made_playoffs": 0,
+        "gb_to_playoff": 28.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": -0.8,
+          "wpa": -2.2899999999999996,
+          "ip": 390.70000000000005,
+          "era": 4.677903762477603,
+          "fip": 4.788873816227284
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 61,
+        "losses": 101,
+        "made_playoffs": 0,
+        "gb_to_playoff": 32.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": -0.9000000000000001,
+          "wpa": -4.15,
+          "ip": 462.0,
+          "era": 4.993647186147186,
+          "fip": 4.962352813852814
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 66,
+        "losses": 96,
+        "made_playoffs": 0,
+        "gb_to_playoff": 28.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": -2.7,
+          "wpa": -5.17,
+          "ip": 375.0,
+          "era": 5.902821333333334,
+          "fip": 5.3697626666666665
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 97,
+        "losses": 65,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 4.099999999999999,
+          "wpa": 8.870000000000001,
+          "ip": 432.2,
+          "era": 3.408056455344748,
+          "fip": 4.054620546043499
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 84,
+        "losses": 78,
+        "made_playoffs": 0,
+        "gb_to_playoff": 2.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 0.8999999999999997,
+          "wpa": 0.37999999999999995,
+          "ip": 414.20000000000005,
+          "era": 3.7553404152583285,
+          "fip": 4.354258812168035
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 96,
+        "losses": 66,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 4.699999999999999,
+          "wpa": 6.49,
+          "ip": 433.7,
+          "era": 3.058950887710399,
+          "fip": 3.7201291215125667
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 91,
+        "losses": 71,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 1.3999999999999997,
+          "wpa": 0.15000000000000013,
+          "ip": 363.3,
+          "era": 3.7058959537572256,
+          "fip": 4.12803192953482
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 90,
+        "losses": 72,
+        "made_playoffs": 0,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 6.1,
+          "wpa": 7.99,
+          "ip": 460.9,
+          "era": 2.7904599696246475,
+          "fip": 3.1627771750922107
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 92,
+        "losses": 71,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 4.1,
+          "wpa": 1.7000000000000002,
+          "ip": 434.79999999999995,
+          "era": 3.5437511499540024,
+          "fip": 3.285754369825207
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 77,
+        "losses": 85,
+        "made_playoffs": 0,
+        "gb_to_playoff": 11.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 2.500000000000001,
+          "wpa": 0.6199999999999994,
+          "ip": 446.1000000000001,
+          "era": 3.749096615108719,
+          "fip": 3.534001344989912
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 80,
+        "losses": 82,
+        "made_playoffs": 0,
+        "gb_to_playoff": 6.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": -0.7,
+          "wpa": -1.1700000000000004,
+          "ip": 361.40000000000003,
+          "era": 4.162897066961815,
+          "fip": 4.538887659103486
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "TEX",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 79,
+        "losses": 83,
+        "made_playoffs": 0,
+        "gb_to_playoff": 16.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 1.2999999999999998,
+          "wpa": -1.0399999999999996,
+          "ip": 304.09999999999997,
+          "era": 5.339029924366984,
+          "fip": 4.33234462347912
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 80,
+        "losses": 82,
+        "made_playoffs": 0,
+        "gb_to_playoff": 13.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 4.300000000000001,
+          "wpa": 2.7,
+          "ip": 448.0,
+          "era": 3.677446428571429,
+          "fip": 3.9805915178571425
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 75,
+        "losses": 87,
+        "made_playoffs": 0,
+        "gb_to_playoff": 19.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 2.7,
+          "wpa": 3.7000000000000006,
+          "ip": 443.4,
+          "era": 4.091499774470005,
+          "fip": 4.463755074424899
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 79,
+        "losses": 83,
+        "made_playoffs": 0,
+        "gb_to_playoff": 9.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 1.7000000000000002,
+          "wpa": -1.7099999999999997,
+          "ip": 444.80000000000007,
+          "era": 4.901602967625899,
+          "fip": 4.537414568345323
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 87,
+        "losses": 75,
+        "made_playoffs": 0,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 3.6999999999999993,
+          "wpa": 2.55,
+          "ip": 350.0,
+          "era": 3.9114257142857145,
+          "fip": 3.996925714285715
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 90,
+        "losses": 72,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 5.500000000000001,
+          "wpa": 6.830000000000001,
+          "ip": 399.30000000000007,
+          "era": 3.1469671925870264,
+          "fip": 3.7829977460555972
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 96,
+        "losses": 66,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 0.7999999999999996,
+          "wpa": 1.1300000000000003,
+          "ip": 293.8,
+          "era": 4.100602450646699,
+          "fip": 4.480262083049693
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 93,
+        "losses": 69,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 5.1,
+          "wpa": 7.830000000000001,
+          "ip": 408.5,
+          "era": 3.3170305997552014,
+          "fip": 3.640313341493268
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 91,
+        "losses": 72,
+        "made_playoffs": 0,
+        "gb_to_playoff": 1.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 6.7,
+          "wpa": 9.940000000000001,
+          "ip": 483.6000000000001,
+          "era": 3.067167080231596,
+          "fip": 3.5239619520264673
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 67,
+        "losses": 95,
+        "made_playoffs": 0,
+        "gb_to_playoff": 21.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 0.5000000000000002,
+          "wpa": -0.18000000000000005,
+          "ip": 348.6,
+          "era": 3.8048422260470454,
+          "fip": 3.970659781985083
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 88,
+        "losses": 74,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 1.4999999999999998,
+          "wpa": 4.429999999999999,
+          "ip": 360.29999999999995,
+          "era": 4.001562586733279,
+          "fip": 4.182112128781571
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "TOR",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 80,
+        "losses": 82,
+        "made_playoffs": 0,
+        "gb_to_playoff": 15.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 1.8,
+          "wpa": 3.0599999999999996,
+          "ip": 474.0,
+          "era": 3.745198312236287,
+          "fip": 4.527966244725739
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 87,
+        "losses": 75,
+        "made_playoffs": 0,
+        "gb_to_playoff": 6.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": 5.000000000000001,
+          "wpa": 5.92,
+          "ip": 415.59999999999997,
+          "era": 3.541790182868143,
+          "fip": 3.9484023099133787
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 83,
+        "losses": 79,
+        "made_playoffs": 0,
+        "gb_to_playoff": 11.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 5.3,
+          "wpa": 1.07,
+          "ip": 391.8,
+          "era": 3.170645737621235,
+          "fip": 3.6210413476263397
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 86,
+        "losses": 76,
+        "made_playoffs": 0,
+        "gb_to_playoff": 2.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 3.4999999999999996,
+          "wpa": 4.470000000000001,
+          "ip": 403.70000000000005,
+          "era": 2.9491676987862268,
+          "fip": 3.8261927173643797
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 75,
+        "losses": 87,
+        "made_playoffs": 0,
+        "gb_to_playoff": 11.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 2.9,
+          "wpa": 0.5799999999999997,
+          "ip": 422.8,
+          "era": 3.8994749290444655,
+          "fip": 4.144330652790917
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 85,
+        "losses": 77,
+        "made_playoffs": 0,
+        "gb_to_playoff": 5.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 1.7000000000000004,
+          "wpa": -0.6799999999999999,
+          "ip": 495.6,
+          "era": 4.153309120258273,
+          "fip": 4.284987893462469
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 81,
+        "losses": 81,
+        "made_playoffs": 0,
+        "gb_to_playoff": 10.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 1.5,
+          "wpa": 1.41,
+          "ip": 318.79999999999995,
+          "era": 4.221213927227102,
+          "fip": 4.027233375156839
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 73,
+        "losses": 89,
+        "made_playoffs": 0,
+        "gb_to_playoff": 15.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 2.9,
+          "wpa": 3.7600000000000002,
+          "ip": 283.3,
+          "era": 3.6719202259089307,
+          "fip": 3.7420367102012007
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 74,
+        "losses": 88,
+        "made_playoffs": 0,
+        "gb_to_playoff": 17.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 5.099999999999999,
+          "wpa": 2.8400000000000003,
+          "ip": 460.70000000000005,
+          "era": 3.079572389841545,
+          "fip": 3.3708986325157366
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 83,
+        "losses": 79,
+        "made_playoffs": 0,
+        "gb_to_playoff": 5.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 2.3,
+          "wpa": 0.3700000000000001,
+          "ip": 384.3,
+          "era": 3.529669529013791,
+          "fip": 3.7089409315638817
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 93,
+        "losses": 69,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 3.0,
+          "wpa": -1.6300000000000001,
+          "ip": 378.90000000000003,
+          "era": 3.659482713116917,
+          "fip": 3.657007125890736
+        }
+      }
+    ]
+  },
+  {
+    "team_id": "WAS",
+    "seasons": [
+      {
+        "year": 2005,
+        "wins": 81,
+        "losses": 81,
+        "made_playoffs": 0,
+        "gb_to_playoff": 1.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 341,
+          "war": 3.0000000000000004,
+          "wpa": 5.55,
+          "ip": 440.90000000000003,
+          "era": 3.2267158085733727,
+          "fip": 4.075815377636652
+        }
+      },
+      {
+        "year": 2006,
+        "wins": 71,
+        "losses": 91,
+        "made_playoffs": 0,
+        "gb_to_playoff": 12.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 347,
+          "war": -1.0000000000000002,
+          "wpa": -2.1000000000000005,
+          "ip": 373.80000000000007,
+          "era": 4.56569288389513,
+          "fip": 4.997578919208132
+        }
+      },
+      {
+        "year": 2007,
+        "wins": 73,
+        "losses": 89,
+        "made_playoffs": 0,
+        "gb_to_playoff": 12.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 364,
+          "war": 4.100000000000001,
+          "wpa": 3.38,
+          "ip": 513.0,
+          "era": 3.839715399610136,
+          "fip": 4.03153216374269
+        }
+      },
+      {
+        "year": 2008,
+        "wins": 59,
+        "losses": 102,
+        "made_playoffs": 0,
+        "gb_to_playoff": 24.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 362,
+          "war": 1.3999999999999992,
+          "wpa": -0.9200000000000002,
+          "ip": 431.70000000000005,
+          "era": 4.174739402362752,
+          "fip": 4.391915682186704
+        }
+      },
+      {
+        "year": 2009,
+        "wins": 59,
+        "losses": 103,
+        "made_playoffs": 0,
+        "gb_to_playoff": 32.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": -1.7,
+          "wpa": -2.35,
+          "ip": 283.0,
+          "era": 4.848890459363958,
+          "fip": 5.177127208480565
+        }
+      },
+      {
+        "year": 2010,
+        "wins": 69,
+        "losses": 93,
+        "made_playoffs": 0,
+        "gb_to_playoff": 22.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 368,
+          "war": 3.6,
+          "wpa": 0.9800000000000003,
+          "ip": 467.1,
+          "era": 3.317884821237423,
+          "fip": 3.6617019910083495
+        }
+      },
+      {
+        "year": 2011,
+        "wins": 80,
+        "losses": 81,
+        "made_playoffs": 0,
+        "gb_to_playoff": 9.5,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 392,
+          "war": 1.6,
+          "wpa": 3.7800000000000002,
+          "ip": 475.6,
+          "era": 3.223336837678722,
+          "fip": 3.7237489486963837
+        }
+      },
+      {
+        "year": 2012,
+        "wins": 98,
+        "losses": 64,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 371,
+          "war": 3.4999999999999996,
+          "wpa": 4.09,
+          "ip": 491.5000000000001,
+          "era": 3.182215666327568,
+          "fip": 3.6346490335707013
+        }
+      },
+      {
+        "year": 2013,
+        "wins": 86,
+        "losses": 76,
+        "made_playoffs": 0,
+        "gb_to_playoff": 4.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 376,
+          "war": 2.8,
+          "wpa": 1.5800000000000003,
+          "ip": 387.20000000000005,
+          "era": 3.5086880165289256,
+          "fip": 3.4544860537190076
+        }
+      },
+      {
+        "year": 2014,
+        "wins": 96,
+        "losses": 66,
+        "made_playoffs": 1,
+        "gb_to_playoff": 0.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 391,
+          "war": 5.3,
+          "wpa": 4.17,
+          "ip": 435.9,
+          "era": 3.1274030740995644,
+          "fip": 3.091711401697637
+        }
+      },
+      {
+        "year": 2015,
+        "wins": 83,
+        "losses": 79,
+        "made_playoffs": 0,
+        "gb_to_playoff": 7.0,
+        "ws_winner": 0,
+        "bullpen": {
+          "reliever_count": 414,
+          "war": 3.900000000000001,
+          "wpa": -0.11999999999999968,
+          "ip": 347.90000000000003,
+          "era": 3.624484047139982,
+          "fip": 3.3257056625467083
+        }
+      }
+    ]
+  }
+]
